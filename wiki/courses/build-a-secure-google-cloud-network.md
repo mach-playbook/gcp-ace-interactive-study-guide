@@ -139,14 +139,14 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
      printf 'CIDR de acme-mgmt-subnet: %s\n' "$ACME_MGMT_CIDR"
      gcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges="$ACME_MGMT_CIDR" --target-tags=grant-ssh-internal-ingress-ql-497
      ```
-  8. Conéctate al bastion mediante IAP y luego a `juice-shop`:
+  8. Conéctate al bastion mediante IAP:
      ```bash
      gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap
      ```
-  Cuando el SSH vía IAP abra una shell en el bastion, ejecuta allí:
-  ```bash
-  ssh juice-shop
-  ```
+  9. Cuando se abra la shell del bastion, conéctate a `juice-shop` desde esa sesión:
+     ```bash
+     ssh juice-shop
+     ```
   Las reglas `default-allow-*` mencionadas en la salida de ejemplo pertenecen a la red `default` y no aplican a estas instancias de `acme-vpc`. No las borres para este reto sin otra justificación. Verifica el CIDR consultado y que `juice-shop` tenga asignados ambos tags antes de revisar el progreso.
 * **Guía curada:** [skills-course-654-lab6-challenge-gsp322.md](../raw/skills-course-654-lab6-challenge-gsp322.md).
 

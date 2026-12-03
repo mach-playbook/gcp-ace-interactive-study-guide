@@ -96,5 +96,6 @@ describe('Feature: Students learn from course labs and exam references', () => {
     ).toHaveLength(2);
     expect(screen.getByText(/ACME_MGMT_CIDR/)).toBeInTheDocument();
     expect(screen.getByText(/--tunnel-through-iap/)).toBeInTheDocument();
+    expect(screen.getByText(/^ssh juice-shop$/)).toBeInTheDocument();
   });
 });

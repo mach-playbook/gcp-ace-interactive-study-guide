@@ -4282,12 +4282,21 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           {
             id: 'secnet-l6-s8',
             stepNumber: 8,
-            title: 'Validar el acceso SSH en dos saltos',
+            title: 'Conectarse al bastion mediante IAP',
             description:
-              'Conéctate al bastion con IAP y, desde esa sesión, conéctate por SSH a juice-shop mediante su dirección interna.',
+              'Abre una sesión SSH en bastion usando el túnel seguro de IAP.',
             command:
               'gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap',
-            tip: 'Una vez dentro del bastion, ejecuta `ssh juice-shop` (o usa su IP interna actual). Comprueba que SSH directo desde internet siga bloqueado y que HTTP público funcione.',
+            tip: 'Cuando se abra la shell del bastion, ejecuta el paso siguiente desde esa sesión; no desde Cloud Shell.',
+          },
+          {
+            id: 'secnet-l6-s9',
+            stepNumber: 9,
+            title: 'Conectarse a juice-shop desde bastion',
+            description:
+              'Desde la shell del bastion, abre SSH a juice-shop por su nombre interno.',
+            command: 'ssh juice-shop',
+            tip: 'Este comando se ejecuta dentro del bastion. Comprueba que SSH directo desde internet siga bloqueado y que HTTP público funcione.',
           },
         ],
       },
