@@ -4,6 +4,22 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-03] - Validación del catálogo Skills.google y corrección de referencias
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Contrastados los cursos 648, 60, 637, 50 y 654 con sus páginas actuales de Skills.google.
+* Corregidos duración y nivel oficiales en `src/data/coursesData.ts` para los cursos 648 y 60.
+* Actualizados los IDs de catálogo para los Labs 2–4 del curso 654; los IDs anteriores se conservan explícitamente como históricos en las fuentes raw append-only.
+* Verificadas en las páginas actuales las respuestas formativas de GSP215 y GSP216: `Hostname` / `Server Hostname` y `Server Location`; `Client IP` identifica al cliente.
+* Añadida la matriz fechada [`skills-google-catalog-validation-2026-12-03.md`](../courses/skills-google-catalog-validation-2026-12-03.md), actualizados los resúmenes, el índice y pruebas unitarias de metadatos e IDs.
+* Corregida la retroalimentación del quiz para que el resultado de aprobado use el 80% de las preguntas y un mensaje genérico del examen ACE; añadida cobertura BDD para resultados de 4/4 y 3/4.
+* El alcance cubre catálogo, metadatos, títulos, recuento/IDs de actividades y las dos preguntas revisadas; no certifica frase por frase todas las ampliaciones técnicas de la wiki.
+
+---
+
 ## [2026-12-02] - Actualización del Challenge Lab (Course 654 / GSP322 / 592556)
 
 ### Agente Responsable:

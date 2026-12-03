@@ -11,6 +11,8 @@ describe('Unit Tests: Course 60 - Google Cloud Fundamentals: Core Infrastructure
     expect(course60?.templateId).toBe('60');
     expect(course60?.title).toBe('Google Cloud Fundamentals: Core Infrastructure');
     expect(course60?.category).toBe('Foundations & Core Infrastructure');
+    expect(course60?.duration).toBe('5 Horas 00 Minutos');
+    expect(course60?.level).toBe('Introductorio');
   });
 
   it('should contain 4 defined guided hands-on labs', () => {

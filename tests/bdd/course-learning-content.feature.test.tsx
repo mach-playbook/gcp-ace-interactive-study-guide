@@ -1,0 +1,76 @@
+import React from 'react';
+import { describe, it, expect } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { CourseDetailView } from '@/components/CourseDetailView';
+import { coursesData } from '@/data/coursesData';
+
+describe('Feature: Students learn from course labs and exam references', () => {
+  coursesData.forEach((course) => {
+    describe(`Scenario Outline: ${course.title}`, () => {
+      it('Given the student opens a course, When they navigate every lab, Then each lab lesson and progress control is available', () => {
+        render(<CourseDetailView course={course} />);
+
+        expect(
+          screen.getByRole('heading', { level: 1, name: course.title })
+        ).toBeInTheDocument();
+        expect(
+          screen.getByText(`Course ID: ${course.templateId}`)
+        ).toBeInTheDocument();
+        expect(screen.getByText(course.overview)).toBeInTheDocument();
+
+        course.labs.forEach((lab) => {
+          fireEvent.click(
+            screen.getByRole('button', {
+              name: new RegExp(`Lab ${lab.labNumber}:`),
+            })
+          );
+
+          expect(
+            screen.getByRole('heading', { level: 3, name: lab.title })
+          ).toBeInTheDocument();
+          expect(screen.getByText(lab.description)).toBeInTheDocument();
+          expect(screen.getByText(lab.keyConcepts[0])).toBeInTheDocument();
+          expect(screen.getByText(lab.steps[0].title)).toBeInTheDocument();
+        });
+
+        const firstLab = course.labs[0];
+        fireEvent.click(
+          screen.getByRole('button', {
+            name: new RegExp(`Lab ${firstLab.labNumber}:`),
+          })
+        );
+        fireEvent.click(
+          screen.getByRole('button', { name: 'Completar paso 1' })
+        );
+
+        const expectedProgress = `${Math.round(100 / firstLab.steps.length)}%`;
+        expect(screen.getAllByText(expectedProgress).length).toBeGreaterThan(0);
+      });
+
+      it('When the student reviews architecture and exam traps, Then course-specific references are displayed', () => {
+        render(<CourseDetailView course={course} />);
+
+        fireEvent.click(
+          screen.getByRole('button', { name: /Matriz & Arquitectura/i })
+        );
+        expect(
+          screen.getByText(course.classificationMatrix[0].lbType)
+        ).toBeInTheDocument();
+
+        fireEvent.click(
+          screen.getByRole('button', { name: /Trampas & Glosario/i })
+        );
+        expect(
+          screen.getByText(course.examTraps[0].trap)
+        ).toBeInTheDocument();
+        expect(
+          screen.getByText(course.examTraps[0].solution)
+        ).toBeInTheDocument();
+        expect(screen.getByText(course.glossary[0].term)).toBeInTheDocument();
+        expect(
+          screen.getByText(course.glossary[0].definition)
+        ).toBeInTheDocument();
+      });
+    });
+  });
+});

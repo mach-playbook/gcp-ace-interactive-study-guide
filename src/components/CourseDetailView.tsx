@@ -691,8 +691,8 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({ course }) =>
                         Resultado: {calculateQuizScore()} de {course.quiz.length} aciertos
                       </p>
                       <p className="text-xs text-blue-300">
-                        {calculateQuizScore() >= 8
-                          ? 'Excelente preparación para las preguntas de Load Balancing del examen ACE.'
+                        {calculateQuizScore() >= Math.ceil(course.quiz.length * 0.8)
+                          ? 'Excelente preparación para el examen ACE.'
                           : 'Revisa las explicaciones y las trampas de examen en las preguntas falladas.'}
                       </p>
                     </div>

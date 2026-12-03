@@ -8,8 +8,8 @@ export const coursesData: CourseItem[] = [
     title: 'Implementing Cloud Load Balancing for Compute Engine',
     shortDescription:
       'Aprende a diseñar, aprovisionar y solucionar problemas con balanceadores de carga L4 (Passthrough) y L7 (Application) tanto externos como internos, Managed Instance Groups (MIGs) y subredes Proxy-Only.',
-    duration: '2 Horas 30 Minutos',
-    level: 'Intermedio / ACE Especializado',
+    duration: '30 Minutos',
+    level: 'Introductorio',
     category: 'Compute & Networking',
     badge: 'Google Cloud Skills Course',
     overview:
@@ -687,8 +687,8 @@ gcloud compute forwarding-rules create http-content-rule \\
     title: 'Google Cloud Fundamentals: Core Infrastructure',
     shortDescription:
       'Comprende los fundamentos de Google Cloud: jerarquía de recursos, IAM, redes VPC personalizadas, Compute Engine, almacenamiento en la nube (Cloud Storage, Cloud SQL, Spanner) y cómputo serverless con Cloud Run.',
-    duration: '3 Horas 00 Minutos',
-    level: 'Fundamental / Cimientos ACE',
+    duration: '5 Horas 00 Minutos',
+    level: 'Introductorio',
     category: 'Foundations & Core Infrastructure',
     badge: 'Google Cloud Core Course',
     overview:
@@ -3999,7 +3999,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         durationMinutes: 25,
         type: 'guided',
         description:
-          'Laboratorio GSP211 (5 créditos): crea dos redes VPC Custom Mode (managementnet y privatenet) con reglas de firewall ICMP/SSH/RDP, valida el aislamiento entre VPCs frente a regiones y construye una VM multi-NIC (vm-appliance) con 3 interfaces.',
+          'Laboratorio GSP211 (ID actual: 592552; referencia anterior: 464657; 5 créditos): crea dos redes VPC Custom Mode (managementnet y privatenet) con reglas de firewall ICMP/SSH/RDP, valida el aislamiento entre VPCs frente a regiones y construye una VM multi-NIC (vm-appliance) con 3 interfaces.',
         keyConcepts: [
           'Custom Mode VPCs (managementnet & privatenet) vs Auto Mode',
           'Aislamiento de IPs internas entre VPCs (incluso en misma región)',
@@ -4054,7 +4054,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         durationMinutes: 20,
         type: 'guided',
         description:
-          'Laboratorio GSP213 (5 créditos): despliega dos servidores web Nginx (blue etiquetado con web-server y green sin tags), filtra el tráfico HTTP externo con reglas de firewall etiquetadas y contrasta los roles IAM Compute Network Admin vs Compute Security Admin.',
+          'Laboratorio GSP213 (ID actual: 592553; referencia anterior: 464658; 5 créditos): despliega dos servidores web Nginx (blue etiquetado con web-server y green sin tags), filtra el tráfico HTTP externo con reglas de firewall etiquetadas y contrasta los roles IAM Compute Network Admin vs Compute Security Admin.',
         keyConcepts: [
           'Tagged Firewall Rules (allow-http-web-server → web-server)',
           'Tráfico externo bloqueado vs interno permitido (default-allow-internal)',
@@ -4111,7 +4111,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         durationMinutes: 45,
         type: 'guided',
         description:
-          'Configura un Global External Application Load Balancer con backends globales, realiza una prueba de estrés y bloquea la IP atacante con una política de denegación en Google Cloud Armor (Lab ID: 464659).',
+          'Configura un Global External Application Load Balancer con backends globales, realiza una prueba de estrés y bloquea la IP atacante con una política de denegación en Google Cloud Armor (GSP215; ID actual: 592554; referencia anterior: 464659).',
         keyConcepts: [
           'Global External Application Load Balancer',
           'Google Cloud Armor Security Policies',

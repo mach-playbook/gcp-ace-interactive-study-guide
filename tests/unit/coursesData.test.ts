@@ -16,6 +16,8 @@ describe('Unit Tests: Courses Data Integrity', () => {
       expect(course648).toBeDefined();
       expect(course648?.templateId).toBe('648');
       expect(course648?.title).toContain('Load Balancing');
+      expect(course648?.duration).toBe('30 Minutos');
+      expect(course648?.level).toBe('Introductorio');
     });
 
     it('should have 4 defined labs including the challenge lab', () => {

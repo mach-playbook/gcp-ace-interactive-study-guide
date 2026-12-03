@@ -5,6 +5,7 @@
 - **URL Oficial:** [https://www.skills.google/course_templates/654](https://www.skills.google/course_templates/654)
 - **Insignia:** Google Cloud Skill Badge (Intermedio)
 - **Duración Estimada:** 1 Hora 15 Minutos
+- **Catálogo validado:** 2026-12-03; los IDs actuales de los Labs 1–6 son `592551`–`592556`. Ver [la matriz de validación](./skills-google-catalog-validation-2026-12-03.md).
 - **Insumo Crudo Asociado:** [skills-course-654-build-secure-google-cloud-network.md](file:////wsl$/Ubuntu-20.04/home/merolhack/fl/gcp-ace-interactive-study-guide/wiki/raw/skills-course-654-build-secure-google-cloud-network.md)
 
 ---
@@ -52,7 +53,7 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
     gcloud compute start-iap-tunnel windows-iap 3389 --local-host-port=localhost:0 --zone=<ZONE>
     ```
 
-### Lab 2: Create and Configure Multiple VPC Networks (Lab ID: GSP211 / 464657)
+### Lab 2: Create and Configure Multiple VPC Networks (GSP211 / ID actual: 592552; referencia anterior: 464657)
 * **Objetivo:** Crear dos redes VPC en modo personalizado (`managementnet` vía consola y `privatenet` vía CLI), configurar reglas de firewall para ICMP/SSH/RDP, contrastar conectividad interna vs externa entre VPCs y desplegar una instancia multi-NIC (`vm-appliance`) conectada a 3 redes VPC simultáneamente.
 * **Duración Oficial:** 25 minutos (5 créditos, nivel Intermediate).
 * **Comandos y Topología Clave:**
@@ -67,7 +68,7 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
   ```
 * **Trampa ACE (Multi-NIC & Routing):** En una instancia multi-NIC (`vm-appliance` `e2-standard-4` con `eth0` en `privatesubnet-1`, `eth1` en `managementsubnet-1` y `eth2` en `mynetwork`), el DNS interno y la única ruta por defecto (`default via 172.16.0.1 dev eth0`) pertenecen a la interfaz primaria **`nic0`/`eth0`**. Al intentar hacer ping a una subred remota de otra VPC adjunta (`mynet-vm-2`), el tráfico sale por `eth0` y falla a menos que se configure **policy routing** en Linux.
 
-### Lab 3: Control Access to VPC Networks Using Firewall Rules and IAM (Lab ID: GSP213 / 464658)
+### Lab 3: Control Access to VPC Networks Using Firewall Rules and IAM (GSP213 / ID actual: 592553; referencia anterior: 464658)
 * **Objetivo:** Desplegar dos servidores web Nginx (`blue` con tag `web-server` y `green` sin etiquetas) mediante *startup scripts*, filtrar el tráfico HTTP externo con la regla `allow-http-web-server`, contrastar conectividad externa vs interna (`default-allow-internal`) y validar la separación de funciones IAM entre **Compute Network Admin** y **Compute Security Admin**.
 * **Duración Oficial:** 20 minutos (5 créditos, nivel Intermediate).
 * **Separación de Roles IAM (Clave de Examen ACE):**
@@ -75,12 +76,12 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
   * **`roles/compute.securityAdmin`:** Control total para crear, modificar y eliminar **reglas de firewall y certificados SSL**.
 * **Buena Práctica de Seguridad:** Aunque el laboratorio genera una llave JSON temporal para `network-admin@...`, en producción se debe evitar descargar llaves persistentes y utilizar suplantación de cuenta de servicio (`gcloud --impersonate-service-account`) o **Workload Identity Federation**.
 
-### Lab 4: Configure an Application Load Balancer with Google Cloud Armor (ID: 464659)
+### Lab 4: Configure an Application Load Balancer with Google Cloud Armor (GSP215 / ID actual: 592554; referencia anterior: 464659)
 * **Objetivo:** Implementar un Global External Application Load Balancer con backends globales, someterlo a pruebas de estrés (*siege*) y bloquear la IP atacante aplicando una política de seguridad de **Google Cloud Armor**.
 * **Fundamento Técnico:**
   * Las políticas de Cloud Armor se asocian directamente al **Backend Service** del Application Load Balancer en el borde de la red de Google (GFE).
   * Permite reglas de denegación por IP (`--src-ip-ranges`), filtrado geográfico y reglas preconfiguradas WAF (OWASP Top 10) devolviendo código `403 Forbidden` antes de alcanzar las VMs.
-* **Pregunta de verificación:** Para identificar la región del backend, selecciona **Server Location** y **Hostname**. `Server Location` muestra la zona; `Hostname` identifica el MIG de `Region 1` o `Region 2`. `Client IP` identifica al cliente, no la región.
+* **Pregunta de verificación:** Para identificar la región del backend, selecciona **Server Location** y **Hostname**. `Client IP` identifica al cliente, no al backend.
 
 ### Lab 5: Enhance Application Reliability and Scalability with Internal Load Balancing (GSP216 / ID: 592555; referencia anterior: 464660)
 * **Duración y nivel:** 35 minutos, 5 créditos, Intermediate.

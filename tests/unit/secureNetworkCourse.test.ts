@@ -32,10 +32,15 @@ describe('Unit Tests: Course 654 - Build a Secure Google Cloud Network', () => {
     const lab2 = course654?.labs.find((l) => l.id === 'secnet-lab-2');
     expect(lab2?.durationMinutes).toBe(25);
     expect(lab2?.steps.length).toBe(4);
+    expect(lab2?.description).toContain('592552');
 
     const lab3 = course654?.labs.find((l) => l.id === 'secnet-lab-3');
     expect(lab3?.durationMinutes).toBe(20);
     expect(lab3?.steps.length).toBe(4);
+    expect(lab3?.description).toContain('592553');
+
+    const lab4 = course654?.labs.find((l) => l.id === 'secnet-lab-4');
+    expect(lab4?.description).toContain('592554');
 
     const lab5 = course654?.labs.find((l) => l.id === 'secnet-lab-5');
     expect(lab5?.durationMinutes).toBe(35);

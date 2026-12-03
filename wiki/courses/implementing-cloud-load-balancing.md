@@ -2,6 +2,8 @@
 
 Este documento sintetiza de forma modular los conceptos, arquitectura, flujos de comandos de la CLI `gcloud` y consideraciones clave para el examen Google Cloud Associate Cloud Engineer (ACE), derivados del curso oficial de Google Cloud Skills.
 
+> **Metadatos verificados en Skills.google (2026-12-03):** duración de 30 minutos y nivel Introductory. El catálogo actual lista tres laboratorios guiados y el Challenge Lab.
+
 ---
 
 ## 🧭 1. Resumen Ejecutivo y Clasificación
