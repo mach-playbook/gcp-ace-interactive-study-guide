@@ -74,7 +74,7 @@ describe('Feature: Students learn from course labs and exam references', () => {
     });
   });
 
-  it('Given the student opens Course 654 Lab 6, Then the session-specific firewall commands and IAP validation are available', () => {
+  it('Given the student opens Course 654 Lab 6, Then each challenge action has a visible command', () => {
     const course = coursesData.find((item) => item.templateId === '654');
     if (!course) {
       throw new Error('Course 654 is missing from the course catalog');
@@ -85,7 +85,9 @@ describe('Feature: Students learn from course labs and exam references', () => {
       screen.getByRole('button', { name: /Lab 6: Challenge/i })
     );
 
+    expect(screen.getByText(/firewall-rules list && gcloud compute instances list/)).toBeInTheDocument();
     expect(screen.getByText(/firewall-rules describe open-access/)).toBeInTheDocument();
+    expect(screen.getByText(/firewall-rules delete open-access --quiet/)).toBeInTheDocument();
     expect(screen.getByText(/instances start bastion --zone=us-west1-a/)).toBeInTheDocument();
     expect(screen.getByText(/grant-ssh-iap-ingress-ql-497/)).toBeInTheDocument();
     expect(screen.getByText(/grant-http-ingress-ql-497/)).toBeInTheDocument();

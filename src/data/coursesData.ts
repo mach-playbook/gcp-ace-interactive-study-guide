@@ -4214,16 +4214,34 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           {
             id: 'secnet-l6-s1',
             stepNumber: 1,
-            title: 'Inspeccionar y retirar reglas de ingreso demasiado permisivas',
+            title: 'Listar las reglas de firewall y las instancias del reto',
             description:
-              'Inspecciona la regla open-access antes de eliminarla. En este intento aparece en acme-vpc como ingreso que permite TCP. Las reglas default-allow-* pertenecen a la red default y no afectan a estas instancias.',
-            command:
-              'gcloud compute firewall-rules describe open-access --format="yaml(name,network,direction,allowed,sourceRanges,targetTags,disabled)"',
-            tip: 'Si confirmas que open-access permite ingreso demasiado amplio en acme-vpc, elimínala con `gcloud compute firewall-rules delete open-access --quiet`. No elimines reglas de otras redes por el nombre solamente.',
+              'Lista las reglas de firewall y las instancias para identificar la VPC, las reglas de ingreso y el estado de bastion y juice-shop. En la salida de este intento, open-access pertenece a acme-vpc; las reglas default-allow-* pertenecen a la red default.',
+            command: 'gcloud compute firewall-rules list && gcloud compute instances list',
+            tip: 'Busca open-access en acme-vpc y confirma que bastion no tenga IP externa. No elimines reglas de otra red por el nombre solamente.',
           },
           {
             id: 'secnet-l6-s2',
             stepNumber: 2,
+            title: 'Inspeccionar open-access antes de retirarla',
+            description:
+              'Comprueba la red, dirección, protocolo, rango de origen, tags y estado de la regla. La salida compartida muestra open-access en acme-vpc como regla de ingreso que permite TCP.',
+            command:
+              'gcloud compute firewall-rules describe open-access --format="yaml(name,network,direction,priority,allowed,sourceRanges,targetTags,disabled)"',
+            tip: 'Confirma que la regla es demasiado permisiva en acme-vpc antes de pasar al siguiente paso. No borres reglas default-allow-* de la red default para este reto.',
+          },
+          {
+            id: 'secnet-l6-s3',
+            stepNumber: 3,
+            title: 'Retirar la regla de ingreso demasiado permisiva',
+            description:
+              'Si la inspección confirma que open-access permite ingreso demasiado amplio en acme-vpc, elimina esa regla identificada.',
+            command: 'gcloud compute firewall-rules delete open-access --quiet',
+            tip: 'Ejecuta este comando solo después de comprobar la regla en el paso anterior. No elimines reglas de otras redes.',
+          },
+          {
+            id: 'secnet-l6-s4',
+            stepNumber: 4,
             title: 'Iniciar el bastion y confirmar que no tenga IP pública',
             description:
               'Inicia la instancia bastion detenida y comprueba que la dirección IP externa esté vacía.',
@@ -4232,8 +4250,8 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             tip: 'La segunda orden no debe devolver una IP externa. El bastion no debe tener IP pública.',
           },
           {
-            id: 'secnet-l6-s3',
-            stepNumber: 3,
+            id: 'secnet-l6-s5',
+            stepNumber: 5,
             title: 'Permitir SSH al bastion únicamente desde IAP',
             description:
               'Asigna al bastion el tag indicado por Skills y crea una regla TCP 22 desde el rango oficial de IAP.',
@@ -4242,8 +4260,8 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             tip: 'El tag debe coincidir con el valor que muestra el intento activo. No permitas SSH desde 0.0.0.0/0.',
           },
           {
-            id: 'secnet-l6-s4',
-            stepNumber: 4,
+            id: 'secnet-l6-s6',
+            stepNumber: 6,
             title: 'Permitir HTTP público y asignar los tags de juice-shop',
             description:
               'Asigna a juice-shop los tags HTTP e SSH interno. Crea la regla pública únicamente para TCP 80 y dirigida al tag HTTP.',
@@ -4252,8 +4270,8 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             tip: 'Usa los tags que muestra el intento activo; sus sufijos pueden cambiar. No abras SSH al mundo.',
           },
           {
-            id: 'secnet-l6-s5',
-            stepNumber: 5,
+            id: 'secnet-l6-s7',
+            stepNumber: 7,
             title: 'Permitir SSH interno a juice-shop desde acme-mgmt-subnet',
             description:
               'Obtén el CIDR de acme-mgmt-subnet en la región us-west1 y crea una regla TCP 22 dirigida solo al tag SSH interno de juice-shop.',
@@ -4262,8 +4280,8 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             tip: 'Comprueba que el CIDR impreso corresponde a acme-mgmt-subnet. Si no encuentras la subred en us-west1, consulta su región con `gcloud compute networks subnets list --filter="name=acme-mgmt-subnet" --format="table(name,region,ipCidrRange,network)"`. No uses 0.0.0.0/0 para SSH.',
           },
           {
-            id: 'secnet-l6-s6',
-            stepNumber: 6,
+            id: 'secnet-l6-s8',
+            stepNumber: 8,
             title: 'Validar el acceso SSH en dos saltos',
             description:
               'Conéctate al bastion con IAP y, desde esa sesión, conéctate por SSH a juice-shop mediante su dirección interna.',

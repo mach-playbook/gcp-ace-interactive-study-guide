@@ -106,28 +106,43 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
 * **Validación:** Confirma el camino cliente → bastion vía IAP → `juice-shop` por IP interna y comprueba que HTTP público siga funcionando.
 * **Importante:** Inspecciona la VPC, reglas y tags de la sesión para usar los nombres y el CIDR exactos; no asumas valores de sesiones anteriores.
 * **Comandos para el intento actual:** La sesión observada usa la zona `us-west1-a`, la red `acme-vpc` y los tags `grant-ssh-iap-ingress-ql-497`, `grant-http-ingress-ql-497` y `grant-ssh-internal-ingress-ql-497`. Los sufijos pueden variar entre intentos; confirma los valores en Skills antes de ejecutarlos.
-  ```bash
-  gcloud compute firewall-rules describe open-access --format="yaml(name,network,direction,allowed,sourceRanges,targetTags,disabled)"
-  ```
-  Si confirmas que `open-access` permite ingreso demasiado amplio en `acme-vpc`, elimínala con:
-  ```bash
-  gcloud compute firewall-rules delete open-access --quiet
-  ```
-
-  ```bash
-  gcloud compute instances start bastion --zone=us-west1-a
-  gcloud compute instances describe bastion --zone=us-west1-a --format='value(networkInterfaces[].accessConfigs[].natIP)'
-  gcloud compute instances add-tags bastion --zone=us-west1-a --tags=grant-ssh-iap-ingress-ql-497
-  gcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=grant-ssh-iap-ingress-ql-497
-
-  gcloud compute instances add-tags juice-shop --zone=us-west1-a --tags=grant-http-ingress-ql-497,grant-ssh-internal-ingress-ql-497
-  gcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=grant-http-ingress-ql-497
-
-  ACME_MGMT_CIDR=$(gcloud compute networks subnets describe acme-mgmt-subnet --region=us-west1 --format="value(ipCidrRange)")
-  printf 'CIDR de acme-mgmt-subnet: %s\n' "$ACME_MGMT_CIDR"
-  gcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges="$ACME_MGMT_CIDR" --target-tags=grant-ssh-internal-ingress-ql-497
-  gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap
-  ```
+  1. Lista las reglas de firewall y las instancias:
+     ```bash
+     gcloud compute firewall-rules list && gcloud compute instances list
+     ```
+  2. Inspecciona `open-access` antes de eliminarla:
+     ```bash
+     gcloud compute firewall-rules describe open-access --format="yaml(name,network,direction,priority,allowed,sourceRanges,targetTags,disabled)"
+     ```
+  3. Si confirmas que `open-access` permite ingreso demasiado amplio en `acme-vpc`, elimínala:
+     ```bash
+     gcloud compute firewall-rules delete open-access --quiet
+     ```
+  4. Inicia el bastion y confirma que no tenga IP pública:
+     ```bash
+     gcloud compute instances start bastion --zone=us-west1-a
+     gcloud compute instances describe bastion --zone=us-west1-a --format='value(networkInterfaces[].accessConfigs[].natIP)'
+     ```
+  5. Asigna el tag de IAP al bastion y crea la regla SSH:
+     ```bash
+     gcloud compute instances add-tags bastion --zone=us-west1-a --tags=grant-ssh-iap-ingress-ql-497
+     gcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=grant-ssh-iap-ingress-ql-497
+     ```
+  6. Asigna los tags a `juice-shop` y crea la regla HTTP pública:
+     ```bash
+     gcloud compute instances add-tags juice-shop --zone=us-west1-a --tags=grant-http-ingress-ql-497,grant-ssh-internal-ingress-ql-497
+     gcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=grant-http-ingress-ql-497
+     ```
+  7. Obtén el CIDR real de la subred y crea la regla SSH interna:
+     ```bash
+     ACME_MGMT_CIDR=$(gcloud compute networks subnets describe acme-mgmt-subnet --region=us-west1 --format="value(ipCidrRange)")
+     printf 'CIDR de acme-mgmt-subnet: %s\n' "$ACME_MGMT_CIDR"
+     gcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges="$ACME_MGMT_CIDR" --target-tags=grant-ssh-internal-ingress-ql-497
+     ```
+  8. Conéctate al bastion mediante IAP y luego a `juice-shop`:
+     ```bash
+     gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap
+     ```
   Cuando el SSH vía IAP abra una shell en el bastion, ejecuta allí:
   ```bash
   ssh juice-shop

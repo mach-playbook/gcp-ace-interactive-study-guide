@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-03] - Comandos copiables para listar e inspeccionar reglas GSP322
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Separados listar, inspeccionar y eliminar `open-access` en pasos interactivos distintos, con comandos copiables para cada acción.
+* Desglosada la secuencia completa del Challenge Lab en ocho pasos; actualizadas las pruebas unitarias, BDD y la guía curricular.
+* Aclarado que la captura previa mostraba Lab 1 y que los comandos del reto están en Lab 6: Challenge.
+
+---
+
 ## [2026-12-03] - Comandos operativos del Challenge Lab GSP322
 
 ### Agente Responsable:

@@ -56,7 +56,7 @@ describe('Unit Tests: Course 654 - Build a Secure Google Cloud Network', () => {
     expect(challengeLab).toBeDefined();
     expect(challengeLab?.labNumber).toBe(6);
     expect(challengeLab?.durationMinutes).toBe(20);
-    expect(challengeLab?.steps.length).toBe(6);
+    expect(challengeLab?.steps.length).toBe(8);
     expect(
       challengeLab?.keyConcepts.some((concept) => concept.includes('35.235.240.0/20'))
     ).toBe(true);
