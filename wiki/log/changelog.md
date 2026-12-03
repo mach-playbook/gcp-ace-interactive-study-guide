@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-03] - Comandos operativos del Challenge Lab GSP322
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Ampliados los pasos interactivos y la guía del curso 654 con comandos para inspeccionar/eliminar `open-access`, iniciar el bastion, asignar tags y crear las reglas IAP, HTTP e SSH interno.
+* Añadida la consulta dinámica del CIDR de `acme-mgmt-subnet`, con advertencias para no borrar reglas de la red `default` ni reutilizar tags de otra sesión.
+* Actualizadas las pruebas unitarias y BDD para cubrir la secuencia ampliada del Challenge Lab.
+
+---
+
 ## [2026-12-03] - Validación del catálogo Skills.google y corrección de referencias
 
 ### Agente Responsable:

@@ -73,4 +73,26 @@ describe('Feature: Students learn from course labs and exam references', () => {
       });
     });
   });
+
+  it('Given the student opens Course 654 Lab 6, Then the session-specific firewall commands and IAP validation are available', () => {
+    const course = coursesData.find((item) => item.templateId === '654');
+    if (!course) {
+      throw new Error('Course 654 is missing from the course catalog');
+    }
+
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(
+      screen.getByRole('button', { name: /Lab 6: Challenge/i })
+    );
+
+    expect(screen.getByText(/firewall-rules describe open-access/)).toBeInTheDocument();
+    expect(screen.getByText(/instances start bastion --zone=us-west1-a/)).toBeInTheDocument();
+    expect(screen.getByText(/grant-ssh-iap-ingress-ql-497/)).toBeInTheDocument();
+    expect(screen.getByText(/grant-http-ingress-ql-497/)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/grant-ssh-internal-ingress-ql-497/)
+    ).toHaveLength(2);
+    expect(screen.getByText(/ACME_MGMT_CIDR/)).toBeInTheDocument();
+    expect(screen.getByText(/--tunnel-through-iap/)).toBeInTheDocument();
+  });
 });

@@ -4214,39 +4214,62 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           {
             id: 'secnet-l6-s1',
             stepNumber: 1,
-            title: 'Inspeccionar reglas y preparar el bastion privado',
+            title: 'Inspeccionar y retirar reglas de ingreso demasiado permisivas',
             description:
-              'Identifica y elimina las reglas de firewall excesivamente permisivas. Inicia bastion y verifica que no tenga una IP externa.',
-            command: 'gcloud compute firewall-rules list && gcloud compute instances list',
-            tip: 'Confirma los nombres de la VPC, tags y reglas en la sesión; no asumas que los valores de otro intento siguen vigentes.',
+              'Inspecciona la regla open-access antes de eliminarla. En este intento aparece en acme-vpc como ingreso que permite TCP. Las reglas default-allow-* pertenecen a la red default y no afectan a estas instancias.',
+            command:
+              'gcloud compute firewall-rules describe open-access --format="yaml(name,network,direction,allowed,sourceRanges,targetTags,disabled)"',
+            tip: 'Si confirmas que open-access permite ingreso demasiado amplio en acme-vpc, elimínala con `gcloud compute firewall-rules delete open-access --quiet`. No elimines reglas de otras redes por el nombre solamente.',
           },
           {
             id: 'secnet-l6-s2',
             stepNumber: 2,
-            title: 'Permitir SSH al bastion únicamente mediante IAP',
+            title: 'Iniciar el bastion y confirmar que no tenga IP pública',
             description:
-              'Crea una regla de ingreso TCP 22 desde 35.235.240.0/20 dirigida al network tag de bastion y asigna ese tag a la instancia.',
+              'Inicia la instancia bastion detenida y comprueba que la dirección IP externa esté vacía.',
             command:
-              'gcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=<SSH_IAP_TAG>',
-            tip: 'Usa únicamente el tag asignado al bastion; no abras SSH con el rango 0.0.0.0/0.',
+              "gcloud compute instances start bastion --zone=us-west1-a\ngcloud compute instances describe bastion --zone=us-west1-a --format='value(networkInterfaces[].accessConfigs[].natIP)'",
+            tip: 'La segunda orden no debe devolver una IP externa. El bastion no debe tener IP pública.',
           },
           {
             id: 'secnet-l6-s3',
             stepNumber: 3,
-            title: 'Configurar HTTP público y SSH interno para juice-shop',
+            title: 'Permitir SSH al bastion únicamente desde IAP',
             description:
-              'Permite TCP 80 desde internet hacia el tag HTTP de juice-shop. Para SSH, permite TCP 22 solo desde el CIDR real de acme-mgmt-subnet hacia su tag SSH interno.',
+              'Asigna al bastion el tag indicado por Skills y crea una regla TCP 22 desde el rango oficial de IAP.',
             command:
-              'gcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=<HTTP_TAG>\ngcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=<ACME_MGMT_SUBNET_CIDR> --target-tags=<SSH_INTERNAL_TAG>',
-            tip: 'Consulta el CIDR y los tags exactos de la sesión. No uses 0.0.0.0/0 para la regla SSH interna.',
+              'gcloud compute instances add-tags bastion --zone=us-west1-a --tags=grant-ssh-iap-ingress-ql-497\ngcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=grant-ssh-iap-ingress-ql-497',
+            tip: 'El tag debe coincidir con el valor que muestra el intento activo. No permitas SSH desde 0.0.0.0/0.',
           },
           {
             id: 'secnet-l6-s4',
             stepNumber: 4,
+            title: 'Permitir HTTP público y asignar los tags de juice-shop',
+            description:
+              'Asigna a juice-shop los tags HTTP e SSH interno. Crea la regla pública únicamente para TCP 80 y dirigida al tag HTTP.',
+            command:
+              'gcloud compute instances add-tags juice-shop --zone=us-west1-a --tags=grant-http-ingress-ql-497,grant-ssh-internal-ingress-ql-497\ngcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=grant-http-ingress-ql-497',
+            tip: 'Usa los tags que muestra el intento activo; sus sufijos pueden cambiar. No abras SSH al mundo.',
+          },
+          {
+            id: 'secnet-l6-s5',
+            stepNumber: 5,
+            title: 'Permitir SSH interno a juice-shop desde acme-mgmt-subnet',
+            description:
+              'Obtén el CIDR de acme-mgmt-subnet en la región us-west1 y crea una regla TCP 22 dirigida solo al tag SSH interno de juice-shop.',
+            command:
+              'ACME_MGMT_CIDR=$(gcloud compute networks subnets describe acme-mgmt-subnet --region=us-west1 --format="value(ipCidrRange)")\nprintf \'CIDR de acme-mgmt-subnet: %s\\n\' "$ACME_MGMT_CIDR"\ngcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges="$ACME_MGMT_CIDR" --target-tags=grant-ssh-internal-ingress-ql-497',
+            tip: 'Comprueba que el CIDR impreso corresponde a acme-mgmt-subnet. Si no encuentras la subred en us-west1, consulta su región con `gcloud compute networks subnets list --filter="name=acme-mgmt-subnet" --format="table(name,region,ipCidrRange,network)"`. No uses 0.0.0.0/0 para SSH.',
+          },
+          {
+            id: 'secnet-l6-s6',
+            stepNumber: 6,
             title: 'Validar el acceso SSH en dos saltos',
             description:
-              'Abre SSH a bastion mediante IAP desde Compute Engine y, desde esa sesión, conéctate por SSH a juice-shop usando su dirección interna.',
-            tip: 'El acceso directo de internet a TCP 22 debe permanecer bloqueado; HTTP público a juice-shop debe seguir disponible.',
+              'Conéctate al bastion con IAP y, desde esa sesión, conéctate por SSH a juice-shop mediante su dirección interna.',
+            command:
+              'gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap',
+            tip: 'Una vez dentro del bastion, ejecuta `ssh juice-shop` (o usa su IP interna actual). Comprueba que SSH directo desde internet siga bloqueado y que HTTP público funcione.',
           },
         ],
       },
