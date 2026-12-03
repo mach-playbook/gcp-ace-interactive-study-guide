@@ -80,14 +80,31 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
 * **Fundamento Técnico:**
   * Las políticas de Cloud Armor se asocian directamente al **Backend Service** del Application Load Balancer en el borde de la red de Google (GFE).
   * Permite reglas de denegación por IP (`--src-ip-ranges`), filtrado geográfico y reglas preconfiguradas WAF (OWASP Top 10) devolviendo código `403 Forbidden` antes de alcanzar las VMs.
+* **Pregunta de verificación:** Para identificar la región del backend, selecciona **Server Location** y **Hostname**. `Server Location` muestra la zona; `Hostname` identifica el MIG de `Region 1` o `Region 2`. `Client IP` identifica al cliente, no la región.
 
-### Lab 5: Enhance Application Reliability and Scalability with Internal Load Balancing (ID: 464660)
-* **Objetivo:** Crear dos Managed Instance Groups (MIGs) en la misma región y configurar un **Internal Load Balancer** para distribuir tráfico privado entre ambos backends sin exponer la aplicación a internet público.
-* **Fundamento Técnico:**
-  * El tráfico interno nunca abandona la red VPC; requiere reglas de cortafuegos que permitan el acceso desde la subred cliente y desde los rangos oficiales de Google Health Checks (`130.211.0.0/22` y `35.191.0.0/16`).
+### Lab 5: Enhance Application Reliability and Scalability with Internal Load Balancing (GSP216 / ID: 592555; referencia anterior: 464660)
+* **Duración y nivel:** 35 minutos, 5 créditos, Intermediate.
+* **Objetivo:** Crear dos Managed Instance Groups (MIGs) en zonas distintas de la misma región y configurar un **Internal Load Balancer** para distribuir tráfico privado entre ambos backends sin exponer la aplicación a internet público.
+* **Recorrido del laboratorio:**
+  1. Configura `app-allow-http` para TCP 80 desde `10.10.0.0/16` y `app-allow-health-check` para los rangos `130.211.0.0/22` y `35.191.0.0/16`, dirigidos al tag `lb-backend`.
+  2. Crea plantillas globales para `subnet-a` y `subnet-b`, dos MIGs en zonas distintas con autoscaling de 1 a 2 instancias, y `utility-vm` para probar conectividad.
+  3. Configura un Network Load Balancer passthrough interno con ambos MIGs y health check TCP en el puerto 80; reserva `10.10.30.5` como IP frontend estática en `subnet-b`.
+  4. Ejecuta varias solicitudes HTTP a la IP del balanceador desde `utility-vm` y confirma respuestas de ambos grupos.
+* **Pregunta formativa:** *Which of these fields identify the location of the backend?* Selecciona **Server Hostname** y **Server Location**; **Client IP** corresponde al cliente.
+* **Fundamento Técnico:** El Internal Load Balancer es regional y privado. Los MIGs deben estar en la misma región, sus health checks deben estar permitidos por firewall y los clientes necesitan conectividad a la VPC.
+* **Guía curada:** [skills-course-654-lab5-internal-load-balancing.md](../raw/skills-course-654-lab5-internal-load-balancing.md).
 
-### Lab 6: Build a Secure Google Cloud Network: Challenge Lab (ID: 464661)
-* **Objetivo:** Reto práctico integrador sin guía paso a paso para endurecer el acceso SSH remoto mediante IAP, reemplazar reglas de cortafuegos permisivas (`open-access`) por reglas granulares con etiquetas de red para HTTP y SSH interno desde bastión, y validar conectividad hacia la aplicación privada.
+### Lab 6: Build a Secure Google Cloud Network: Challenge Lab (GSP322 / ID: 592556; referencia anterior: 464661)
+* **Duración y nivel:** 20 minutos, 5 créditos, Intermediate.
+* **Objetivo:** Endurecer `juice-shop` y usar `bastion` como único punto de entrada administrativo. El reto se califica por el estado final y no proporciona pasos guiados.
+* **Requisitos:**
+  * El bastion debe estar iniciado, sin IP pública y aceptar SSH solo desde IAP (`35.235.240.0/20`) por TCP 22.
+  * `juice-shop` debe aceptar HTTP público por TCP 80, limitado a su tag de red.
+  * SSH hacia `juice-shop` debe permitirse solo desde el CIDR real de `acme-mgmt-subnet`, por TCP 22 y con su tag de red.
+  * Elimina reglas excesivamente permisivas. No permitas SSH desde `0.0.0.0/0`.
+* **Validación:** Confirma el camino cliente → bastion vía IAP → `juice-shop` por IP interna y comprueba que HTTP público siga funcionando.
+* **Importante:** Inspecciona la VPC, reglas y tags de la sesión para usar los nombres y el CIDR exactos; no asumas valores de sesiones anteriores.
+* **Guía curada:** [skills-course-654-lab6-challenge-gsp322.md](../raw/skills-course-654-lab6-challenge-gsp322.md).
 
 ---
 

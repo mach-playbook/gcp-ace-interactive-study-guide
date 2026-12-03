@@ -4117,6 +4117,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'Google Cloud Armor Security Policies',
           'IP Denylist en el borde (HTTP 403)',
           'Stress testing con siege',
+          'Server Location y Hostname identifican la región del backend; Client IP identifica al cliente.',
         ],
         steps: [
           {
@@ -4145,35 +4146,53 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         id: 'secnet-lab-5',
         labNumber: 5,
         title: 'Enhance Application Reliability and Scalability with Internal Load Balancing',
-        durationMinutes: 45,
+        durationMinutes: 35,
         type: 'guided',
         description:
-          'Crea dos Managed Instance Groups en la misma región y configura un Internal Load Balancer sobre ellos para exponer una aplicación interna de alta disponibilidad sin acceso desde internet público (Lab ID: 464660).',
+          'Lab GSP216 (ID actual: 592555; referencia anterior del proyecto: 464660). Crea dos Managed Instance Groups en zonas distintas de la misma región y configura un Internal Load Balancer privado para distribuir el tráfico entre ellos.',
         keyConcepts: [
           'Internal Load Balancing (Regional)',
           'Managed Instance Groups (MIGs) multi-zona',
           'Health Checks (130.211.0.0/22, 35.191.0.0/16)',
           'Acceso exclusivo dentro de la VPC privada',
+          'Server Hostname y Server Location identifican la ubicación del backend; Client IP identifica al cliente.',
         ],
         steps: [
           {
             id: 'secnet-l5-s1',
             stepNumber: 1,
-            title: 'Habilitar reglas de firewall para tráfico interno y Google Health Checks',
+            title: 'Crear reglas de firewall para HTTP interno y health checks',
             description:
-              'Permite conexiones desde el rango de la subred cliente y los bloques de sondeo de Google hacia los dos Managed Instance Groups.',
+              'En my-internal-app, permite TCP 80 desde 10.10.0.0/16 y los sondeos TCP desde 130.211.0.0/22 y 35.191.0.0/16. Aplica ambas reglas al tag lb-backend.',
             command:
-              'gcloud compute firewall-rules create allow-health-check --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=130.211.0.0/22,35.191.0.0/16 --target-tags=backend-service',
-            tip: 'Sin acceso de Health Checks, el Internal Load Balancer no distribuirá tráfico hacia los MIGs.',
+              'gcloud compute firewall-rules create app-allow-http --network=my-internal-app --target-tags=lb-backend --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=10.10.0.0/16\ngcloud compute firewall-rules create app-allow-health-check --network=my-internal-app --target-tags=lb-backend --direction=INGRESS --action=ALLOW --rules=tcp --source-ranges=130.211.0.0/22,35.191.0.0/16',
+            tip: 'La primera regla admite clientes de las subredes internas; la segunda permite que Google compruebe la salud de los backends.',
           },
           {
             id: 'secnet-l5-s2',
             stepNumber: 2,
-            title: 'Validar el balanceo interno desde una VM cliente en la misma región',
+            title: 'Crear las plantillas, los MIGs y la VM cliente',
             description:
-              'Ejecuta solicitudes HTTP repetidas hacia la IP privada del Internal Load Balancer para comprobar la distribución entre ambos MIGs.',
-            command: 'curl -s http://<INTERNAL_LB_IP>',
-            tip: 'El Internal Load Balancer asigna una IP privada RFC 1918 perteneciente a la subred regional.',
+              'Crea plantillas globales e2-micro sin IP externa, con tag lb-backend, en subnet-a y subnet-b. Despliega un MIG por plantilla en zonas distintas de la misma región, con autoscaling de 1 a 2 instancias, CPU objetivo 80% e inicialización de 45 segundos. Crea utility-vm en subnet-a con IP interna 10.10.20.50.',
+            command: 'curl 10.10.20.2\ncurl 10.10.30.2',
+            tip: 'Confirma las IPs internas reales en Compute Engine; las direcciones de ejemplo pueden variar. El startup script muestra Client IP, Server Hostname y Server Location.',
+          },
+          {
+            id: 'secnet-l5-s3',
+            stepNumber: 3,
+            title: 'Configurar el Internal Load Balancer regional',
+            description:
+              'Crea un Network Load Balancer passthrough interno en my-internal-app. Agrega instance-group-1 y instance-group-2 como backends, configura un health check TCP en el puerto 80 y reserva el frontend estático 10.10.30.5 en subnet-b para el puerto 80.',
+            tip: 'Al ser un servicio regional, ambos MIGs deben pertenecer a la misma región; ubícalos en zonas distintas para tolerar fallas zonales.',
+          },
+          {
+            id: 'secnet-l5-s4',
+            stepNumber: 4,
+            title: 'Verificar el tráfico y reconocer la ubicación del backend',
+            description:
+              'Desde utility-vm, consulta varias veces la IP del balanceador y comprueba que las respuestas provengan de ambos MIGs.',
+            command: 'curl http://10.10.30.5',
+            tip: 'Server Hostname y Server Location identifican la ubicación del backend; Client IP muestra al cliente. La IP del balanceador solo es accesible desde la VPC.',
           },
         ],
       },
@@ -4181,36 +4200,53 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         id: 'secnet-lab-6',
         labNumber: 6,
         title: 'Build a Secure Google Cloud Network: Challenge Lab',
-        durationMinutes: 45,
+        durationMinutes: 20,
         type: 'challenge',
         description:
-          'Laboratorio de desafío evaluado sin guía paso a paso: asegura el acceso SSH remoto mediante IAP, elimina reglas abiertas peligrosas e implementa reglas de firewall etiquetadas para el bastión y el servidor de aplicación (Lab ID: 464661).',
+          'GSP322 (ID actual: 592556; referencia anterior del proyecto: 464661). Reto de 20 minutos para proteger juice-shop: SSH al bastion solo vía IAP, SSH interno desde acme-mgmt-subnet y HTTP público etiquetado.',
         keyConcepts: [
-          'Eliminación de regla permisiva open-access',
-          'Regla SSH vía IAP (35.235.240.0/20) hacia bastion',
-          'Regla HTTP etiquetada hacia juice-shop',
-          'SSH interno desde subred de administración',
+          'El bastion no debe tener IP pública y recibe SSH únicamente desde IAP (35.235.240.0/20)',
+          'juice-shop expone solo HTTP público por TCP 80, limitado por tag',
+          'SSH a juice-shop solo desde el CIDR real de acme-mgmt-subnet y su tag',
+          'Eliminar reglas excesivamente permisivas; no permitir SSH desde 0.0.0.0/0',
         ],
         steps: [
           {
             id: 'secnet-l6-s1',
             stepNumber: 1,
-            title: 'Eliminar la regla de firewall permisiva y crear acceso SSH vía IAP',
+            title: 'Inspeccionar reglas y preparar el bastion privado',
             description:
-              'Remueve la regla open-access insegura, inicia la instancia bastion y crea la regla de ingreso TCP 22 desde 35.235.240.0/20 con la etiqueta asignada al bastión.',
-            command:
-              'gcloud compute firewall-rules delete open-access --quiet && gcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=<SSH_TAG>',
-            tip: 'Verifica los nombres exactos de etiquetas de red y subredes especificados en tu sesión del Challenge Lab.',
+              'Identifica y elimina las reglas de firewall excesivamente permisivas. Inicia bastion y verifica que no tenga una IP externa.',
+            command: 'gcloud compute firewall-rules list && gcloud compute instances list',
+            tip: 'Confirma los nombres de la VPC, tags y reglas en la sesión; no asumas que los valores de otro intento siguen vigentes.',
           },
           {
             id: 'secnet-l6-s2',
             stepNumber: 2,
-            title: 'Habilitar HTTP público etiquetado y SSH interno desde la subred del bastión',
+            title: 'Permitir SSH al bastion únicamente mediante IAP',
             description:
-              'Crea la regla HTTP (TCP 80) para el servidor web etiquetado y una regla de SSH interno restringida al rango CIDR de la subred del bastión para saltar hacia la instancia de aplicación.',
+              'Crea una regla de ingreso TCP 22 desde 35.235.240.0/20 dirigida al network tag de bastion y asigna ese tag a la instancia.',
             command:
-              'gcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=<HTTP_TAG>',
-            tip: 'Comprueba la conectividad final saltando por IAP al bastión y desde ahí haciendo SSH interno a la VM de aplicación.',
+              'gcloud compute firewall-rules create allow-ssh-iap --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=<SSH_IAP_TAG>',
+            tip: 'Usa únicamente el tag asignado al bastion; no abras SSH con el rango 0.0.0.0/0.',
+          },
+          {
+            id: 'secnet-l6-s3',
+            stepNumber: 3,
+            title: 'Configurar HTTP público y SSH interno para juice-shop',
+            description:
+              'Permite TCP 80 desde internet hacia el tag HTTP de juice-shop. Para SSH, permite TCP 22 solo desde el CIDR real de acme-mgmt-subnet hacia su tag SSH interno.',
+            command:
+              'gcloud compute firewall-rules create allow-http-app --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=<HTTP_TAG>\ngcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges=<ACME_MGMT_SUBNET_CIDR> --target-tags=<SSH_INTERNAL_TAG>',
+            tip: 'Consulta el CIDR y los tags exactos de la sesión. No uses 0.0.0.0/0 para la regla SSH interna.',
+          },
+          {
+            id: 'secnet-l6-s4',
+            stepNumber: 4,
+            title: 'Validar el acceso SSH en dos saltos',
+            description:
+              'Abre SSH a bastion mediante IAP desde Compute Engine y, desde esa sesión, conéctate por SSH a juice-shop usando su dirección interna.',
+            tip: 'El acceso directo de internet a TCP 22 debe permanecer bloqueado; HTTP público a juice-shop debe seguir disponible.',
           },
         ],
       },

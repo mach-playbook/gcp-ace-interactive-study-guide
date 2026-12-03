@@ -37,9 +37,24 @@ describe('Unit Tests: Course 654 - Build a Secure Google Cloud Network', () => {
     expect(lab3?.durationMinutes).toBe(20);
     expect(lab3?.steps.length).toBe(4);
 
+    const lab5 = course654?.labs.find((l) => l.id === 'secnet-lab-5');
+    expect(lab5?.durationMinutes).toBe(35);
+    expect(lab5?.steps.length).toBe(4);
+    expect(
+      lab5?.keyConcepts.some(
+        (concept) =>
+          concept.includes('Server Hostname') && concept.includes('Server Location')
+      )
+    ).toBe(true);
+
     const challengeLab = course654?.labs.find((l) => l.type === 'challenge');
     expect(challengeLab).toBeDefined();
     expect(challengeLab?.labNumber).toBe(6);
+    expect(challengeLab?.durationMinutes).toBe(20);
+    expect(challengeLab?.steps.length).toBe(4);
+    expect(
+      challengeLab?.keyConcepts.some((concept) => concept.includes('35.235.240.0/20'))
+    ).toBe(true);
   });
 
   it('should validate every lab step has non-empty title, description, and command', () => {

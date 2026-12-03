@@ -4,6 +4,53 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-02] - Actualización del Challenge Lab (Course 654 / GSP322 / 592556)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* **Guía Curada (`wiki/raw/skills-course-654-lab6-challenge-gsp322.md`)**:
+  * Añadidos el escenario `juice-shop`, las restricciones de acceso, el rango IAP y los criterios de validación del reto.
+  * Registrada la referencia anterior `464661` junto al código y Skills Lab ID actuales `GSP322 / 592556`.
+* **Síntesis Curricular y Catálogo**:
+  * Actualizado el Lab 6 a 20 minutos y ampliadas sus reglas de firewall, tags y pasos de validación en `wiki/courses/build-a-secure-google-cloud-network.md` y `src/data/coursesData.ts`.
+* **Índice y pruebas**:
+  * Registrada la guía en `wiki/index.md`; añadidas aserciones de duración, cantidad de pasos y rango IAP en `tests/unit/secureNetworkCourse.test.ts`.
+
+---
+
+## [2026-12-02] - Ingesta del Lab 5: Internal Load Balancing (Course 654 / GSP216 / 592555)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* **Guía Curada (`wiki/raw/skills-course-654-lab5-internal-load-balancing.md`)**:
+  * Añadido el flujo de cuatro tareas: reglas de firewall, plantillas y MIGs multi-zona, configuración del balanceador interno y validación desde una VM cliente.
+  * Registrada la referencia anterior `464660` junto al código y Skills Lab ID actuales `GSP216 / 592555`.
+* **Síntesis Curricular (`wiki/courses/build-a-secure-google-cloud-network.md`)**:
+  * Completada la sección Lab 5 con su configuración, duración, pasos y respuesta formativa (`Server Hostname` y `Server Location`).
+* **Catálogo Interactivo (`src/data/coursesData.ts`)**:
+  * Actualizado el Lab 5 a 35 minutos y añadido su secuencia de cuatro pasos, parámetros y pregunta formativa.
+* **Índice y pruebas**:
+  * Registrada la guía en `wiki/index.md`; ampliadas las aserciones del Lab 5 en `tests/unit/secureNetworkCourse.test.ts`.
+
+---
+
+## [2026-12-02] - Aclaración sobre la región del backend (Lab 4)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* **Síntesis Curricular (`wiki/courses/build-a-secure-google-cloud-network.md`)**:
+  * Añadida la respuesta de la pregunta de verificación: los campos que identifican la región del backend son **Server Location** y **Hostname**; **Client IP** corresponde al cliente.
+* **Catálogo Interactivo (`src/data/coursesData.ts`)**:
+  * Añadido el mismo concepto a los conceptos clave del Lab 4.
+
+---
+
 ## [2026-11-27] - Actualización de Directivas Operativas en AGENTS.md (Codebase Memory, Gobernanza Tripartita, OKF v0.2 y DevSecOps)
 
 ### Agente Responsable:

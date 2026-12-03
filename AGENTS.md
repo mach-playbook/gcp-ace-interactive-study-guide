@@ -105,3 +105,10 @@ La rama `main` está enlazada directamente con el despliegue automático de GitH
    npm run test:unit && npm run test:bdd
    ```
 2. **CRITERIO DE BLOQUEO:** Si alguna prueba unitaria o escenario BDD falla, **QUEDA ESTRICTAMENTE PROHIBIDO** realizar el push a `main` hasta diagnosticar y resolver el fallo.
+
+## 5. Respuesta única (sin duplicados)
+1. Escribe la respuesta final completa una sola vez, dentro del resumen de `task_complete`, con enlaces Markdown a los archivos.
+2. El texto previo a `task_complete` se colapsa en "Completed N steps" y el usuario no lo ve: no lo uses para la respuesta final.
+3. Nunca escribas la misma respuesta como texto y luego la repitas en `task_complete`.
+4. Si el sistema pide terminar y la respuesta ya se entregó, cierra con una línea sin repetir contenido.
+5. Antes de cerrar, verifica que ninguna tabla, consulta o lista aparezca dos veces.
