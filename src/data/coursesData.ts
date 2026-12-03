@@ -4297,7 +4297,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             description:
               'Sal de la primera sesión de bastion para configurar la clave pública de Cloud Shell en juice-shop.',
             command: 'exit',
-            tip: 'Ejecuta exit en el prompt terminado en @bastion. Después debes volver al prompt @cloudshell para los siguientes comandos.',
+            tip: 'Ejecuta exit en el prompt terminado en @bastion. En el intento validado gcloud mostró return code 255 tras cerrar la sesión; si ya volviste al prompt @cloudshell, continúa. Si no alcanzaste @bastion, no avances.',
           },
           {
             id: 'secnet-l6-s10',

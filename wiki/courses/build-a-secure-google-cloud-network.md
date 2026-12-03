@@ -148,6 +148,7 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
      ```bash
      exit
      ```
+     En el intento validado gcloud mostró `exited with return code [255]` después del cierre intencional; si ya volviste al prompt de Cloud Shell, continúa. Si no llegaste a `@bastion`, no avances.
   10. Comprueba OS Login y las claves de metadatos del proyecto y de `juice-shop`:
      ```bash
      gcloud compute project-info describe --format="yaml(commonInstanceMetadata.items)"
