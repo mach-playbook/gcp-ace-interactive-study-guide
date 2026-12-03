@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-03] - Completar el acceso SSH de dos saltos en GSP322
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Documentada la primera conexión IAP que genera y registra la clave en `bastion`, y la salida de vuelta a Cloud Shell.
+* Añadida la comprobación de OS Login/metadatos, la autorización de la clave pública en `juice-shop` y el uso de `ssh-agent` con agent forwarding.
+* Ampliadas las secuencias interactiva y curricular a 15 pasos; BDD y pruebas unitarias verifican los comandos de autenticación y los dos saltos.
+
+---
+
 ## [2026-12-03] - Comandos copiables para listar e inspeccionar reglas GSP322
 
 ### Agente Responsable:

@@ -95,7 +95,13 @@ describe('Feature: Students learn from course labs and exam references', () => {
       screen.getAllByText(/grant-ssh-internal-ingress-ql-497/)
     ).toHaveLength(2);
     expect(screen.getByText(/ACME_MGMT_CIDR/)).toBeInTheDocument();
-    expect(screen.getByText(/--tunnel-through-iap/)).toBeInTheDocument();
+    expect(screen.getAllByText(/--tunnel-through-iap/)).toHaveLength(2);
+    expect(screen.getByText(/project-info describe/)).toBeInTheDocument();
+    expect(screen.getByText(/ssh-keys=/)).toBeInTheDocument();
+    expect(screen.getByText(/ssh-agent bash/)).toBeInTheDocument();
+    expect(screen.getAllByText(/ssh-add -l/)).toHaveLength(2);
+    expect(screen.getByText(/--ssh-flag=.*-A/)).toBeInTheDocument();
+    expect(screen.getByText(/^exit$/)).toBeInTheDocument();
     expect(screen.getByText(/^ssh juice-shop$/)).toBeInTheDocument();
   });
 });

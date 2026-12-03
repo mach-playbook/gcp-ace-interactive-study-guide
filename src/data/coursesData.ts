@@ -4208,6 +4208,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'El bastion no debe tener IP pública y recibe SSH únicamente desde IAP (35.235.240.0/20)',
           'juice-shop expone solo HTTP público por TCP 80, limitado por tag',
           'SSH a juice-shop solo desde el CIDR real de acme-mgmt-subnet y su tag',
+          'Autorizar la clave pública de Cloud Shell en juice-shop y reenviar la identidad SSH desde Cloud Shell al bastion',
           'Eliminar reglas excesivamente permisivas; no permitir SSH desde 0.0.0.0/0',
         ],
         steps: [
@@ -4282,21 +4283,79 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           {
             id: 'secnet-l6-s8',
             stepNumber: 8,
-            title: 'Conectarse al bastion mediante IAP',
+            title: 'Abrir una primera sesión IAP para generar la clave de Cloud Shell',
             description:
-              'Abre una sesión SSH en bastion usando el túnel seguro de IAP.',
+              'Conéctate una primera vez para que gcloud genere la clave SSH si aún no existe y la registre en bastion. Esta conexión también confirma el acceso IAP.',
             command:
               'gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap',
-            tip: 'Cuando se abra la shell del bastion, ejecuta el paso siguiente desde esa sesión; no desde Cloud Shell.',
+            tip: 'Si aparece "Updating project ssh metadata...failed" pero gcloud actualiza los metadatos de la instancia y abre la shell, continúa. La clave queda registrada en bastion, no necesariamente en juice-shop.',
           },
           {
             id: 'secnet-l6-s9',
             stepNumber: 9,
+            title: 'Volver a Cloud Shell',
+            description:
+              'Sal de la primera sesión de bastion para configurar la clave pública de Cloud Shell en juice-shop.',
+            command: 'exit',
+            tip: 'Ejecuta exit en el prompt terminado en @bastion. Después debes volver al prompt @cloudshell para los siguientes comandos.',
+          },
+          {
+            id: 'secnet-l6-s10',
+            stepNumber: 10,
+            title: 'Comprobar OS Login y las claves SSH configuradas',
+            description:
+              'Revisa los metadatos del proyecto y de juice-shop antes de añadir la clave. En el intento validado, OS Login no estaba habilitado y juice-shop no tenía una clave ssh-keys propia.',
+            command:
+              'gcloud compute project-info describe --format="yaml(commonInstanceMetadata.items)"\ngcloud compute instances describe juice-shop --zone=us-west1-a --format="yaml(metadata.items)"',
+            tip: 'Continúa con claves de metadatos solo si enable-oslogin no está en TRUE y juice-shop no tiene ya ssh-keys. Si la instancia tiene claves existentes, consérvalas al añadir una nueva; no las reemplaces.',
+          },
+          {
+            id: 'secnet-l6-s11',
+            stepNumber: 11,
+            title: 'Autorizar en juice-shop la clave pública de Cloud Shell',
+            description:
+              'Añade la clave pública generada por gcloud a los metadatos de la instancia juice-shop. Esto autoriza la identidad SSH sin abrir el firewall ni copiar la clave privada al bastion.',
+            command:
+              'gcloud compute instances add-metadata juice-shop --zone=us-west1-a --metadata="ssh-keys=$(whoami):$(cat ~/.ssh/google_compute_engine.pub)"',
+            tip: 'En este intento, juice-shop no tenía ssh-keys existentes y OS Login no estaba activado. Si tu salida difiere, conserva las claves actuales o usa el flujo de OS Login correspondiente.',
+          },
+          {
+            id: 'secnet-l6-s12',
+            stepNumber: 12,
+            title: 'Iniciar un subshell con el agente SSH',
+            description:
+              'Inicia un subshell de bash con ssh-agent para reenviar la clave privada de Cloud Shell sin copiarla al bastion.',
+            command: 'ssh-agent bash',
+            tip: 'Ejecuta este comando por separado y espera el nuevo prompt. Puede seguir mostrando @cloudshell; el subshell conserva el agente para los pasos siguientes.',
+          },
+          {
+            id: 'secnet-l6-s13',
+            stepNumber: 13,
+            title: 'Cargar y verificar la clave en ssh-agent',
+            description:
+              'Carga en el agente la clave que gcloud creó y confirma que aparece como identidad disponible.',
+            command:
+              'ssh-add ~/.ssh/google_compute_engine\nssh-add -l',
+            tip: 'ssh-add debe responder "Identity added" y ssh-add -l debe listar una identidad. Si el primer comando pide passphrase, usa la que configuraste al generar la clave.',
+          },
+          {
+            id: 'secnet-l6-s14',
+            stepNumber: 14,
+            title: 'Reconectarse al bastion con agent forwarding',
+            description:
+              'Abre el túnel IAP hacia bastion y reenvía el agente SSH para que juice-shop pueda verificar la clave privada que permanece en Cloud Shell.',
+            command:
+              'gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap --ssh-flag="-A"',
+            tip: 'Continúa únicamente cuando el prompt termine en @bastion. El aviso de fallo al actualizar metadatos del proyecto no impide la conexión si gcloud entra a la instancia.',
+          },
+          {
+            id: 'secnet-l6-s15',
+            stepNumber: 15,
             title: 'Conectarse a juice-shop desde bastion',
             description:
-              'Desde la shell del bastion, abre SSH a juice-shop por su nombre interno.',
+              'Desde el prompt @bastion, usa el agente reenviado para abrir SSH a juice-shop por su nombre interno.',
             command: 'ssh juice-shop',
-            tip: 'Este comando se ejecuta dentro del bastion. Comprueba que SSH directo desde internet siga bloqueado y que HTTP público funcione.',
+            tip: 'No ejecutes este comando en Cloud Shell: allí el nombre interno juice-shop no resuelve. La conexión correcta termina en el prompt @juice-shop.',
           },
         ],
       },

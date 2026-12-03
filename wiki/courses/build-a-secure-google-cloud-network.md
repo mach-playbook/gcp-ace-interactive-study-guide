@@ -139,14 +139,44 @@ Este Skill Badge de nivel intermedio valida competencias prácticas para diseña
      printf 'CIDR de acme-mgmt-subnet: %s\n' "$ACME_MGMT_CIDR"
      gcloud compute firewall-rules create allow-ssh-internal --network=acme-vpc --direction=INGRESS --action=ALLOW --rules=tcp:22 --source-ranges="$ACME_MGMT_CIDR" --target-tags=grant-ssh-internal-ingress-ql-497
      ```
-  8. Conéctate al bastion mediante IAP:
+  8. Abre una primera sesión IAP para generar la clave de Cloud Shell:
      ```bash
      gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap
      ```
-  9. Cuando se abra la shell del bastion, conéctate a `juice-shop` desde esa sesión:
+     Si aparece `Updating project ssh metadata...failed` pero gcloud actualiza los metadatos de la instancia y abre la shell, continúa: la clave quedó registrada en `bastion`, no necesariamente en `juice-shop`.
+  9. Vuelve a Cloud Shell:
+     ```bash
+     exit
+     ```
+  10. Comprueba OS Login y las claves de metadatos del proyecto y de `juice-shop`:
+     ```bash
+     gcloud compute project-info describe --format="yaml(commonInstanceMetadata.items)"
+     gcloud compute instances describe juice-shop --zone=us-west1-a --format="yaml(metadata.items)"
+     ```
+     En el intento validado OS Login no estaba habilitado y `juice-shop` no tenía `ssh-keys`. Si `enable-oslogin` está en `TRUE`, las claves de metadatos se ignoran; si ya hay `ssh-keys` en la instancia, consérvalas al añadir una nueva.
+  11. Autoriza en `juice-shop` la clave pública generada por gcloud:
+     ```bash
+     gcloud compute instances add-metadata juice-shop --zone=us-west1-a --metadata="ssh-keys=$(whoami):$(cat ~/.ssh/google_compute_engine.pub)"
+     ```
+  12. Inicia un subshell con el agente SSH; ejecútalo por separado y espera el nuevo prompt:
+     ```bash
+     ssh-agent bash
+     ```
+  13. Carga la clave y verifica que el agente la tenga:
+     ```bash
+     ssh-add ~/.ssh/google_compute_engine
+     ssh-add -l
+     ```
+  14. Reingresa al bastion mediante IAP con agent forwarding:
+     ```bash
+     gcloud compute ssh bastion --zone=us-west1-a --tunnel-through-iap --ssh-flag="-A"
+     ```
+     Continúa solo cuando el prompt termine en `@bastion`. La clave privada permanece en Cloud Shell; no la copies al bastion.
+  15. Desde el prompt `@bastion`, conéctate a `juice-shop`:
      ```bash
      ssh juice-shop
      ```
+     No ejecutes `ssh juice-shop` desde Cloud Shell: ese nombre interno solo resuelve dentro de la VPC. La conexión correcta termina en el prompt `@juice-shop`.
   Las reglas `default-allow-*` mencionadas en la salida de ejemplo pertenecen a la red `default` y no aplican a estas instancias de `acme-vpc`. No las borres para este reto sin otra justificación. Verifica el CIDR consultado y que `juice-shop` tenga asignados ambos tags antes de revisar el progreso.
 * **Guía curada:** [skills-course-654-lab6-challenge-gsp322.md](../raw/skills-course-654-lab6-challenge-gsp322.md).
 
