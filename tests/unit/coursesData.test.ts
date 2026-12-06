@@ -40,6 +40,7 @@ describe('Unit Tests: Courses Data Integrity', () => {
           }
         });
       });
+
     });
 
     it('should contain the official Google Health Check CIDR blocks', () => {
@@ -79,6 +80,36 @@ describe('Unit Tests: Courses Data Integrity', () => {
       coursesData.forEach((c) => {
         expect(c.category.trim()).not.toBe('');
         expect(c.duration.trim()).not.toBe('');
+      });
+    });
+
+    describe('Unit Tests: Course 645 - Implement Cloud Security Fundamentals', () => {
+      const course645 = coursesData.find((course) => course.templateId === '645');
+
+      it('should include the current GSP064 Lab 1 without replacing the Course 637 entry', () => {
+        const course637 = coursesData.find((course) => course.templateId === '637');
+
+        expect(course645).toBeDefined();
+        expect(course645?.title).toBe(
+          'Implement Cloud Security Fundamentals on Google Cloud'
+        );
+        expect(course645?.labs).toHaveLength(1);
+        expect(course645?.labs[0].id).toBe('cloudsec-lab-1-593316');
+        expect(course645?.labs[0].title).toBe('Manage Access Control with IAM');
+        expect(course645?.labs[0].durationMinutes).toBe(15);
+        expect(
+          course637?.labs.find((lab) => lab.id === 'appdev-lab-3')?.title
+        ).toBe('Manage Access Control with IAM');
+      });
+
+      it('should cover role revocation, least-privilege access, and object verification', () => {
+        const commands = course645?.labs[0].steps
+          .map((step) => step.command ?? '')
+          .join('\n');
+
+        expect(commands).toContain('remove-iam-policy-binding');
+        expect(commands).toContain('roles/storage.objectViewer');
+        expect(commands).toContain('gcloud storage ls');
       });
     });
   });

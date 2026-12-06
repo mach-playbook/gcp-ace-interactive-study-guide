@@ -104,4 +104,31 @@ describe('Feature: Students learn from course labs and exam references', () => {
     expect(screen.getByText(/^exit$/)).toBeInTheDocument();
     expect(screen.getByText(/^ssh juice-shop$/)).toBeInTheDocument();
   });
+
+  it('Given the student opens Course 645 Lab 1, Then the IAM exercise and its copyable commands are available', () => {
+    const course = coursesData.find((item) => item.templateId === '645');
+    if (!course) {
+      throw new Error('Course 645 is missing from the course catalog');
+    }
+
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(screen.getByRole('button', { name: /Lab 1: Guiado/i }));
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'Manage Access Control with IAM',
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/gcloud projects get-iam-policy/)).toBeInTheDocument();
+    expect(screen.getByText(/gcloud storage buckets create/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/gcloud projects remove-iam-policy-binding/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/gcloud projects add-iam-policy-binding/)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/gcloud storage ls/)).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(7);
+  });
 });

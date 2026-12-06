@@ -1,0 +1,71 @@
+---
+title: Implement Cloud Security Fundamentals on Google Cloud (Course 645)
+type: course
+tags: [Google Cloud, IAM, Cloud Storage, ACE, course-645]
+created: 2026-12-03
+updated: 2026-12-03
+status: draft
+---
+
+# Implement Cloud Security Fundamentals on Google Cloud
+
+- **Course ID:** `645`
+- **Nivel:** Intermedio / Skill Badge
+- **Estado de esta guía:** parcial; contiene el primer laboratorio de siete y todavía no incorpora el Challenge Lab.
+- **Fuente:** [Manage Access Control with IAM (GSP064 / Skills ID 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md)
+- **URL oficial:** https://www.skills.google/course_templates/645
+- **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
+
+El curso prepara para implementar controles de seguridad en Google Cloud con IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. El Lab 1 enseña a distinguir permisos de proyecto de permisos específicos de servicio usando dos identidades y Cloud Storage.
+
+## Lab 1: Manage Access Control with IAM
+
+- **Identificador:** `GSP064`, Skills ID `593316`
+- **Duración:** 15 minutos | **Créditos:** 1
+- **Objetivo:** comprobar el alcance de roles básicos, retirar un rol de proyecto y sustituirlo por acceso de menor privilegio para objetos de Cloud Storage.
+
+> El proyecto también contiene GSP064 en el Course 637 con Skills ID `592543`. Es la misma denominación y código de laboratorio, pero corresponde a otra entrada del catálogo; conserva ambos IDs y usa `593316` para este curso 645.
+
+### Secuencia de práctica
+
+1. Abre sesiones separadas como Username 1 (Owner) y Username 2 (Viewer). Compara Browser, Viewer, Editor y Owner en IAM. Username 2 no puede conceder roles porque no tiene `resourcemanager.projects.setIamPolicy`.
+2. Con Username 1, crea un bucket multi-región y carga `sample.txt`. Como alternativa a la consola, Cloud Shell puede generar un nombre globalmente único y subir el archivo:
+   ```bash
+   BUCKET_NAME="${GOOGLE_CLOUD_PROJECT}-iam-lab-$(date +%s)"
+   printf "IAM lab sample\n" > sample.txt
+   gcloud storage buckets create "gs://${BUCKET_NAME}" --location=US
+   gcloud storage cp sample.txt "gs://${BUCKET_NAME}/sample.txt"
+   printf "Bucket: %s\n" "$BUCKET_NAME"
+   ```
+3. Con Username 2, confirma que `roles/viewer` permite consultar el bucket y sus objetos:
+   ```bash
+   gcloud storage ls "gs://<BUCKET_NAME>/"
+   ```
+4. Con Username 1, elimina la vinculación `roles/viewer` de Username 2. Espera la propagación IAM, que puede tardar hasta 80 segundos; el laboratorio aconseja esperar hasta dos minutos antes de volver a comprobar.
+5. Con Username 2, repite el listado y confirma el error de permisos esperado.
+6. Con Username 1, concede a Username 2 el rol predefinido `roles/storage.objectViewer`.
+7. Con Username 2, vuelve a ejecutar `gcloud storage ls "gs://<BUCKET_NAME>/"`. Debe poder leer los objetos sin recuperar el rol Viewer de proyecto.
+
+Para conceder y revocar esos roles desde Cloud Shell, ejecuta como Username 1 y reemplaza el correo por el que muestra el panel del laboratorio:
+
+```bash
+gcloud projects remove-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
+  --member="user:<USERNAME_2_EMAIL>" \
+  --role="roles/viewer"
+
+gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
+  --member="user:<USERNAME_2_EMAIL>" \
+  --role="roles/storage.objectViewer"
+```
+
+### Claves para el examen ACE
+
+- Los roles básicos se aplican ampliamente: Browser permite explorar la jerarquía, Viewer leer recursos, Editor modificar recursos y Owner también administrar IAM y facturación.
+- Las concesiones IAM se acumulan. Retirar Viewer y conceder un rol predefinido distinto demuestra cómo reducir privilegios sin dejar de permitir una tarea concreta.
+- `roles/storage.objectViewer` permite listar y leer objetos en el alcance de la vinculación; no equivale a volver a dar lectura general del proyecto.
+- Si un cambio de política parece no surtir efecto, espera la propagación antes de diagnosticarlo como una configuración incorrecta.
+
+### Referencias relacionadas
+
+- [Lab GSP064 en Course 637 (Skills ID 592543)](./set-up-an-app-dev-environment-on-google-cloud.md#lab-3-manage-access-control-with-iam-lab-id-gsp064--592543)
+- [Reglas de jerarquía e IAM](../cheatsheets/iam-hierarchy-rules.md)

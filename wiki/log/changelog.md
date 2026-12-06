@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-03] - Ingesta inicial del Course 645 y su Lab 1 de IAM
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Añadido al catálogo el curso 645 con el Lab 1 `Manage Access Control with IAM` (GSP064 / Skills ID 593316); conservada la entrada previa del Course 637 (Skills ID 592543).
+* Documentados los flujos de dos identidades, creación/listado de bucket, revocación del rol Viewer y concesión de `roles/storage.objectViewer`.
+* Añadidas pruebas unitarias y BDD para el curso y los siete pasos; actualizados el índice, la fuente observada y la guía curricular parcial.
+
+---
+
 ## [2026-12-03] - Completar el acceso SSH de dos saltos en GSP322
 
 ### Agente Responsable:

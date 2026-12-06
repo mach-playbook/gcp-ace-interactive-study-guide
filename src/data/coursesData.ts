@@ -4459,5 +4459,215 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
       },
     ],
   },
+  {
+    id: 'gcp-course-645',
+    slug: 'implement-cloud-security-fundamentals-google-cloud',
+    templateId: '645',
+    title: 'Implement Cloud Security Fundamentals on Google Cloud',
+    shortDescription:
+      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. Esta guía incorpora por ahora el Lab 1 de 7.',
+    duration: 'Lab 1: 15 minutos',
+    level: 'Intermedio / Skill Badge',
+    category: 'Security & IAM',
+    badge: 'Google Cloud Skill Badge Course',
+    overview:
+      'Guía parcial del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El catálogo oficial también incluye seis laboratorios guiados más y el Challenge Lab 593323, pendientes de incorporar.',
+    classificationMatrix: [
+      {
+        lbType: 'Cloud IAM',
+        layer: 'Identity and Access Management',
+        scope: 'Organización, proyecto y recurso',
+        trafficScheme: 'Políticas IAM basadas en principal, rol y recurso',
+        architecture:
+          'Roles básicos para permisos amplios y roles predefinidos para acceso específico',
+        useCase:
+          'Separar la administración del proyecto del acceso de lectura a objetos en Cloud Storage.',
+      },
+    ],
+    labs: [
+      {
+        id: 'cloudsec-lab-1-593316',
+        labNumber: 1,
+        title: 'Manage Access Control with IAM',
+        durationMinutes: 15,
+        type: 'guided',
+        description:
+          'GSP064 (Skills ID 593316): compara los roles Owner y Viewer con dos identidades, revoca el acceso general al proyecto y concede acceso específico a objetos de Cloud Storage.',
+        keyConcepts: [
+          'Principal + rol + recurso forman la base de las políticas de IAM.',
+          'Los roles básicos (Browser, Viewer, Editor y Owner) abarcan permisos a nivel de proyecto.',
+          'Las políticas IAM son aditivas y sus cambios pueden tardar hasta 80 segundos en propagarse.',
+          'roles/storage.objectViewer concede lectura de objetos sin volver a asignar el rol amplio roles/viewer.',
+        ],
+        steps: [
+          {
+            id: 'cloudsec-l1-s1',
+            stepNumber: 1,
+            title: 'Comparar las identidades y los roles básicos de IAM',
+            description:
+              'Abre sesiones separadas como Username 1 (Owner) y Username 2 (Viewer). En IAM & Admin, compara Browser, Viewer, Editor y Owner; el Viewer no puede conceder roles porque carece de resourcemanager.projects.setIamPolicy.',
+            command:
+              'gcloud projects get-iam-policy "$GOOGLE_CLOUD_PROJECT" --format="table(bindings.role,bindings.members)"',
+            tip: 'Ejecuta el comando con Username 1. Usa la consola con Username 2 para confirmar que Grant access está deshabilitado.',
+          },
+          {
+            id: 'cloudsec-l1-s2',
+            stepNumber: 2,
+            title: 'Crear un bucket multi-región y subir sample.txt',
+            description:
+              'Con Username 1, crea un bucket con nombre globalmente único en la ubicación multi-región US y sube sample.txt. El bloque usa Cloud Shell como alternativa al flujo de la consola.',
+            command:
+              'BUCKET_NAME="${GOOGLE_CLOUD_PROJECT}-iam-lab-$(date +%s)"\nprintf "IAM lab sample\\n" > sample.txt\ngcloud storage buckets create "gs://${BUCKET_NAME}" --location=US\ngcloud storage cp sample.txt "gs://${BUCKET_NAME}/sample.txt"\nprintf "Bucket: %s\\n" "$BUCKET_NAME"',
+            tip: 'Anota el nombre impreso como Bucket: ...; lo necesitarás en las sesiones de Username 2. En la consola también puedes crear el bucket y cargar cualquier archivo .txt o .html, renombrándolo a sample.txt.',
+          },
+          {
+            id: 'cloudsec-l1-s3',
+            stepNumber: 3,
+            title: 'Verificar el acceso heredado de Viewer',
+            description:
+              'Con Username 2, abre Cloud Storage y confirma que puede ver el bucket. También puedes listar su objeto desde Cloud Shell.',
+            command: 'gcloud storage ls "gs://<BUCKET_NAME>/"',
+            tip: 'Sustituye <BUCKET_NAME> por el nombre anotado en el paso anterior. El rol de proyecto roles/viewer permite consultar los recursos antes de revocar el acceso.',
+          },
+          {
+            id: 'cloudsec-l1-s4',
+            stepNumber: 4,
+            title: 'Revocar el rol Viewer de Username 2',
+            description:
+              'Con Username 1, elimina la vinculación roles/viewer desde IAM & Admin. El comando equivalente revoca ese rol a nivel de proyecto.',
+            command:
+              'gcloud projects remove-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \\\n  --member="user:<USERNAME_2_EMAIL>" \\\n  --role="roles/viewer"',
+            tip: 'Reemplaza <USERNAME_2_EMAIL> por la dirección exacta del panel del laboratorio. Ejecuta como Username 1, no como Viewer.',
+          },
+          {
+            id: 'cloudsec-l1-s5',
+            stepNumber: 5,
+            title: 'Confirmar que la revocación se propagó',
+            description:
+              'Con Username 2, vuelve a Cloud Storage o ejecuta el comando para confirmar que ya no puede listar el bucket.',
+            command: 'gcloud storage ls "gs://<BUCKET_NAME>/"',
+            tip: 'Se espera un error de permisos. La propagación puede tardar hasta 80 segundos; si aún funciona, espera hasta dos minutos y vuelve a intentar.',
+          },
+          {
+            id: 'cloudsec-l1-s6',
+            stepNumber: 6,
+            title: 'Conceder el rol específico Storage Object Viewer',
+            description:
+              'Con Username 1, asigna a Username 2 el rol predefinido roles/storage.objectViewer para permitir lectura de objetos sin restaurar su acceso general al proyecto.',
+            command:
+              'gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \\\n  --member="user:<USERNAME_2_EMAIL>" \\\n  --role="roles/storage.objectViewer"',
+            tip: 'Si recibes un error al guardar la política, espera unos minutos y repite: las identidades y permisos del laboratorio pueden tardar en estar disponibles.',
+          },
+          {
+            id: 'cloudsec-l1-s7',
+            stepNumber: 7,
+            title: 'Verificar lectura de objetos con Username 2',
+            description:
+              'Desde Cloud Shell de Username 2, lista los objetos del bucket. Debe aparecer sample.txt aunque Username 2 ya no tenga el rol Viewer del proyecto.',
+            command: 'gcloud storage ls "gs://<BUCKET_NAME>/"',
+            tip: 'Sustituye <BUCKET_NAME> por el valor anotado y espera la propagación si recibes temporalmente AccessDeniedException.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      {
+        trap: 'Confundir roles/viewer con roles/storage.objectViewer',
+        solution:
+          'roles/viewer concede lectura amplia de recursos del proyecto; roles/storage.objectViewer se limita a lectura de objetos dentro del alcance donde se asigna.',
+      },
+      {
+        trap: 'Asumir que un cambio de IAM es instantáneo',
+        solution:
+          'La evaluación de políticas es eventualmente consistente: espera hasta 80 segundos (o dos minutos según el laboratorio) antes de concluir que una revocación no funcionó.',
+      },
+      {
+        trap: 'Usar una identidad Viewer para modificar la política del proyecto',
+        solution:
+          'Se requiere resourcemanager.projects.setIamPolicy; en este laboratorio Username 1 (Owner) administra IAM y Username 2 verifica el acceso limitado.',
+      },
+    ],
+    quiz: [
+      {
+        id: 'cloudsec-q1',
+        question:
+          '¿Qué permiso explica que Username 2, con roles/viewer, no pueda conceder roles desde IAM?',
+        options: [
+          'storage.objects.list',
+          'resourcemanager.projects.setIamPolicy',
+          'compute.instances.start',
+          'iam.serviceAccounts.actAs',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Cambiar la política IAM requiere resourcemanager.projects.setIamPolicy, que no forma parte del rol Viewer.',
+      },
+      {
+        id: 'cloudsec-q2',
+        question:
+          'Después de retirar roles/viewer, ¿qué rol permite a Username 2 leer objetos de Cloud Storage con menor privilegio?',
+        options: [
+          'roles/editor',
+          'roles/owner',
+          'roles/storage.objectViewer',
+          'roles/browser',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Storage Object Viewer ofrece permisos de lectura de objetos en Cloud Storage sin restaurar el rol Viewer a nivel de proyecto.',
+      },
+      {
+        id: 'cloudsec-q3',
+        question:
+          '¿Qué debes hacer si la consola todavía permite acceso inmediatamente después de revocar Viewer?',
+        options: [
+          'Asignar Owner y quitarlo enseguida',
+          'Esperar la propagación de IAM y volver a verificar',
+          'Eliminar el proyecto',
+          'Cambiar la región del bucket',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Los cambios de política pueden tardar hasta 80 segundos en propagarse; el laboratorio recomienda esperar hasta dos minutos antes de volver a comprobar.',
+      },
+      {
+        id: 'cloudsec-q4',
+        question:
+          '¿Qué describe mejor roles/browser frente a roles/viewer?',
+        options: [
+          'Browser permite explorar la jerarquía, pero no ver los recursos internos del proyecto.',
+          'Browser permite modificar recursos y Viewer los elimina.',
+          'Ambos conceden administración de políticas IAM.',
+          'Viewer solo permite iniciar VMs.',
+        ],
+        correctIndex: 0,
+        explanation:
+          'roles/browser se limita a explorar la jerarquía de recursos; roles/viewer permite acciones de lectura sobre recursos existentes.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Principal',
+        definition:
+          'Identidad (por ejemplo, un usuario o una cuenta de servicio) a la que una política IAM concede o deniega permisos.',
+      },
+      {
+        term: 'Rol básico',
+        definition:
+          'Rol primitivo como Browser, Viewer, Editor u Owner, con permisos amplios aplicados generalmente a nivel de proyecto.',
+      },
+      {
+        term: 'Rol predefinido',
+        definition:
+          'Conjunto de permisos administrado por Google y orientado a un servicio o función concreta, como roles/storage.objectViewer.',
+      },
+      {
+        term: 'Propagación de IAM',
+        definition:
+          'Tiempo requerido para que un cambio de política se refleje en los servicios; el laboratorio indica hasta 80 segundos.',
+      },
+    ],
+  },
 ];
 
