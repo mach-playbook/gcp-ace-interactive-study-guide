@@ -93,7 +93,7 @@ describe('Unit Tests: Courses Data Integrity', () => {
         expect(course645?.title).toBe(
           'Implement Cloud Security Fundamentals on Google Cloud'
         );
-        expect(course645?.labs).toHaveLength(1);
+        expect(course645?.labs).toHaveLength(2);
         expect(course645?.labs[0].id).toBe('cloudsec-lab-1-593316');
         expect(course645?.labs[0].title).toBe('Manage Access Control with IAM');
         expect(course645?.labs[0].durationMinutes).toBe(15);
@@ -110,6 +110,25 @@ describe('Unit Tests: Courses Data Integrity', () => {
         expect(commands).toContain('remove-iam-policy-binding');
         expect(commands).toContain('roles/storage.objectViewer');
         expect(commands).toContain('gcloud storage ls');
+      });
+
+      it('should include Lab 2 IAM Custom Roles with the full role lifecycle', () => {
+        const lab2 = course645?.labs[1];
+        const commands = lab2?.steps.map((step) => step.command ?? '').join('\n');
+
+        expect(lab2?.id).toBe('cloudsec-lab-2-593317');
+        expect(lab2?.title).toBe('IAM Custom Roles');
+        expect(lab2?.durationMinutes).toBe(15);
+        expect(lab2?.steps).toHaveLength(11);
+        [
+          'list-testable-permissions',
+          'list-grantable-roles',
+          'iam roles create editor',
+          '--add-permissions',
+          '--stage DISABLED',
+          'iam roles delete viewer',
+          'iam roles undelete viewer',
+        ].forEach((fragment) => expect(commands).toContain(fragment));
       });
     });
   });

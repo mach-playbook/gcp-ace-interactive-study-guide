@@ -1,9 +1,9 @@
 ---
 title: Implement Cloud Security Fundamentals on Google Cloud (Course 645)
 type: course
-tags: [Google Cloud, IAM, Cloud Storage, ACE, course-645]
+tags: [Google Cloud, IAM, Cloud Storage, custom-roles, ACE, course-645]
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-05
 status: draft
 ---
 
@@ -11,10 +11,11 @@ status: draft
 
 - **Course ID:** `645`
 - **Nivel:** Intermedio / Skill Badge
-- **Estado de esta guía:** parcial; contiene el primer laboratorio de siete y todavía no incorpora el Challenge Lab.
-- **Fuente:** [Manage Access Control with IAM (GSP064 / Skills ID 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md)
+- **Estado de esta guía:** parcial; contiene los dos primeros laboratorios de siete y todavía no incorpora el Challenge Lab.
+- **Fuentes:** [Manage Access Control with IAM (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md) y [IAM Custom Roles (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md)
 - **URL oficial:** https://www.skills.google/course_templates/645
 - **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
+- **URL del Lab 2:** https://www.skills.google/course_templates/645/labs/593317
 
 El curso prepara para implementar controles de seguridad en Google Cloud con IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. El Lab 1 enseña a distinguir permisos de proyecto de permisos específicos de servicio usando dos identidades y Cloud Storage.
 
@@ -65,7 +66,32 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 - `roles/storage.objectViewer` permite listar y leer objetos en el alcance de la vinculación; no equivale a volver a dar lectura general del proyecto.
 - Si un cambio de política parece no surtir efecto, espera la propagación antes de diagnosticarlo como una configuración incorrecta.
 
+## Lab 2: IAM Custom Roles
+
+- **Identificador:** `GSP190`, Skills ID `593317`
+- **Duración:** 15 minutos | **Créditos:** 1
+- **Objetivo:** consultar permisos y roles otorgables y gestionar el ciclo de vida de roles personalizados desde Cloud Shell.
+
+### Secuencia de práctica
+
+1. Permisos disponibles: `gcloud iam list-testable-permissions //cloudresourcemanager.googleapis.com/projects/$DEVSHELL_PROJECT_ID`.
+2. Metadatos de un rol: `gcloud iam roles describe roles/viewer`.
+3. Roles otorgables: `gcloud iam list-grantable-roles //cloudresourcemanager.googleapis.com/projects/$DEVSHELL_PROJECT_ID`.
+4. Crear `editor` desde YAML (`--file role-definition.yaml`) y `viewer` con flags (`--title`, `--description`, `--permissions`, `--stage ALPHA`).
+5. Listar: `gcloud iam roles list --project $DEVSHELL_PROJECT_ID` (personalizados) y `gcloud iam roles list` (predefinidos).
+6. Actualizar `editor` con `describe` + `--file` (el etag debe coincidir) y `viewer` con `--add-permissions storage.buckets.get,storage.buckets.list`.
+7. Deshabilitar con `--stage DISABLED`, eliminar con `gcloud iam roles delete` y restaurar con `gcloud iam roles undelete` dentro de 7 días.
+
+### Claves para el examen ACE
+
+- Los roles personalizados se crean a nivel de proyecto (`--project`) o de organización (`--organization`) y requieren `iam.roles.create`.
+- Google no actualiza los roles personalizados cuando aparecen permisos nuevos; los predefinidos sí se actualizan.
+- El `etag` evita sobrescribir cambios concurrentes: la actualización solo se escribe si coincide con el valor vigente.
+- Deshabilitar o eliminar un rol deja las vinculaciones inactivas, no las borra. Eliminado: 7 días para restaurar, luego 30 días de eliminación permanente (ID reutilizable a los 37 días).
+- Para retirar un rol gradualmente, usa la etapa `DEPRECATED` con `deprecation_message`.
+
 ### Referencias relacionadas
 
 - [Lab GSP064 en Course 637 (Skills ID 592543)](./set-up-an-app-dev-environment-on-google-cloud.md#lab-3-manage-access-control-with-iam-lab-id-gsp064--592543)
 - [Reglas de jerarquía e IAM](../cheatsheets/iam-hierarchy-rules.md)
+- [Fuente observada del Lab 2](../raw/skills-course-645-lab2-iam-custom-roles.md)

@@ -4465,13 +4465,13 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
     templateId: '645',
     title: 'Implement Cloud Security Fundamentals on Google Cloud',
     shortDescription:
-      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. Esta guía incorpora por ahora el Lab 1 de 7.',
-    duration: 'Lab 1: 15 minutos',
+      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. Esta guía incorpora por ahora los Labs 1 y 2 de 7.',
+    duration: 'Labs 1-2: 30 minutos',
     level: 'Intermedio / Skill Badge',
     category: 'Security & IAM',
     badge: 'Google Cloud Skill Badge Course',
     overview:
-      'Guía parcial del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El catálogo oficial también incluye seis laboratorios guiados más y el Challenge Lab 593323, pendientes de incorporar.',
+      'Guía parcial del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El segundo, IAM Custom Roles (GSP190, Skills ID 593317), crea, actualiza, deshabilita, elimina y restaura roles personalizados con gcloud. El catálogo oficial también incluye cinco laboratorios guiados más y el Challenge Lab 593323, pendientes de incorporar.',
     classificationMatrix: [
       {
         lbType: 'Cloud IAM',
@@ -4482,6 +4482,16 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'Roles básicos para permisos amplios y roles predefinidos para acceso específico',
         useCase:
           'Separar la administración del proyecto del acceso de lectura a objetos en Cloud Storage.',
+      },
+      {
+        lbType: 'Roles personalizados de IAM',
+        layer: 'Identity and Access Management',
+        scope: 'Proyecto u organización',
+        trafficScheme: 'Roles definidos por el cliente con permisos seleccionados',
+        architecture:
+          'Conjunto de permisos con etapa (ALPHA, BETA, GA, DEPRECATED, DISABLED) y etag para control de concurrencia',
+        useCase:
+          'Aplicar mínimo privilegio cuando ningún rol predefinido ofrece exactamente los permisos necesarios.',
       },
     ],
     labs: [
@@ -4569,9 +4579,151 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           },
         ],
       },
+      {
+        id: 'cloudsec-lab-2-593317',
+        labNumber: 2,
+        title: 'IAM Custom Roles',
+        durationMinutes: 15,
+        type: 'guided',
+        description:
+          'GSP190 (Skills ID 593317): consulta permisos y roles otorgables, crea roles personalizados con YAML y con flags, los lista, actualiza (con etag), deshabilita, elimina y restaura desde Cloud Shell.',
+        keyConcepts: [
+          'Los roles predefinidos los mantiene Google; los personalizados los mantiene el cliente y no se actualizan solos con nuevos permisos.',
+          'Crear roles personalizados requiere iam.roles.create (Owner, roles/iam.roleAdmin o roles/iam.organizationRoleAdmin).',
+          'Un rol personalizado se define a nivel de proyecto (--project) o de organización (--organization).',
+          'El etag evita sobrescribir cambios concurrentes: la actualización solo se escribe si coincide con el valor actual.',
+          'Un rol deshabilitado (--stage DISABLED) inactiva sus vinculaciones; un rol eliminado se puede restaurar durante 7 días.',
+        ],
+        steps: [
+          {
+            id: 'cloudsec-l2-s1',
+            stepNumber: 1,
+            title: 'Ver los permisos disponibles para un recurso',
+            description:
+              'Abre Cloud Shell y lista los permisos que se pueden usar en roles personalizados dentro del proyecto. Los resultados indican la etapa (stage) y, en su caso, customRolesSupportLevel.',
+            command:
+              'gcloud iam list-testable-permissions //cloudresourcemanager.googleapis.com/projects/$DEVSHELL_PROJECT_ID',
+            tip: 'La salida es larga; filtra con grep, por ejemplo "| grep appengine.versions", para ubicar un permiso concreto.',
+          },
+          {
+            id: 'cloudsec-l2-s2',
+            stepNumber: 2,
+            title: 'Obtener los metadatos de un rol',
+            description:
+              'Consulta el ID, los permisos incluidos, la etapa y el etag de un rol predefinido o personalizado antes de basar un rol nuevo en él.',
+            command: 'gcloud iam roles describe roles/viewer',
+            tip: 'Para un rol personalizado usa el nombre corto con --project, como en "gcloud iam roles describe editor --project $DEVSHELL_PROJECT_ID".',
+          },
+          {
+            id: 'cloudsec-l2-s3',
+            stepNumber: 3,
+            title: 'Ver los roles otorgables sobre un recurso',
+            description:
+              'Lista todos los roles que se pueden asignar sobre el proyecto, con su nombre y título.',
+            command:
+              'gcloud iam list-grantable-roles //cloudresourcemanager.googleapis.com/projects/$DEVSHELL_PROJECT_ID',
+            tip: 'Distingue permisos (list-testable-permissions) de roles (list-grantable-roles).',
+          },
+          {
+            id: 'cloudsec-l2-s4',
+            stepNumber: 4,
+            title: 'Crear un rol personalizado con un archivo YAML',
+            description:
+              'Define role-definition.yaml con título, descripción, stage e includedPermissions, y crea el rol editor a nivel de proyecto.',
+            command:
+              'cat > role-definition.yaml <<\'EOF\'\ntitle: "Role Editor"\ndescription: "Edit access for App Versions"\nstage: "ALPHA"\nincludedPermissions:\n- appengine.versions.create\n- appengine.versions.delete\nEOF\n\ngcloud iam roles create editor --project $DEVSHELL_PROJECT_ID --file role-definition.yaml',
+            tip: 'El laboratorio usa nano; el heredoc genera el mismo archivo. Salida esperada: Created role [editor].',
+          },
+          {
+            id: 'cloudsec-l2-s5',
+            stepNumber: 5,
+            title: 'Crear un rol personalizado con flags',
+            description:
+              'Crea el rol viewer indicando título, descripción, permisos y etapa directamente en la línea de comandos.',
+            command:
+              'gcloud iam roles create viewer --project $DEVSHELL_PROJECT_ID \\\n  --title "Role Viewer" --description "Custom role description." \\\n  --permissions compute.instances.get,compute.instances.list --stage ALPHA',
+            tip: 'Las listas de permisos van separadas por comas y sin espacios.',
+          },
+          {
+            id: 'cloudsec-l2-s6',
+            stepNumber: 6,
+            title: 'Listar los roles personalizados y predefinidos',
+            description:
+              'Lista los roles personalizados del proyecto y después los roles predefinidos. Con --show-deleted también aparecen los roles eliminados.',
+            command:
+              'gcloud iam roles list --project $DEVSHELL_PROJECT_ID\ngcloud iam roles list',
+            tip: 'Usa --organization [ORGANIZATION_ID] para roles personalizados a nivel de organización.',
+          },
+          {
+            id: 'cloudsec-l2-s7',
+            stepNumber: 7,
+            title: 'Actualizar un rol con un archivo YAML (etag)',
+            description:
+              'Describe el rol editor, guarda la salida en new-role-definition.yaml, añade storage.buckets.get y storage.buckets.list en includedPermissions y aplica el archivo. El etag del archivo debe coincidir con el actual.',
+            command:
+              'gcloud iam roles describe editor --project $DEVSHELL_PROJECT_ID > new-role-definition.yaml\nsed -i \'/- appengine.versions.delete/a - storage.buckets.get\\n- storage.buckets.list\' new-role-definition.yaml\ngcloud iam roles update editor --project $DEVSHELL_PROJECT_ID \\\n  --file new-role-definition.yaml',
+            tip: 'Revisa el archivo con "cat new-role-definition.yaml" antes de actualizar. Si el etag cambió, vuelve a ejecutar describe.',
+          },
+          {
+            id: 'cloudsec-l2-s8',
+            stepNumber: 8,
+            title: 'Actualizar un rol con flags',
+            description:
+              'Agrega permisos de Cloud Storage al rol viewer con --add-permissions (también existen --remove-permissions y --permissions para reemplazar la lista).',
+            command:
+              'gcloud iam roles update viewer --project $DEVSHELL_PROJECT_ID \\\n  --add-permissions storage.buckets.get,storage.buckets.list',
+            tip: 'La respuesta muestra el nuevo etag y la lista completa de includedPermissions.',
+          },
+          {
+            id: 'cloudsec-l2-s9',
+            stepNumber: 9,
+            title: 'Deshabilitar un rol personalizado',
+            description:
+              'Cambia la etapa del rol viewer a DISABLED. Sus vinculaciones se inactivan y no conceden permisos aunque estén asignadas.',
+            command:
+              'gcloud iam roles update viewer --project $DEVSHELL_PROJECT_ID \\\n  --stage DISABLED',
+            tip: 'Para retirar un rol gradualmente usa la etapa DEPRECATED con un deprecation_message que indique el rol alternativo.',
+          },
+          {
+            id: 'cloudsec-l2-s10',
+            stepNumber: 10,
+            title: 'Eliminar un rol personalizado',
+            description:
+              'Elimina el rol viewer. Las vinculaciones existentes permanecen, pero inactivas.',
+            command:
+              'gcloud iam roles delete viewer --project $DEVSHELL_PROJECT_ID',
+            tip: 'Se puede restaurar durante 7 días; luego inicia una eliminación permanente de 30 días y el ID vuelve a estar disponible a los 37 días.',
+          },
+          {
+            id: 'cloudsec-l2-s11',
+            stepNumber: 11,
+            title: 'Restaurar un rol personalizado',
+            description:
+              'Dentro de la ventana de 7 días, restaura el rol eliminado.',
+            command:
+              'gcloud iam roles undelete viewer --project $DEVSHELL_PROJECT_ID',
+            tip: 'Tras restaurarlo, el rol vuelve con la etapa DISABLED que tenía; cámbiala si quieres reactivarlo.',
+          },
+        ],
+      },
     ],
     healthCheckRanges: [],
     examTraps: [
+      {
+        trap: 'Esperar que un rol personalizado se actualice solo con nuevos permisos',
+        solution:
+          'Google mantiene los roles predefinidos; los roles personalizados no se actualizan automáticamente y debes añadir los permisos nuevos tú mismo.',
+      },
+      {
+        trap: 'Creer que eliminar o deshabilitar un rol personalizado borra sus vinculaciones',
+        solution:
+          'Las vinculaciones permanecen pero quedan inactivas; el rol eliminado se puede restaurar con undelete durante 7 días.',
+      },
+      {
+        trap: 'Actualizar un rol personalizado sin considerar el etag',
+        solution:
+          'El etag protege contra sobrescrituras concurrentes: obtén la definición vigente con describe y reutiliza su etag al actualizar con --file.',
+      },
       {
         trap: 'Confundir roles/viewer con roles/storage.objectViewer',
         solution:
@@ -4645,6 +4797,48 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         explanation:
           'roles/browser se limita a explorar la jerarquía de recursos; roles/viewer permite acciones de lectura sobre recursos existentes.',
       },
+      {
+        id: 'cloudsec-q5',
+        question:
+          '¿Qué comando crea un rol personalizado a nivel de proyecto a partir de un archivo YAML?',
+        options: [
+          'gcloud iam roles create editor --project $DEVSHELL_PROJECT_ID --file role-definition.yaml',
+          'gcloud iam list-grantable-roles role-definition.yaml',
+          'gcloud projects add-iam-policy-binding --file role-definition.yaml',
+          'gcloud iam roles undelete editor --file role-definition.yaml',
+        ],
+        correctIndex: 0,
+        explanation:
+          'gcloud iam roles create acepta --file con la definición y requiere --project o --organization para fijar el nivel del rol.',
+      },
+      {
+        id: 'cloudsec-q6',
+        question:
+          '¿Para qué sirve el campo etag al actualizar un rol personalizado?',
+        options: [
+          'Para cifrar los permisos del rol',
+          'Para verificar que el rol no cambió desde la última lectura y evitar sobrescrituras concurrentes',
+          'Para asignar el rol a un grupo',
+          'Para cambiar la etapa del rol a GA',
+        ],
+        correctIndex: 1,
+        explanation:
+          'IAM compara el etag de la solicitud con el vigente y solo escribe el cambio si coinciden.',
+      },
+      {
+        id: 'cloudsec-q7',
+        question:
+          '¿Cómo deshabilitas un rol personalizado sin eliminarlo?',
+        options: [
+          'gcloud iam roles update ROLE --stage DISABLED',
+          'gcloud iam roles delete ROLE',
+          'gcloud iam roles describe ROLE --disable',
+          'Quitando todos los permisos con --remove-permissions',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Establecer --stage DISABLED inactiva las vinculaciones del rol; delete lo elimina y undelete solo funciona dentro de 7 días.',
+      },
     ],
     glossary: [
       {
@@ -4666,6 +4860,21 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         term: 'Propagación de IAM',
         definition:
           'Tiempo requerido para que un cambio de política se refleje en los servicios; el laboratorio indica hasta 80 segundos.',
+      },
+      {
+        term: 'Rol personalizado',
+        definition:
+          'Rol definido por el cliente que agrupa permisos compatibles a nivel de proyecto u organización; Google no lo actualiza automáticamente.',
+      },
+      {
+        term: 'etag',
+        definition:
+          'Valor de versión de un rol o política que permite detectar cambios concurrentes antes de escribir una actualización.',
+      },
+      {
+        term: 'Etapa del rol (stage)',
+        definition:
+          'Estado del ciclo de vida de un rol personalizado: ALPHA, BETA, GA, DEPRECATED o DISABLED.',
       },
     ],
   },

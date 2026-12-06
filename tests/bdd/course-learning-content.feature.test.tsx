@@ -131,4 +131,22 @@ describe('Feature: Students learn from course labs and exam references', () => {
     expect(screen.getAllByText(/gcloud storage ls/)).toHaveLength(3);
     expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(7);
   });
+
+  it('Given the student opens Course 645 Lab 2, Then the custom role lifecycle commands are available', () => {
+    const course = coursesData.find((item) => item.templateId === '645');
+    if (!course) {
+      throw new Error('Course 645 is missing from the course catalog');
+    }
+
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(screen.getByRole('button', { name: /Lab 2: Guiado/i }));
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'IAM Custom Roles' })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/gcloud iam list-testable-permissions/)).toBeInTheDocument();
+    expect(screen.getAllByText(/--stage DISABLED/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/gcloud iam roles undelete viewer/)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(11);
+  });
 });

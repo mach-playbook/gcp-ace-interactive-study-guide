@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-05] - Lab 2 del Course 645: IAM Custom Roles (GSP190 / 593317)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Añadido al curso 645 el Lab 2 `IAM Custom Roles` con 11 pasos `gcloud`: permisos y roles otorgables, creación con YAML y flags, listado, actualización con etag, deshabilitar, eliminar y restaurar.
+* Ampliados la matriz, las trampas de examen, el quiz (q5-q7) y el glosario del curso; añadida la fuente observada `wiki/raw/skills-course-645-lab2-iam-custom-roles.md` y actualizados el artículo del curso y el índice.
+* Añadidas pruebas unitarias y BDD para el Lab 2.
+
+---
+
 ## [2026-12-03] - Ingesta inicial del Course 645 y su Lab 1 de IAM
 
 ### Agente Responsable:
