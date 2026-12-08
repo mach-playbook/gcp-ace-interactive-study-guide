@@ -4,6 +4,19 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-08] - Alineación de gobernanza MCP, eficiencia de tokens y scripts operativos
+
+### Agente Responsable:
+* Antigravity
+
+### Acciones Realizadas:
+* Actualizado [`AGENTS.md`](../../AGENTS.md) con la política vigente de enrutamiento MCP (`ai-router` → `delegar_ia`, `groq-cloud`, `nvidia-nim`, `ollama-local` con `qwen3:8b-agent` fail-closed ≤ 1.5 KB), eliminando referencias obsoletas (`gemma4:cloud`, `qwen3:8b-8k`).
+* Añadidas en [`AGENTS.md`](../../AGENTS.md) las reglas de control de historial (1 fase por conversación, handoff ≤ 2 KB + `/compact`) y PowerShell 5.1 → WSL anti-quoting.
+* Creados [`scripts/mcp_budget_ledger.py`](../../scripts/mcp_budget_ledger.py) (telemetría local `.metrics/ai_telemetry.jsonl` + global `agent-telemetry.jsonl`, `Fallo %`, `P95`, alertas de cuota ≤ 20%, `ALERTA ESTABILIDAD` y `ALERTA ROUTING`) y [`scripts/clean_ntfs_zones.py`](../../scripts/clean_ntfs_zones.py) (Python 3.8+ con `--dry-run`).
+* Añadidos los scripts `ops:ledger` y `ops:clean-ntfs` en [`package.json`](../../package.json) e ignorado `.metrics/` en [`.gitignore`](../../.gitignore).
+
+---
+
 ## [2026-12-05] - Lab 2 del Course 645: IAM Custom Roles (GSP190 / 593317)
 
 ### Agente Responsable:

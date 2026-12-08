@@ -27,15 +27,16 @@ Este proyecto utiliza el servidor MCP **`codebase-memory`** para mantener un gra
 
 ---
 
-## 2. ⚡ Gobernanza Tripartita de Inferencia Secundaria (MCPs de IA)
+## 2. ⚡ Gobernanza de Inferencia Secundaria y Enrutamiento MCP
 
-Para optimizar recursos de cómputo, latencia y costos, delega tareas auxiliares, de razonamiento masivo, visión o respuestas rápidas en los 3 servidores MCP de IA según el caso de uso exacto:
+Para optimizar latencia, cuotas y privacidad, delega tareas mecánicas o especializadas a través del punto de entrada único **`ai-router` → `delegar_ia(prompt, task_type, sensitive)`** (o su servidor MCP directo según la tabla vigente):
 
-| Servidor MCP | Herramienta Principal | Modelos Clave | Casos de Uso Estrictos |
+| Tipo de Tarea | Proveedor Primario | Modelo Vigente | Fallback Único |
 | :--- | :--- | :--- | :--- |
-| **`ollama-local`** | `consultar_modelo_local(prompt)` | `gemma4:cloud` (31B, < 90% cuota) → fallback local `qwen3:8b-8k` (~5.2 GB) | **Salvaguarda 100% Offline y Privacidad:** Obligatorio sin conexión a internet o al procesar secretos, credenciales (`.env`), tokens, claves privadas SSH o datos sensibles que jamás deben salir de la máquina local. |
-| **`nvidia-nim`** | `consultar_modelo_nvidia(prompt, modelo)` / `analizar_imagen_nvidia(image_path, question)` | `moonshotai/kimi-k3.1-pro` (1M ctx), `nvidia/nemotron-3.5-super-vl-120b`, `nvidia/nemotron-3.5-lightning-30b` | **Visión Multimodal, Contexto Masivo y Precisión:** Obligatorio para inspeccionar imágenes/capturas/mockups con Nemotron 120B (0 MB de VRAM local), analizar bases de código masivas con Kimi K3.1 Pro (1M de tokens) y consultas de arquitectura compleja en la nube. |
-| **`groq-cloud`** | `consultar_modelo_groq(prompt, modelo)` | `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` | **Inferencia Ultra-Rápida LPU (~500 tok/s):** Respuestas instantáneas (< 1s), generación de boilerplate, docstrings, refactorizaciones sintácticas directas y explicaciones técnicas de alta velocidad. |
+| **Sin secretos** (copy, docs, wiki, resúmenes, diffs, boilerplate) | **`groq-cloud`** | `openai/gpt-oss-120b` (`gpt-oss-20b` para formato simple) | `nvidia-nim` (`lightning`) |
+| **Arquitectura / P0–P3 / contexto largo** | **`nvidia-nim`** | `nvidia/nemotron-3.5-lightning-30b` | `groq-cloud` (`openai/gpt-oss-120b`) |
+| **Visión / capturas / mockups** | **`nvidia-nim`** | `nvidia/nemotron-3.5-super-vl-120b` | Ninguno |
+| **Secretos** (`.env`, tokens, llaves SSH, PII) u **offline (≤ 1.5 KB)** | **`ollama-local`** | `qwen3:8b-agent` (`offline_only=True`, fail-closed) | Ninguno (fail-closed) |
 
 ### Prohibición de Delegación (Resolver directamente en el Agente Principal):
 * Decisiones arquitectónicas, diseño de sistemas y contratos de API críticos.
@@ -88,11 +89,11 @@ Antigravity IDE, NotebookLM y las consolas CLI no renderizan comandos TeX/LaTeX.
 
 ### 4.4 🧹 Eliminación Estricta de Archivos Windows `Zone.Identifier` Previo a Cualquier Commit
 1. **PROHIBICIÓN:** Está terminantemente prohibido incluir o commitear archivos con sufijo `:Zone.Identifier` o `.Zone.Identifier`.
-2. **ACCIÓN OBLIGATORIA PRE-COMMIT:** Antes de cualquier `git add` o `git commit`, ejecuta:
+2. **ACCIÓN OBLIGATORIA PRE-COMMIT:** Antes de cualquier `git add` o `git commit`, ejecuta el script dedicado (sin usar `find` inline):
    ```bash
-   find . -name "*:Zone.Identifier" -type f -delete
-   # o alternativamente:
-   npm run clean:zone
+   python3 scripts/clean_ntfs_zones.py
+   # o vía npm:
+   npm run ops:clean-ntfs
    ```
 3. Verifica con `git status` que no quede ningún archivo residual staged o untracked.
 
@@ -105,6 +106,14 @@ La rama `main` está enlazada directamente con el despliegue automático de GitH
    npm run test:unit && npm run test:bdd
    ```
 2. **CRITERIO DE BLOQUEO:** Si alguna prueba unitaria o escenario BDD falla, **QUEDA ESTRICTAMENTE PROHIBIDO** realizar el push a `main` hasta diagnosticar y resolver el fallo.
+
+### 4.6 🧠 Control de Historial y Eficiencia de Contexto
+* **1 sola fase por conversación:** No mezclar fases distintas (auditoría, implementación, CI/CD, contenido) en un mismo hilo extenso.
+* **Handoff compacto:** Al cambiar de fase, genera un resumen handoff ≤ 2 KB y ejecuta `/compact` o abre una conversación nueva.
+
+### 4.7 💻 PowerShell 5.1 → WSL (Regla Anti-Quoting)
+* **PROHIBIDO:** Pasar comillas dobles anidadas o pipes `|` inline dentro de `wsl.exe -- bash -c`.
+* **OBLIGATORIO:** Usar scripts dedicados `.py` o `.sh` invocados directamente con `timeout <N>s ... < /dev/null` (por ejemplo, `wsl.exe -d Ubuntu-20.04 --cd <ruta> -- python3 scripts/<script>.py`).
 
 ## 5. Respuesta única (sin duplicados)
 1. Escribe la respuesta final completa una sola vez, dentro del resumen de `task_complete`, con enlaces Markdown a los archivos.
