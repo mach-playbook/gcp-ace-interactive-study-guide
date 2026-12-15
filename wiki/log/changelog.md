@@ -4,6 +4,17 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-15] - BDD de cobertura total de laboratorios y lecciones
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Nuevo `tests/bdd/course-full-content.feature.test.tsx`: para TODOS los cursos verifica en la UI cada laboratorio (título, descripción, conceptos, cada paso con título, descripción, comando y tip, botones Completar/Copiar), cada lección en video (módulo, resumen y puntos clave), matriz, trampas, glosario y quiz.
+* Se adapta automáticamente a cursos/labs nuevos. Suite completa: 193 pruebas en verde.
+
+---
+
 ## [2026-12-15] - Course 645: Lab 3 Service Accounts and Roles (GSP199 / 593318)
 
 ### Agente Responsable:
