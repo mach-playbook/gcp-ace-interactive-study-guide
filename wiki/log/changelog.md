@@ -15,6 +15,17 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 * Creados [`scripts/mcp_budget_ledger.py`](../../scripts/mcp_budget_ledger.py) (telemetría local `.metrics/ai_telemetry.jsonl` + global `agent-telemetry.jsonl`, `Fallo %`, `P95`, alertas de cuota ≤ 20%, `ALERTA ESTABILIDAD` y `ALERTA ROUTING`) y [`scripts/clean_ntfs_zones.py`](../../scripts/clean_ntfs_zones.py) (Python 3.8+ con `--dry-run`).
 * Añadidos los scripts `ops:ledger` y `ops:clean-ntfs` en [`package.json`](../../package.json) e ignorado `.metrics/` en [`.gitignore`](../../.gitignore).
 
+## [2026-12-15] - Investigación profunda de conceptos del Course 1586
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Investigados en la documentación oficial los conceptos del curso: tipos de data store, metadatos estructurados, sincronización (one time, periódica, full e incremental), identidad y ACL, NotebookLM, Deep Research.
+* Ampliados en `src/data/coursesData.ts` la matriz (4 filas nuevas), los conceptos clave, las trampas (4 nuevas) y el glosario (8 términos nuevos).
+* Añadida la sección "Investigación por Concepto" en `wiki/courses/create-your-first-gemini-application.md` y la nota complementaria en el insumo crudo.
+* Nuevo test BDD `tests/bdd/gemini-application-study-content.feature.test.tsx` que verifica que la información se visualiza.
+
 ## [2026-12-15] - Ingesta completa de la lección del Course 1586
 
 ### Agente Responsable:

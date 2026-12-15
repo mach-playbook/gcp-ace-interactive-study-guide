@@ -68,6 +68,42 @@ Nota: 8 preguntas, puntaje mínimo 80 % (se requieren al menos 7 aciertos). No s
 * Orden de configuración inicial: identidad primero, luego almacenes y sincronización.
 * Permisos de Drive: el acceso respeta los permisos existentes en la fuente.
 
+## 🔬 5.1 Investigación por Concepto
+
+Fuentes: documentación oficial de Gemini Enterprise ([apps y data stores](https://docs.cloud.google.com/gemini/enterprise/docs/apps-data-stores), [conectores y sincronización](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores), [proveedor de identidad](https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider)) y la guía del agente Deep Research.
+
+### Tipos de datos y data stores
+* App = lo que ven los usuarios (búsqueda, acciones, agentes); data store = datos ingeridos. Relación muchos a muchos; varios data stores en una app = *blended search*.
+* Un data store contiene **un solo tipo** de dato: no estructurado (HTML, PDF con texto embebido, TXT; PPTX/DOCX en Preview), estructurado (filas o JSON; esquema autodetectado u opcional) o de terceros (Jira, Salesforce, Confluence, SharePoint, Slack; un data store por entidad).
+* Los **metadatos estructurados** son lo que permite filtrar y facetar por campos (precio, stock). Sin ellos solo hay búsqueda semántica sobre el texto del documento.
+* Las imágenes y gráficos subidos directamente al asistente se analizan en la conversación; no hace falta convertirlos en un data store.
+
+### Sincronización
+* **One time**: carga única, no se actualiza sola. **Periódica**: programada. **Streaming**: continua.
+* En conectores: *full sync* reemplaza todo (incluye borrados e identidades); *incremental* solo altas y cambios, por defecto cada 3 horas, y debe ser más frecuente que el full (si coinciden, el incremental se pausa).
+* Frecuencias de entidades: 3 h, 6 h, 12 h, 1, 3, 5 o 7 días; identidades desde 30 min.
+* Regla práctica: datos que cambian de forma recurrente (por ejemplo reportes semanales) → sincronización recurrente; archivos estáticos → una vez.
+
+### Identidad y permisos
+* El proveedor de identidad se configura **antes** de usar la app: Google Identity o Workforce Identity Federation (Entra ID, Okta). El pool de la fuerza laboral vive en la ubicación `global`.
+* Gemini Enterprise respeta las **ACL** de la fuente y nunca amplía permisos: cada usuario solo ve lo que ya podía ver. El control de acceso se elige al crear el data store y no se puede activar ni desactivar después.
+
+### NotebookLM (Gemini Notebook)
+* Grounding estricto con RAG: responde solo con las fuentes del cuaderno y cita cada afirmación; no navega la web ni consulta otras fuentes si algo no está.
+* Ideal para un conjunto cerrado de archivos: resúmenes, mapas mentales y Video Overview desde la pestaña Studio.
+
+### Deep Research e Idea Generation
+* Deep Research redacta un plan revisable, consulta muchos sitios externos (y opcionalmente datos internos) y entrega un informe largo con citas y resumen en audio. Es la opción para investigación amplia sobre la web.
+* Idea Generation usa un equipo de agentes que planifican, generan y evalúan ideas; también muestra un plan antes de iniciar.
+
+### Elección rápida de herramienta
+| Necesidad | Herramienta |
+| :--- | :--- |
+| Buscar en datos internos conectados | Búsqueda general sobre data stores |
+| Trabajar solo con mis archivos | NotebookLM |
+| Informe sobre fuentes externas | Deep Research |
+| Generar ideas o campañas | Idea Generation |
+
 ## ⏳ 6. Pendiente para Completar el Curso
 
 * Aprobar el **Assessment** (quiz `698179`) con 80 % o más: es el único requisito que falta para el Skill Badge.

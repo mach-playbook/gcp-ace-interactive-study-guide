@@ -62,3 +62,6 @@ La lección (documento `698178`) es un paquete HTML5 de EVOLVE (`T-GEAPLAB-B`) c
 
 ## 🔎 Cómo se obtuvo
 `storage.googleapis.com` estaba bloqueado por el filtro de red de TrendAI (`com.trendmicro.icore.netfilter.sa`, "Dropping flow"). Al desactivar ese filtro en Ajustes del Sistema → Red, `curl` devolvió 200 y el paquete se descargó con `curl`. El navegador integrado conservó el error 504 hasta recargar.
+
+## 📚 Investigación complementaria (2026-12-15)
+Consultada en la documentación oficial de Google Cloud: `apps-data-stores`, `connectors/introduction-to-connectors-and-data-stores`, `configure-identity-provider` y la guía del agente Deep Research. Resumen: un data store contiene un solo tipo de dato; los metadatos estructurados permiten filtrar; full sync frente a incremental (por defecto cada 3 h, más frecuente que el full); el proveedor de identidad (Google Identity o Workforce Identity Federation, pool global) se configura primero; las ACL de la fuente se respetan y el control de acceso se fija al crear el data store; NotebookLM responde solo con las fuentes cargadas; Deep Research investiga la web con un plan revisable.

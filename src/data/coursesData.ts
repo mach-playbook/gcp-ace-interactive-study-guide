@@ -4921,6 +4921,46 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'Cuaderno con notas guardadas y pestaña Studio para audio, video, mapas mentales e informes',
         useCase: 'Transformar contenido fuente en formatos dinámicos, como un Video Overview.',
       },
+      {
+        lbType: 'Tipos de data store',
+        layer: 'Ingesta de datos',
+        scope: 'Un data store contiene un solo tipo de dato',
+        trafficScheme: 'Cloud Storage, BigQuery o Google Drive → data store → app (búsqueda combinada o blended)',
+        architecture:
+          'No estructurado: archivos HTML, PDF con texto embebido y TXT (PPTX y DOCX en Preview). Estructurado: filas o JSON con esquema autodetectado u opcional; los metadatos permiten filtrar por campos como precio o stock. Terceros (Jira, Salesforce, Confluence, SharePoint, Slack): un data store por entidad.',
+        useCase:
+          'Elegir el tipo de dato según lo que debe poder consultarse: texto libre (RAG) frente a campos filtrables.',
+      },
+      {
+        lbType: 'Frecuencia de sincronización',
+        layer: 'Actualización de datos',
+        scope: 'Por conector y por data store',
+        trafficScheme: 'One time (carga única), periódica (programada) o streaming (continua)',
+        architecture:
+          'En conectores de terceros hay full sync (reemplaza todo el contenido, incluye borrados e identidades) e incremental sync (solo altas y cambios; por defecto cada 3 horas; debe ser más frecuente que el full sync). Entidades: cada 3 h, 6 h, 12 h, 1, 3, 5 o 7 días; identidades desde cada 30 min.',
+        useCase:
+          'Una carga única sirve para archivos estáticos; datos que cambian cada semana necesitan una sincronización recurrente.',
+      },
+      {
+        lbType: 'Identidad y control de acceso (ACL)',
+        layer: 'Seguridad y autenticación',
+        scope: 'Organización completa (workforce)',
+        trafficScheme: 'Usuario → proveedor de identidad → consulta → resultados filtrados por permisos',
+        architecture:
+          'Google Identity o Workforce Identity Federation (Microsoft Entra ID, Okta) con un pool en ubicación global. Gemini Enterprise respeta las ACL del sistema de origen y nunca amplía permisos; la opción de control de acceso se elige al crear el data store y no se puede cambiar después.',
+        useCase:
+          'Garantizar que cada empleado vea solo lo que ya tiene permitido ver en Drive u otras fuentes.',
+      },
+      {
+        lbType: 'NotebookLM frente a Deep Research frente a búsqueda general',
+        layer: 'Elección de herramienta',
+        scope: 'Fuentes cerradas, web abierta o datos de la empresa',
+        trafficScheme: 'Pregunta → fuentes del cuaderno (grounding estricto) | plan → web externa | búsqueda en data stores',
+        architecture:
+          'NotebookLM responde solo con las fuentes cargadas, cita cada afirmación y no navega la web; Deep Research planifica, busca en muchos sitios y entrega un informe largo con citas; la búsqueda general consulta los data stores conectados; el asistente puede analizar archivos subidos como imágenes.',
+        useCase:
+          'Resumir solo mis archivos (NotebookLM), investigar tendencias externas (Deep Research) o buscar documentos internos (búsqueda).',
+      },
     ],
     labs: [
       {
@@ -4936,6 +4976,10 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'En Cloud Storage se elige Documents para archivos no estructurados (PDF, HTML, TXT) y sincronización One time si se ingestan una sola vez.',
           'Idea Generation y Deep Research muestran primero un plan que se revisa antes de iniciar la sesión o la investigación.',
           'NotebookLM acepta Google Docs, URLs, videos de YouTube, texto y archivos, y Studio genera audio, video, mapas mentales e informes.',
+          'Profundización: un data store contiene un solo tipo de dato (estructurado, no estructurado o de terceros) y un app puede combinar varios mediante búsqueda combinada (blended search).',
+          'Profundización: los metadatos estructurados asociados a documentos habilitan filtros y facetas; sin ellos, solo hay búsqueda semántica sobre el texto.',
+          'Profundización: el control de acceso refleja las ACL de la fuente; se define al crear el data store y no se puede activar ni desactivar después.',
+          'Profundización: NotebookLM usa grounding estricto en sus fuentes (RAG con citas) y Deep Research investiga la web abierta con un plan revisable.',
         ],
         steps: [
           {
@@ -5049,6 +5093,26 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         solution:
           'Ambos agentes muestran un plan: revísalo o modifícalo y solo entonces pulsa Start session o Start research.',
       },
+      {
+        trap: 'Pensar que un data store puede mezclar PDF con tablas de precios.',
+        solution:
+          'Un data store contiene un solo tipo de dato; si necesitas filtrar por campos, los metadatos deben viajar como datos estructurados asociados a los documentos.',
+      },
+      {
+        trap: 'Creer que una carga única se mantiene actualizada.',
+        solution:
+          'One time importa una vez; para contenido que cambia, usa sincronización periódica y recuerda que en conectores el incremental debe ser más frecuente que el full.',
+      },
+      {
+        trap: 'Esperar que Gemini Notebook complete con la web o con Drive lo que falta en sus fuentes.',
+        solution:
+          'Responde solo con lo cargado en el cuaderno; para información externa usa Deep Research o la búsqueda general.',
+      },
+      {
+        trap: 'Suponer que conectar un Drive compartido expone documentos privados.',
+        solution:
+          'Gemini Enterprise respeta las ACL de la fuente y nunca otorga permisos adicionales; el acceso se define al crear el data store.',
+      },
     ],
     quiz: [
       {
@@ -5128,6 +5192,46 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         term: 'GEAR (Gemini Agent Ready)',
         definition:
           'Programa de Google para aprender sobre agentes Gemini; el curso invita a explorar su contenido adicional.',
+      },
+      {
+        term: 'Data store',
+        definition:
+          'Entidad que contiene los datos ingeridos desde una fuente propia (Cloud Storage, BigQuery, Drive) o de terceros; contiene un solo tipo de dato.',
+      },
+      {
+        term: 'Blended search',
+        definition:
+          'Conexión de varios data stores a una misma app para buscar a la vez en distintas fuentes y tipos de dato.',
+      },
+      {
+        term: 'Documento (en un data store)',
+        definition:
+          'Registro de un data store: una fila o JSON en datos estructurados, un archivo HTML, PDF o TXT en no estructurados, o una entidad en terceros.',
+      },
+      {
+        term: 'Full sync e incremental sync',
+        definition:
+          'El full sync reemplaza todo el contenido, incluidos borrados e identidades; el incremental solo trae altas y cambios y no sincroniza identidades ni borrados.',
+      },
+      {
+        term: 'Workforce Identity Federation',
+        definition:
+          'Federación de identidad de la fuerza laboral (por ejemplo Microsoft Entra ID u Okta) mediante un pool ubicado en global.',
+      },
+      {
+        term: 'ACL (lista de control de acceso)',
+        definition:
+          'Permisos del sistema de origen que Gemini Enterprise respeta para decidir qué resultados ve cada usuario.',
+      },
+      {
+        term: 'Grounding (fundamentación)',
+        definition:
+          'Responder basándose únicamente en fuentes concretas; en NotebookLM significa usar solo los documentos cargados, con citas.',
+      },
+      {
+        term: 'RAG (generación aumentada por recuperación)',
+        definition:
+          'Técnica que recupera fragmentos relevantes de las fuentes y los usa como contexto para generar la respuesta.',
       },
     ],
   },
