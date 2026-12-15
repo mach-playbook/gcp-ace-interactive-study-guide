@@ -3,7 +3,7 @@ title: Implement Cloud Security Fundamentals on Google Cloud (Course 645)
 type: course
 tags: [Google Cloud, IAM, Cloud Storage, custom-roles, ACE, course-645]
 created: 2026-12-03
-updated: 2026-12-05
+updated: 2026-12-15
 status: draft
 ---
 
@@ -11,7 +11,7 @@ status: draft
 
 - **Course ID:** `645`
 - **Nivel:** Intermedio / Skill Badge
-- **Estado de esta guía:** parcial; contiene los dos primeros laboratorios de siete y todavía no incorpora el Challenge Lab.
+- **Estado de esta guía:** parcial; contiene los tres primeros laboratorios de siete y todavía no incorpora el Challenge Lab.
 - **Fuentes:** [Manage Access Control with IAM (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md) y [IAM Custom Roles (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md)
 - **URL oficial:** https://www.skills.google/course_templates/645
 - **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
@@ -95,3 +95,29 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 - [Lab GSP064 en Course 637 (Skills ID 592543)](./set-up-an-app-dev-environment-on-google-cloud.md#lab-3-manage-access-control-with-iam-lab-id-gsp064--592543)
 - [Reglas de jerarquía e IAM](../cheatsheets/iam-hierarchy-rules.md)
 - [Fuente observada del Lab 2](../raw/skills-course-645-lab2-iam-custom-roles.md)
+
+## Lab 3: Service Accounts and Roles: Fundamentals
+
+- **Identificador:** `GSP199`, Skills ID `593318`
+- **Duración:** 15 minutos | **Créditos:** 1 | **Nivel:** Introductory
+- **Objetivo:** crear y gestionar cuentas de servicio, asociarlas a una VM y consultar BigQuery desde esa VM.
+- **Fuente:** [Fuente observada del Lab 3](../raw/skills-course-645-lab3-service-accounts-and-roles.md)
+
+### Secuencia de práctica
+
+1. Cloud Shell: `gcloud iam service-accounts create my-sa-123 --display-name "my service account"`.
+2. Conceder `roles/storage.admin` con `gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID --member serviceAccount:my-sa-123@$DEVSHELL_PROJECT_ID.iam.gserviceaccount.com --role roles/storage.admin --condition=None`.
+3. Consola: crear `bigquery-qwiklab` con los roles BigQuery Data Viewer y BigQuery User.
+4. Crear la VM `bigquery-instance` (E2, e2-medium, Debian) y elegir `bigquery-qwiklab` en Seguridad.
+5. SSH a la VM, instalar Python, un entorno virtual y `google-cloud-bigquery`, `pyarrow`, `pandas`, `db-dtypes`.
+6. Crear `query.py` con `compute_engine.Credentials` y una consulta sobre `publicdata.samples.natality` agrupada por año.
+7. Ejecutar `python3 query.py`: devuelve ocho filas con `year` y `num_babies`.
+
+### Claves para el examen ACE
+
+- Una cuenta de servicio es una identidad para aplicaciones y VM. Cada proyecto tiene una de Compute Engine y una de App Engine, y admite hasta 98 adicionales.
+- Puede ser **identidad** (recibe roles sobre un recurso) o **recurso** (un usuario recibe un rol sobre ella, por ejemplo para controlar quién arranca la VM).
+- Tipos de roles: básicos, predefinidos y personalizados.
+- Mínimo privilegio: BigQuery Data Viewer + BigQuery User bastan para consultar; evita Editor u Owner.
+- No cambies ni quites el rol de las cuentas de servicio administradas por Google: sus servicios dependen de ellas.
+- La cuenta de servicio del manual no se tomó de credenciales reales; no se almacenan datos temporales del laboratorio.

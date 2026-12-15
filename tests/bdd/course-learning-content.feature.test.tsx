@@ -149,4 +149,27 @@ describe('Feature: Students learn from course labs and exam references', () => {
     expect(screen.getByText(/gcloud iam roles undelete viewer/)).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(11);
   });
+
+  it('Given the student opens Course 645 Lab 3, Then the service account and BigQuery commands are available', () => {
+    const course = coursesData.find((item) => item.templateId === '645');
+    if (!course) {
+      throw new Error('Course 645 is missing from the course catalog');
+    }
+
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(screen.getByRole('button', { name: /Lab 3: Guiado/i }));
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'Service Accounts and Roles: Fundamentals',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/gcloud iam service-accounts create my-sa-123/)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/roles\/storage\.admin/).length).toBeGreaterThan(0);
+    expect(screen.getByText('python3 query.py')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(5);
+  });
 });

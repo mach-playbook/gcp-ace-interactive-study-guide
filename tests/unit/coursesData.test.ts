@@ -93,7 +93,7 @@ describe('Unit Tests: Courses Data Integrity', () => {
         expect(course645?.title).toBe(
           'Implement Cloud Security Fundamentals on Google Cloud'
         );
-        expect(course645?.labs).toHaveLength(2);
+        expect(course645?.labs).toHaveLength(3);
         expect(course645?.labs[0].id).toBe('cloudsec-lab-1-593316');
         expect(course645?.labs[0].title).toBe('Manage Access Control with IAM');
         expect(course645?.labs[0].durationMinutes).toBe(15);
@@ -128,6 +128,24 @@ describe('Unit Tests: Courses Data Integrity', () => {
           '--stage DISABLED',
           'iam roles delete viewer',
           'iam roles undelete viewer',
+        ].forEach((fragment) => expect(commands).toContain(fragment));
+      });
+
+      it('should include Lab 3 Service Accounts and Roles with the BigQuery flow', () => {
+        const lab3 = course645?.labs[2];
+        const commands = lab3?.steps.map((step) => step.command ?? '').join('\n');
+
+        expect(lab3?.id).toBe('cloudsec-lab-3-593318');
+        expect(lab3?.title).toBe('Service Accounts and Roles: Fundamentals');
+        expect(lab3?.durationMinutes).toBe(15);
+        expect(lab3?.steps).toHaveLength(7);
+        [
+          'gcloud iam service-accounts create my-sa-123',
+          'roles/storage.admin',
+          'google-cloud-bigquery',
+          'compute_engine.Credentials',
+          'publicdata.samples.natality',
+          'python3 query.py',
         ].forEach((fragment) => expect(commands).toContain(fragment));
       });
     });

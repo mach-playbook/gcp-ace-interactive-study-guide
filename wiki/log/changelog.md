@@ -4,6 +4,17 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-15] - Course 645: Lab 3 Service Accounts and Roles (GSP199 / 593318)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Leído el manual del laboratorio sin iniciarlo (sin consumir tiempo ni créditos) y creado `wiki/raw/skills-course-645-lab3-service-accounts-and-roles.md`.
+* Añadidos a `src/data/coursesData.ts`: Lab 3 (7 pasos con comandos), fila de matriz de cuentas de servicio, 3 trampas, 2 preguntas de práctica propias y término de glosario.
+* Actualizados el artículo del curso, el índice y los tests (unitario y BDD de visualización del Lab 3).
+* Pendientes del curso: Labs 4 a 7 guiados (VPC Network Peering, IAP, Cloud KMS, clúster privado de Kubernetes) y el Challenge Lab 593323.
+
 ## [2026-12-15] - Video oficial y cobertura completa de práctica del Course 1586
 
 ### Agente Responsable:

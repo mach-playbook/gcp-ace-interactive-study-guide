@@ -4465,13 +4465,13 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
     templateId: '645',
     title: 'Implement Cloud Security Fundamentals on Google Cloud',
     shortDescription:
-      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. Esta guía incorpora por ahora los Labs 1 y 2 de 7.',
-    duration: 'Labs 1-2: 30 minutos',
+      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado.       Esta guía incorpora por ahora los Labs 1 a 3 de 7.',
+          duration: 'Labs 1-3: 45 minutos',
     level: 'Intermedio / Skill Badge',
     category: 'Security & IAM',
     badge: 'Google Cloud Skill Badge Course',
     overview:
-      'Guía parcial del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El segundo, IAM Custom Roles (GSP190, Skills ID 593317), crea, actualiza, deshabilita, elimina y restaura roles personalizados con gcloud. El catálogo oficial también incluye cinco laboratorios guiados más y el Challenge Lab 593323, pendientes de incorporar.',
+      'Guía parcial del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El segundo, IAM Custom Roles (GSP190, Skills ID 593317), crea, actualiza, deshabilita, elimina y restaura roles personalizados con gcloud. El tercero, Service Accounts and Roles: Fundamentals (GSP199, Skills ID 593318), crea cuentas de servicio, les concede roles y las asocia a una VM para consultar BigQuery. El catálogo oficial también incluye cuatro laboratorios guiados más y el Challenge Lab 593323, pendientes de incorporar.',
     classificationMatrix: [
       {
         lbType: 'Cloud IAM',
@@ -4492,6 +4492,16 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           'Conjunto de permisos con etapa (ALPHA, BETA, GA, DEPRECATED, DISABLED) y etag para control de concurrencia',
         useCase:
           'Aplicar mínimo privilegio cuando ningún rol predefinido ofrece exactamente los permisos necesarios.',
+      },
+      {
+        lbType: 'Cuentas de servicio',
+        layer: 'Identity and Access Management',
+        scope: 'Proyecto (hasta 98 adicionales a las dos automáticas)',
+        trafficScheme: 'Aplicación o VM → cuenta de servicio → API de Google Cloud',
+        architecture:
+          'Identidad para cargas de trabajo: recibe roles como miembro (serviceAccount:correo) y también es un recurso sobre el que se concede quién puede usarla',
+        useCase:
+          'Que una VM consulte BigQuery con roles mínimos, sin credenciales de usuario en el código.',
       },
     ],
     labs: [
@@ -4706,6 +4716,92 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           },
         ],
       },
+      {
+        id: 'cloudsec-lab-3-593318',
+        labNumber: 3,
+        title: 'Service Accounts and Roles: Fundamentals',
+        durationMinutes: 15,
+        type: 'guided',
+        description:
+          'GSP199 (Skills ID 593318): crea una cuenta de servicio desde Cloud Shell y le concede roles/storage.admin; luego crea bigquery-qwiklab con roles de BigQuery, la asocia a una VM de Compute Engine y consulta un dataset público con la biblioteca cliente de Python.',
+        keyConcepts: [
+          'Una cuenta de servicio es una identidad de aplicaciones o VM, no de personas; sirve para conexiones seguras a las API de Google Cloud.',
+          'Cada proyecto recibe automáticamente una cuenta de servicio de Compute Engine y una de App Engine, y se pueden crear hasta 98 adicionales.',
+          'Una cuenta de servicio puede ser identidad (principal que recibe roles sobre un recurso) o recurso (sobre el que un usuario recibe un rol, por ejemplo para poder usarla).',
+          'Hay tres tipos de roles: básicos (Owner, Editor, Viewer), predefinidos (granulares, mantenidos por Google) y personalizados.',
+          'La VM usa los permisos de la cuenta de servicio asociada: bigquery-qwiklab con BigQuery Data Viewer y BigQuery User consulta datos sin credenciales en el código.',
+          'No se debe quitar ni cambiar el rol de las cuentas de servicio que Google administra en el proyecto, porque los servicios de Google dependen de ellas.',
+        ],
+        steps: [
+          {
+            id: 'cloudsec-l3-s1',
+            stepNumber: 1,
+            title: 'Crear una cuenta de servicio',
+            description:
+              'En Cloud Shell crea la cuenta my-sa-123 con un nombre para mostrar. La salida confirma "Created service account [my-sa-123]".',
+            command:
+              'gcloud iam service-accounts create my-sa-123 --display-name "my service account"',
+            tip: 'El correo resultante es my-sa-123@PROJECT_ID.iam.gserviceaccount.com; se usa como miembro en las vinculaciones IAM.',
+          },
+          {
+            id: 'cloudsec-l3-s2',
+            stepNumber: 2,
+            title: 'Conceder un rol a la cuenta de servicio',
+            description:
+              'Vincula la cuenta de servicio como miembro del proyecto con roles/storage.admin. La salida lista las vinculaciones del proyecto, incluida la nueva.',
+            command:
+              'gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID \\\n  --member serviceAccount:my-sa-123@$DEVSHELL_PROJECT_ID.iam.gserviceaccount.com \\\n  --role roles/storage.admin \\\n  --condition=None',
+            tip: 'Pulsa "Check my progress" para validar el objetivo Create and Manage Service Accounts.',
+          },
+          {
+            id: 'cloudsec-l3-s3',
+            stepNumber: 3,
+            title: 'Crear la cuenta bigquery-qwiklab desde la consola',
+            description:
+              'En IAM y administración > Cuentas de servicio, pulsa Crear cuenta de servicio, nómbrala bigquery-qwiklab, pulsa Crear y continuar, añade los roles BigQuery Data Viewer y BigQuery User, y termina con Continuar y Listo.',
+            tip: 'Estos dos roles bastan para consultar datos y ejecutar trabajos de consulta; es mínimo privilegio frente a un rol básico.',
+          },
+          {
+            id: 'cloudsec-l3-s4',
+            stepNumber: 4,
+            title: 'Crear la VM bigquery-instance con esa cuenta',
+            description:
+              'En Compute Engine > Instancias de VM, crea la instancia bigquery-instance (serie E2, tipo e2-medium, imagen de arranque Debian). En Seguridad, selecciona bigquery-qwiklab como cuenta de servicio y pulsa Crear.',
+            tip: 'Si la cuenta no aparece en la lista, escribe su nombre en el filtro. Respeta los valores exactos del panel del laboratorio.',
+          },
+          {
+            id: 'cloudsec-l3-s5',
+            stepNumber: 5,
+            title: 'Conectar por SSH e instalar dependencias',
+            description:
+              'Conéctate a bigquery-instance con el botón SSH (puedes elegir Connect without Identity-Aware Proxy), crea un entorno virtual de Python e instala las bibliotecas necesarias.',
+            command:
+              'sudo apt update && sudo apt install -y python3 python3-pip python3-venv\npython3 -m venv myvenv\nsource myvenv/bin/activate\nsudo apt-get update\nsudo apt-get install -y git python3-pip\npip3 install --upgrade pip\npip3 install google-cloud-bigquery pyarrow pandas db-dtypes',
+            tip: 'El manual ejecuta cada pip3 install por separado; instalarlos juntos produce el mismo resultado.',
+          },
+          {
+            id: 'cloudsec-l3-s6',
+            stepNumber: 6,
+            title: 'Crear query.py con la cuenta de servicio',
+            description:
+              'Crea query.py con credenciales de compute_engine.Credentials (service_account_email de bigquery-qwiklab) y una consulta sobre publicdata.samples.natality que agrupa por año los nacimientos posteriores a 2000. Sustituye YOUR_SERVICE_ACCOUNT y el ID de proyecto antes de ejecutar.',
+            command:
+              'cat > query.py <<\'EOF\'\nfrom google.auth import compute_engine\nfrom google.cloud import bigquery\n\ncredentials = compute_engine.Credentials(\n    service_account_email=\'YOUR_SERVICE_ACCOUNT\')\n\nquery = \'\'\'\nSELECT year, COUNT(1) as num_babies\nFROM publicdata.samples.natality\nWHERE year > 2000\nGROUP BY year\n\'\'\'\n\nclient = bigquery.Client(\n    project=\'Your Project ID\',\n    credentials=credentials)\nprint(client.query(query).to_dataframe())\nEOF\nsed -i -e "s/Your Project ID/$(gcloud config get-value project)/g" query.py\nsed -i -e "s/YOUR_SERVICE_ACCOUNT/bigquery-qwiklab@$(gcloud config get-value project).iam.gserviceaccount.com/g" query.py\ncat query.py',
+            tip: 'El manual genera el archivo con echo y sed; este bloque es equivalente. Verifica con cat que el correo de la cuenta y el proyecto quedaron correctos.',
+          },
+          {
+            id: 'cloudsec-l3-s7',
+            stepNumber: 7,
+            title: 'Ejecutar la consulta',
+            description:
+              'Ejecuta el script. La aplicación usa los permisos de la cuenta de servicio asociada a la VM y devuelve una tabla con año y num_babies (ocho filas, con valores cercanos a 4 millones por año).',
+            command: 'python3 query.py',
+            validationRule:
+              'Debe imprimir las filas year y num_babies; luego pulsa "Check my progress" en Access BigQuery using a Service Account.',
+            tip: 'El orden de las filas puede variar; lo importante es que los nacimientos por año coincidan.',
+          },
+        ],
+      },
     ],
     healthCheckRanges: [],
     examTraps: [
@@ -4738,6 +4834,21 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         trap: 'Usar una identidad Viewer para modificar la política del proyecto',
         solution:
           'Se requiere resourcemanager.projects.setIamPolicy; en este laboratorio Username 1 (Owner) administra IAM y Username 2 verifica el acceso limitado.',
+      },
+      {
+        trap: 'Tratar la cuenta de servicio solo como identidad',
+        solution:
+          'También es un recurso: puedes dar a un usuario un rol sobre la cuenta de servicio para controlar quién puede usarla o arrancar la VM que corre con ella.',
+      },
+      {
+        trap: 'Dar roles amplios (Editor u Owner) a la cuenta de servicio de una VM',
+        solution:
+          'Asigna roles predefinidos mínimos, como BigQuery Data Viewer y BigQuery User para consultar datos.',
+      },
+      {
+        trap: 'Quitar o cambiar el rol de las cuentas de servicio administradas por Google',
+        solution:
+          'Los servicios de Google dependen de ellas; no elimines ni modifiques su rol en el proyecto.',
       },
     ],
     quiz: [
@@ -4839,12 +4950,45 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         explanation:
           'Establecer --stage DISABLED inactiva las vinculaciones del rol; delete lo elimina y undelete solo funciona dentro de 7 días.',
       },
+      {
+        id: 'cloudsec-q8',
+        question:
+          'Una VM debe consultar datasets de BigQuery sin usar credenciales de usuario. ¿Qué configuración sigue el mínimo privilegio?',
+        options: [
+          'Asociar a la VM una cuenta de servicio con BigQuery Data Viewer y BigQuery User',
+          'Asociar la cuenta de servicio de Compute Engine con el rol Owner',
+          'Copiar en la VM la clave de un usuario administrador',
+          'Dar roles/editor al proyecto completo a todos los usuarios',
+        ],
+        correctIndex: 0,
+        explanation:
+          'La VM adopta los permisos de su cuenta de servicio; los roles predefinidos de BigQuery limitan lo que puede hacer.',
+      },
+      {
+        id: 'cloudsec-q9',
+        question:
+          '¿Cómo puedes controlar quién puede usar o arrancar una VM que corre con una cuenta de servicio?',
+        options: [
+          'Concediendo a un usuario un rol sobre la cuenta de servicio, tratada como recurso',
+          'Eliminando la cuenta de servicio de la VM',
+          'Cambiando la etapa de la cuenta a DISABLED',
+          'No es posible: solo se controla con firewall',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Una cuenta de servicio es a la vez identidad (recibe roles) y recurso (sobre ella se conceden roles a otros).',
+      },
     ],
     glossary: [
       {
         term: 'Principal',
         definition:
           'Identidad (por ejemplo, un usuario o una cuenta de servicio) a la que una política IAM concede o deniega permisos.',
+      },
+      {
+        term: 'Cuenta de servicio',
+        definition:
+          'Cuenta especial para aplicaciones y VM; autentica cargas de trabajo ante las API de Google Cloud y recibe roles como cualquier miembro.',
       },
       {
         term: 'Rol básico',
