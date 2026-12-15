@@ -93,7 +93,7 @@ describe('Unit Tests: Courses Data Integrity', () => {
         expect(course645?.title).toBe(
           'Implement Cloud Security Fundamentals on Google Cloud'
         );
-        expect(course645?.labs).toHaveLength(3);
+        expect(course645?.labs).toHaveLength(8);
         expect(course645?.labs[0].id).toBe('cloudsec-lab-1-593316');
         expect(course645?.labs[0].title).toBe('Manage Access Control with IAM');
         expect(course645?.labs[0].durationMinutes).toBe(15);
@@ -147,6 +147,24 @@ describe('Unit Tests: Courses Data Integrity', () => {
           'publicdata.samples.natality',
           'python3 query.py',
         ].forEach((fragment) => expect(commands).toContain(fragment));
+      });
+
+      it('should include Labs 4 to 7 and the Challenge Lab without solutions', () => {
+        const [, , , lab4, lab5, lab6, lab7, challenge] = course645?.labs ?? [];
+        const commandsOf = (lab?: { steps: { command?: string }[] }) =>
+          lab?.steps.map((step) => step.command ?? '').join('\n');
+
+        expect(lab4?.id).toBe('cloudsec-lab-4-593319');
+        expect(commandsOf(lab4)).toContain('gcloud compute networks create network-a');
+        expect(lab5?.id).toBe('cloudsec-lab-5-593320');
+        expect(commandsOf(lab5)).toContain('IAP_AUDIENCE');
+        expect(lab6?.id).toBe('cloudsec-lab-6-593321');
+        expect(commandsOf(lab6)).toContain('gcloud kms keyrings create');
+        expect(lab7?.id).toBe('cloudsec-lab-7-593322');
+        expect(commandsOf(lab7)).toContain('--master-ipv4-cidr 172.16.0.16/28');
+        expect(challenge?.id).toBe('cloudsec-lab-8-593323');
+        expect(challenge?.type).toBe('challenge');
+        expect(commandsOf(challenge)?.trim()).toBe('');
       });
     });
   });

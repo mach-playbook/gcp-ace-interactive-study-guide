@@ -4,6 +4,18 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-15] - Course 645: Labs 4 a 7 y Challenge Lab (temas)
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Leídos los manuales 593319 a 593322 sin iniciar los labs; creado `wiki/raw/skills-course-645-labs4-7-and-challenge.md`.
+* `src/data/coursesData.ts`: Labs 4 a 7 con comandos, Challenge Lab solo con temas evaluados (sin soluciones), 4 filas de matriz, 8 trampas, 5 preguntas de práctica propias y 6 términos de glosario.
+* Actualizados artículo del curso, índice y tests (unitario y BDD). El BDD genérico de cobertura total cubre los nuevos labs automáticamente.
+
+---
+
 ## [2026-12-15] - BDD de cobertura total de laboratorios y lecciones
 
 ### Agente Responsable:

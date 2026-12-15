@@ -11,7 +11,7 @@ status: draft
 
 - **Course ID:** `645`
 - **Nivel:** Intermedio / Skill Badge
-- **Estado de esta guía:** parcial; contiene los tres primeros laboratorios de siete y todavía no incorpora el Challenge Lab.
+- **Estado de esta guía:** completa para los 6 laboratorios guiados; el Challenge Lab solo incluye temas evaluados y mapa de repaso, sin soluciones.
 - **Fuentes:** [Manage Access Control with IAM (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md) y [IAM Custom Roles (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md)
 - **URL oficial:** https://www.skills.google/course_templates/645
 - **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
@@ -121,3 +121,32 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 - Mínimo privilegio: BigQuery Data Viewer + BigQuery User bastan para consultar; evita Editor u Owner.
 - No cambies ni quites el rol de las cuentas de servicio administradas por Google: sus servicios dependen de ellas.
 - La cuenta de servicio del manual no se tomó de credenciales reales; no se almacenan datos temporales del laboratorio.
+
+## Lab 4: VPC Network Peering
+
+- **Skills ID:** `593319` | **Fuente:** [Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md)
+- **Secuencia:** `network-a` y `network-b` (rangos 10.0.0.0/16 y 10.8.0.0/16) con VM y firewall tcp:22/icmp; peering `peer-ab` y `peer-ba`; ping a la IP interna.
+- **Claves:** hay que configurar ambos lados (INACTIVE hasta entonces); rangos sin solapamiento; rutas de peering implícitas; menor latencia y ahorro de salida frente a IP externas o VPN.
+
+## Lab 5: Authenticate Users with Identity-Aware Proxy
+
+- **Skills ID:** `593320`
+- **Secuencia:** Cloud Run `user-auth-lab` en tres versiones: HelloWorld, HelloUser (cabeceras `X-Goog-Authenticated-User-*`) y HelloVerifiedUser (`X-Goog-IAP-JWT-Assertion`, `IAP_AUDIENCE`); IAP con el rol de usuario de app web; `roles/run.invoker` para el agente de servicio de IAP.
+- **Claves:** las cabeceras sin verificar se falsifican con curl si IAP se apaga; la aserción JWT firmada (ES256) lo evita.
+
+## Lab 6: Getting Started with Cloud KMS
+
+- **Skills ID:** `593321`
+- **Secuencia:** bucket, KeyRing `labkey`, clave `qwiklab`, encrypt/decrypt por REST con base64, roles IAM, cifrado por lotes y Cloud Audit Logs.
+- **Claves:** `cloudkms.admin` administra y `cloudkms.cryptoKeyEncrypterDecrypter` usa la clave; permisos heredados hacia abajo en la jerarquía; para producción se recomienda CMEK en Cloud Storage.
+
+## Lab 7: Setting up a Private Kubernetes Cluster
+
+- **Skills ID:** `593322`
+- **Secuencia:** `private-cluster` (`--enable-private-nodes`, maestro 172.16.0.16/28, alias de IP, subred automática); redes autorizadas con `source-instance`; verificación sin IP externas; limpieza; `my-subnet` con rangos secundarios y `private-cluster2`.
+- **Claves:** Private Google Access, CIDR /28 del maestro, `--master-authorized-networks` (un /32 autoriza una IP).
+
+## Challenge Lab (593323 / GSP342)
+
+- Evaluación requerida para la insignia. Solo se documentan los temas: revisar un rol personalizado, verificar una cuenta de servicio dedicada, vincular roles IAM, crear un clúster privado en subred personalizada y desplegar una app en él.
+- Mapa de repaso: Lab 2 (roles personalizados), Lab 3 (cuentas de servicio) y Lab 7 (clúster privado). La guía no incluye soluciones; debes resolverlo tú.
