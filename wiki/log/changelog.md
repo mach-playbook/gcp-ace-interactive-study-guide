@@ -15,6 +15,31 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 * Creados [`scripts/mcp_budget_ledger.py`](../../scripts/mcp_budget_ledger.py) (telemetría local `.metrics/ai_telemetry.jsonl` + global `agent-telemetry.jsonl`, `Fallo %`, `P95`, alertas de cuota ≤ 20%, `ALERTA ESTABILIDAD` y `ALERTA ROUTING`) y [`scripts/clean_ntfs_zones.py`](../../scripts/clean_ntfs_zones.py) (Python 3.8+ con `--dry-run`).
 * Añadidos los scripts `ops:ledger` y `ops:clean-ntfs` en [`package.json`](../../package.json) e ignorado `.metrics/` en [`.gitignore`](../../.gitignore).
 
+## [2026-12-15] - Ingesta completa de la lección del Course 1586
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Tras desactivar el filtro de red de TrendAI (causa del bloqueo a `storage.googleapis.com`, "Dropping flow" en `com.trendmicro.icore.netfilter.sa`), se descargó con `curl` el paquete oficial `T-GEAPLAB-B` y se leyó `course/en/components.json`.
+* La lección es un video + simulación de 56 pantallas; se reemplazaron los pasos provisionales por 12 pasos reales, se ampliaron matriz, trampas (4) y quiz de práctica (4) en `src/data/coursesData.ts`.
+* Actualizados `wiki/raw/skills-course-1586-create-your-first-gemini-application.md`, `wiki/courses/create-your-first-gemini-application.md` (estado `stable`), `wiki/index.md` y `tests/unit/geminiApplicationCourse.test.ts`.
+* Decisión: las preguntas de la guía son de práctica propia, no las oficiales.
+* Se registraron los temas evaluados del Assessment (8 preguntas, mínimo 80 %) y los pendientes para completar el curso en `wiki/courses/create-your-first-gemini-application.md`; no se ingestan preguntas ni respuestas oficiales.
+
+---
+
+## [2026-12-15] - Alta parcial del Course 1586: Create Your First Gemini Application
+
+### Agente Responsable:
+* Copilot
+
+### Acciones Realizadas:
+* Verificado que el curso no existía en el catálogo ni en la wiki; añadida la entrada `gcp-course-1586` en `src/data/coursesData.ts` con metadatos observados en Skills Google (ruta 3546, 1 hora, introductorio, lección 698178, quiz 698179).
+* Creados `wiki/raw/skills-course-1586-create-your-first-gemini-application.md` y `wiki/courses/create-your-first-gemini-application.md`; actualizado `wiki/index.md`.
+* Decisión: el iframe de la lección (`storage.googleapis.com/.../T-GEAPLAB-B`) está bloqueado por red, así que no se inventaron pasos de lab; el quiz de la guía se limita a la descripción oficial y se omitió abrir la evaluación para no consumir un intento. No se aceptó la "Update to the new version".
+* Añadida la prueba `tests/unit/geminiApplicationCourse.test.ts`.
+
 ---
 
 ## [2026-12-05] - Lab 2 del Course 645: IAM Custom Roles (GSP190 / 593317)

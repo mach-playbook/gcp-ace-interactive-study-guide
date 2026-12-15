@@ -4878,5 +4878,258 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
       },
     ],
   },
+  {
+    id: 'gcp-course-1586',
+    slug: 'create-your-first-gemini-application',
+    templateId: '1586',
+    title: 'Create Your First Gemini Application',
+    shortDescription:
+      'Skill Badge introductorio del programa Gemini Agent Ready (GEAR): crea una aplicación Gemini Enterprise, conecta Google Drive, Google Calendar y Cloud Storage, y explora Idea Generation, Deep Research y NotebookLM. La lección es una demostración en video más una simulación; la evaluación se resuelve en Skills Google.',
+    duration: '1 hora',
+    level: 'Introductorio / Skill Badge',
+    category: 'Gemini & AI Agents',
+    badge: 'Google Cloud Skill Badge Course',
+    overview:
+      'Guía del curso 1586 de la ruta Introduction to Agents and Google’s Agent Ecosystem (Path 3546). Consta de una lección (Create Your First Gemini Enterprise Application), una evaluación requerida, la insignia y una encuesta. La lección contiene una demostración en video y una simulación guiada de 56 pantallas, no un laboratorio con proyecto real: se crea una app en la consola, se conectan tres almacenes de datos y se prueban el asistente, Idea Generation, Deep Research y NotebookLM. Los pasos de esta guía provienen del paquete oficial de la lección; las preguntas del quiz de esta guía son de práctica propia, no las de la evaluación oficial.',
+    classificationMatrix: [
+      {
+        lbType: 'Gemini Enterprise',
+        layer: 'Aplicación de IA generativa empresarial',
+        scope: 'Organización y almacenes de datos conectados',
+        trafficScheme: 'Consultas del usuario sobre datos internos y externos',
+        architecture:
+          'App creada desde la consola con Google Identity (Workforce Identity) y tres almacenes: Google Drive, Google Calendar y Cloud Storage',
+        useCase:
+          'Buscar y analizar información dispersa desde una sola aplicación con respuestas contextuales.',
+      },
+      {
+        lbType: 'Idea Generation y Deep Research',
+        layer: 'Agentes prediseñados',
+        scope: 'Tarea de ideación o investigación',
+        trafficScheme: 'Prompt → plan para revisión → Start session / Start research',
+        architecture:
+          'Idea Generation usa un equipo de agentes que planifican, generan y evalúan ideas; Deep Research redacta un plan, investiga y entrega un informe con resumen en audio',
+        useCase:
+          'Generar campañas o ideas y producir informes de análisis profundo sobre temas complejos.',
+      },
+      {
+        lbType: 'NotebookLM (Gemini Notebook)',
+        layer: 'Análisis enfocado sobre fuentes propias',
+        scope: 'Fuentes elegidas: Drive, URLs, YouTube, texto o archivos',
+        trafficScheme: 'Preguntas sobre las fuentes y generación en Studio',
+        architecture:
+          'Cuaderno con notas guardadas y pestaña Studio para audio, video, mapas mentales e informes',
+        useCase: 'Transformar contenido fuente en formatos dinámicos, como un Video Overview.',
+      },
+    ],
+    labs: [
+      {
+        id: 'gemini-app-lab-1',
+        labNumber: 1,
+        title: 'Create Your First Gemini Enterprise Application',
+        durationMinutes: 60,
+        type: 'guided',
+        description:
+          'Lección oficial (documento 698178, paquete T-GEAPLAB-B): demostración en video y simulación guiada de 56 pantallas. Se practica en una simulación, no en un proyecto real de Google Cloud, y no usa comandos gcloud.',
+        keyConcepts: [
+          'Una app de Gemini Enterprise se crea desde la consola de Google Cloud y requiere configurar el proveedor de identidad antes de compartirla.',
+          'En Cloud Storage se elige Documents para archivos no estructurados (PDF, HTML, TXT) y sincronización One time si se ingestan una sola vez.',
+          'Idea Generation y Deep Research muestran primero un plan que se revisa antes de iniciar la sesión o la investigación.',
+          'NotebookLM acepta Google Docs, URLs, videos de YouTube, texto y archivos, y Studio genera audio, video, mapas mentales e informes.',
+        ],
+        steps: [
+          {
+            id: 'gemini-app-l1-s1',
+            stepNumber: 1,
+            title: 'Crear la aplicación en la consola',
+            description:
+              'En la consola de Google Cloud busca Gemini Enterprise, selecciónalo, elige Create your first app, escribe un nombre (la demo usa Symbol Foods Marketing Team) y pulsa Create.',
+          },
+          {
+            id: 'gemini-app-l1-s2',
+            stepNumber: 2,
+            title: 'Configurar la identidad',
+            description:
+              'Selecciona Setup identity, elige Google Identity como proveedor y pulsa Confirm Workforce Identity. Sin esto no puedes usar ni compartir la app con tu fuerza laboral.',
+            tip: 'Primero la identidad, después los almacenes de datos.',
+          },
+          {
+            id: 'gemini-app-l1-s3',
+            stepNumber: 3,
+            title: 'Conectar Google Drive',
+            description:
+              'Abre Connected data stores → New data store, elige la tarjeta de Google Drive, sincroniza todas las unidades compartidas de la organización, pulsa Continue, nombra el almacén y pulsa Create.',
+          },
+          {
+            id: 'gemini-app-l1-s4',
+            stepNumber: 4,
+            title: 'Conectar Google Calendar',
+            description:
+              'Elige la tarjeta de Google Calendar, escribe un nombre para el conector (por ejemplo, Google Calendar) y pulsa Create.',
+          },
+          {
+            id: 'gemini-app-l1-s5',
+            stepNumber: 5,
+            title: 'Conectar Cloud Storage',
+            description:
+              'Elige la tarjeta de Cloud Storage, tipo de dato Documents, frecuencia One time, usa Browse para seleccionar el bucket, pulsa Select y Continue, nombra el almacén y pulsa Create.',
+            tip: 'Documents corresponde a archivos no estructurados (PDF, HTML, TXT); One time significa que los archivos se ingestan una sola vez.',
+          },
+          {
+            id: 'gemini-app-l1-s6',
+            stepNumber: 6,
+            title: 'Abrir la app desde la página Overview',
+            description:
+              'Con tres almacenes conectados, vuelve a Overview y selecciona la URL única de la app, que también sirve para compartirla con tu fuerza laboral.',
+          },
+          {
+            id: 'gemini-app-l1-s7',
+            stepNumber: 7,
+            title: 'Probar el asistente con datos internos',
+            description:
+              'Escribe un prompt como "Give me an update on our latest marketing data". Luego inicia un chat nuevo, abre Enhance your conversation, selecciona Search internal sources y pide "Summarize the customer sentiment pie chart" (prompt multimodal).',
+          },
+          {
+            id: 'gemini-app-l1-s8',
+            stepNumber: 8,
+            title: 'Usar Idea Generation',
+            description:
+              'Ve a Idea Generation, escribe un prompt de lluvia de ideas (la demo usa una campaña de marketing para clientes Gen-Z), revisa el plan generado y pulsa Start session para que el equipo de agentes genere ideas.',
+          },
+          {
+            id: 'gemini-app-l1-s9',
+            stepNumber: 9,
+            title: 'Usar Deep Research',
+            description:
+              'Ve a Deep Research, escribe el prompt, revisa o modifica el plan de investigación y pulsa Start research. Tras unos minutos obtienes un informe completo y un resumen en audio.',
+          },
+          {
+            id: 'gemini-app-l1-s10',
+            stepNumber: 10,
+            title: 'Crear un cuaderno en NotebookLM',
+            description:
+              'Desde la sección fijada abre NotebookLM (en la simulación aparece como Gemini Notebook), crea un cuaderno nuevo y añade fuentes: Google Docs, URLs, YouTube, texto o archivos. Guarda respuestas como notas.',
+          },
+          {
+            id: 'gemini-app-l1-s11',
+            stepNumber: 11,
+            title: 'Generar un Video Overview en Studio',
+            description:
+              'Ve a la pestaña Studio, que transforma las fuentes en audio, videos, mapas mentales e informes, y selecciona Video Overview. Tras unos minutos tendrás una presentación en video.',
+          },
+          {
+            id: 'gemini-app-l1-s12',
+            stepNumber: 12,
+            title: 'Aprobar la evaluación y reclamar la insignia',
+            description:
+              'Después de la lección abre el Assessment (quiz 698179), requerido para la insignia. Al completarlo se habilita Claim credential y la encuesta final.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      {
+        trap: 'Asumir que este curso forma parte de los dominios del examen ACE.',
+        solution:
+          'Pertenece al programa Gemini Agent Ready (GEAR); úsalo como complemento y prioriza los dominios ACE en el estudio.',
+      },
+      {
+        trap: 'Conectar almacenes de datos antes de configurar la identidad.',
+        solution:
+          'La demostración configura primero Google Identity (Confirm Workforce Identity) y solo después conecta Drive, Calendar y Cloud Storage.',
+      },
+      {
+        trap: 'Elegir sincronización continua o tipo de dato equivocado al importar de Cloud Storage.',
+        solution:
+          'Para PDF, HTML y TXT que se ingestan una vez, elige Documents y One time.',
+      },
+      {
+        trap: 'Iniciar Idea Generation o Deep Research sin revisar el plan.',
+        solution:
+          'Ambos agentes muestran un plan: revísalo o modifícalo y solo entonces pulsa Start session o Start research.',
+      },
+    ],
+    quiz: [
+      {
+        id: 'gemini-app-q1',
+        question:
+          '¿Qué debes configurar antes de usar y compartir la app de Gemini Enterprise con tu fuerza laboral?',
+        options: [
+          'El proveedor de identidad (Google Identity / Confirm Workforce Identity)',
+          'Una red VPC privada',
+          'Un balanceador de carga global',
+          'Una clave de cifrado administrada por el cliente',
+        ],
+        correctIndex: 0,
+        explanation:
+          'La demostración configura primero la identidad con Setup identity y Confirm Workforce Identity, y después conecta los almacenes de datos.',
+      },
+      {
+        id: 'gemini-app-q2',
+        question:
+          '¿Qué opciones eliges para importar una sola vez PDF, HTML y TXT desde un bucket de Cloud Storage?',
+        options: [
+          'Documents y One time',
+          'Structured data y Periodic',
+          'Media y Continuous',
+          'Website y Real time',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Documents se usa para archivos no estructurados (PDF, HTML, TXT) y One time para ingestarlos una sola vez.',
+      },
+      {
+        id: 'gemini-app-q3',
+        question:
+          '¿Qué herramienta transforma fuentes propias en audio, video, mapas mentales e informes desde la pestaña Studio?',
+        options: [
+          'Deep Research',
+          'Idea Generation',
+          'NotebookLM (Gemini Notebook)',
+          'Cloud Monitoring',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Studio de NotebookLM convierte el contenido fuente en formatos dinámicos, como un Video Overview.',
+      },
+      {
+        id: 'gemini-app-q4',
+        question:
+          '¿Qué pulsas en Deep Research después de revisar el plan de investigación?',
+        options: ['Start research', 'Confirm Workforce Identity', 'Create', 'Search internal sources'],
+        correctIndex: 0,
+        explanation:
+          'Deep Research redacta un plan; tras revisarlo o modificarlo se pulsa Start research, y se genera un informe con resumen en audio.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Gemini Enterprise',
+        definition:
+          'Aplicación de Gemini para entornos empresariales que, según el curso, conecta diversas fuentes de datos para búsqueda y análisis.',
+      },
+      {
+        term: 'Deep Research',
+        definition:
+          'Capacidad de agentes de investigación en profundidad mencionada como parte de las funciones avanzadas del curso.',
+      },
+      {
+        term: 'Ideación multiagente',
+        definition:
+          'Uso de varios agentes para generar ideas, mencionado en la descripción oficial del curso.',
+      },
+      {
+        term: 'Gemini Notebook',
+        definition:
+          'Cuaderno de análisis enfocado sobre fuentes elegidas; la ficha en español lo nombra NotebookLM.',
+      },
+      {
+        term: 'GEAR (Gemini Agent Ready)',
+        definition:
+          'Programa de Google para aprender sobre agentes Gemini; el curso invita a explorar su contenido adicional.',
+      },
+    ],
+  },
 ];
 
