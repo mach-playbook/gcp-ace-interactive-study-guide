@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { CourseDetailView } from '@/components/CourseDetailView';
 import { coursesData } from '@/data/coursesData';
 
@@ -51,5 +51,53 @@ describe('Feature: Students study the deep concepts of Create Your First Gemini 
       (t) => expect(terms).toContain(t)
     );
     course.glossary.forEach((g) => expect(g.definition.length).toBeGreaterThan(20));
+  });
+
+  it('Given the student opens the videos tab, When it renders, Then the official lesson video and key takeaways are visible', () => {
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(screen.getByRole('button', { name: /Videos & Lecciones/i }));
+
+    const video = course.videos![0];
+    expect(
+      screen.getByRole('heading', { level: 2, name: video.title })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Abrir en YouTube/i })
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=_Ol1uUa6QQ8');
+    expect(screen.getByText(video.summary)).toBeInTheDocument();
+    video.keyTakeaways.forEach((point) =>
+      expect(screen.getByText(point)).toBeInTheDocument()
+    );
+  });
+
+  it('Given the student completes the 9-question practice quiz, When they grade it, Then 100% score and explanations are displayed', () => {
+    render(<CourseDetailView course={course} />);
+    fireEvent.click(screen.getByRole('button', { name: /Quiz de Evaluación/i }));
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /Cuestionario de Autoevaluación \(9 Preguntas\)/i,
+      })
+    ).toBeInTheDocument();
+
+    course.quiz.forEach((q) => {
+      expect(screen.getByText(q.question)).toBeInTheDocument();
+      const card = document.getElementById(`quiz-question-${q.id}`);
+      expect(card).not.toBeNull();
+      const correctOptionText = q.options[q.correctIndex];
+      const optionBtn = within(card!).getByRole('button', {
+        name: (content) => content.includes(correctOptionText),
+      });
+      fireEvent.click(optionBtn);
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Calificar Examen/i }));
+
+    expect(screen.getByText('Resultado: 9 de 9 aciertos')).toBeInTheDocument();
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    course.quiz.forEach((q) =>
+      expect(screen.getByText(q.explanation)).toBeInTheDocument()
+    );
   });
 });

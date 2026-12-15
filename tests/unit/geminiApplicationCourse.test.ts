@@ -38,12 +38,30 @@ describe('Unit Tests: Course 1586 - Create Your First Gemini Application', () =>
     ].forEach((fragment) => expect(text).toContain(fragment));
   });
 
-  it('should keep quiz questions well formed', () => {
-    expect(course?.quiz.length).toBeGreaterThanOrEqual(4);
+  it('should include the official lesson demonstration video', () => {
+    expect(course?.videos).toHaveLength(1);
+    const video = course?.videos?.[0];
+    expect(video?.youtubeId).toBe('_Ol1uUa6QQ8');
+    expect(video?.youtubeUrl).toBe('https://www.youtube.com/watch?v=_Ol1uUa6QQ8');
+    expect(video?.keyTakeaways.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('should keep quiz questions well formed and cover all core concepts', () => {
+    expect(course?.quiz).toHaveLength(9);
     course?.quiz.forEach((q) => {
       expect(q.options).toHaveLength(4);
       expect(q.correctIndex).toBeGreaterThanOrEqual(0);
       expect(q.correctIndex).toBeLessThan(4);
+      expect(q.explanation.trim().length).toBeGreaterThan(20);
     });
+
+    const quizText = course?.quiz.map((q) => `${q.question} ${q.options.join(' ')} ${q.explanation}`).join('\n') ?? '';
+    [
+      'ACL',
+      'Periodic',
+      'grounding estricto',
+      'Documents with Metadata (RAG)',
+      'multimodal',
+    ].forEach((fragment) => expect(quizText).toContain(fragment));
   });
 });

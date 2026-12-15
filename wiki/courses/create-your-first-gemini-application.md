@@ -25,7 +25,7 @@ Guía del Skill Badge **Create Your First Gemini Application** de Google Skills,
 
 | # | Actividad | Detalle |
 | :--- | :--- | :--- |
-| 1 | Lesson: *Create Your First Gemini Enterprise Application* | Documento `698178` (paquete HTML5 `T-GEAPLAB-B`): video + simulación |
+| 1 | Lesson: *Create Your First Gemini Enterprise Application* | Documento `698178` (paquete HTML5 `T-GEAPLAB-B`): video oficial (`https://www.youtube.com/watch?v=_Ol1uUa6QQ8`, canal `Qwiklabs-Courses`) + simulación de 56 pantallas + transcripción |
 | 2 | Check requerido: *Assessment* | Quiz `698179` |
 | 3 | Skill badge | Se otorga al completar las actividades requeridas |
 | 4 | Survey | Habilitada tras terminar el curso |
@@ -108,7 +108,8 @@ Fuentes: documentación oficial de Gemini Enterprise ([apps y data stores](https
 
 * Aprobar el **Assessment** (quiz `698179`) con 80 % o más: es el único requisito que falta para el Skill Badge.
 * Completar la **Encuesta** de feedback (opcional, no requerida para la insignia).
-* Confirmar si la "Update to the new version" cambia la estructura del curso.
+* Confirmar si la "Update to the new version" cambia la estructura del curso (actualmente la plataforma muestra el banner informativo *"Google Cloud is unifying its AI experiences under Gemini"*).
+* Cobertura interactiva en la guía: el curso `gcp-course-1586` incluye el video oficial `_Ol1uUa6QQ8` y 9 preguntas de práctica propia que cubren los conceptos del Assessment sin copiar literales oficiales.
 
 ## 🔗 7. Enlaces
 

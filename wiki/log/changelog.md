@@ -4,6 +4,17 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-15] - Video oficial y cobertura completa de práctica del Course 1586
+
+### Agente Responsable:
+* Antigravity
+
+### Acciones Realizadas:
+* Añadido el video oficial de demostración del documento `698178` (`https://www.youtube.com/watch?v=_Ol1uUa6QQ8`, canal `Qwiklabs-Courses`) en `src/data/coursesData.ts` (`gcp-course-1586.videos`).
+* Ampliado el cuestionario de práctica propia en `src/data/coursesData.ts` de 4 a 9 preguntas (`gemini-app-q5` a `gemini-app-q9`) cubriendo ACL de Google Drive, sincronización periódica en Cloud Storage, grounding estricto en NotebookLM, `Documents with Metadata (RAG)` y análisis multimodal de gráficos PNG, sin copiar literales del Assessment oficial `698179`.
+* Actualizado `wiki/courses/create-your-first-gemini-application.md` con la referencia del video oficial y el aviso de unificación bajo Gemini.
+* Ampliadas las pruebas unitarias (`tests/unit/geminiApplicationCourse.test.ts`) y escenarios BDD (`tests/bdd/gemini-application-study-content.feature.test.tsx`) para validar la visualización de la pestaña de videos y el flujo completo del quiz de 9 preguntas.
+
 ## [2026-12-08] - Alineación de gobernanza MCP, eficiencia de tokens y scripts operativos
 
 ### Agente Responsable:

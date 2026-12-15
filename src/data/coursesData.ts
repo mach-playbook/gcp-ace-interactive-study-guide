@@ -4891,6 +4891,24 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
     badge: 'Google Cloud Skill Badge Course',
     overview:
       'Guía del curso 1586 de la ruta Introduction to Agents and Google’s Agent Ecosystem (Path 3546). Consta de una lección (Create Your First Gemini Enterprise Application), una evaluación requerida, la insignia y una encuesta. La lección contiene una demostración en video y una simulación guiada de 56 pantallas, no un laboratorio con proyecto real: se crea una app en la consola, se conectan tres almacenes de datos y se prueban el asistente, Idea Generation, Deep Research y NotebookLM. Los pasos de esta guía provienen del paquete oficial de la lección; las preguntas del quiz de esta guía son de práctica propia, no las de la evaluación oficial.',
+    videos: [
+      {
+        id: 'gemini-app-vid-1',
+        title: 'Create Your First Gemini Enterprise Application',
+        moduleName: 'Lección 1: Demostración y Simulación (Documento 698178)',
+        youtubeUrl: 'https://www.youtube.com/watch?v=_Ol1uUa6QQ8',
+        youtubeId: '_Ol1uUa6QQ8',
+        duration: 'Demostración oficial',
+        summary:
+          'Demostración oficial en video de Qwiklabs-Courses incluida en el documento 698178 (paquete T-GEAPLAB-B) junto con la simulación interactiva de 56 pantallas. Recorre la creación de la aplicación Symbol Foods Marketing Team en Gemini Enterprise, la configuración inicial de Workforce Identity, la conexión de Google Drive, Google Calendar y Cloud Storage, el análisis multimodal de un gráfico circular, Idea Generation, Deep Research y la generación de un Video Overview en NotebookLM.',
+        keyTakeaways: [
+          'Alternativa accesible oficial: la simulación de 56 pantallas no es navegable solo con teclado, por lo que el video de demostración y su transcripción cubren el flujo completo.',
+          'Orden obligatorio de puesta en marcha: primero confirmar la identidad (Google Identity / Workforce Identity) y después conectar los data stores.',
+          'Al conectar Cloud Storage para documentos no estructurados (PDF, HTML, TXT) de carga única se usa Documents + One time; para fuentes con cambios semanales se usa sincronización periódica.',
+          'Idea Generation y Deep Research redactan un plan editable previo a la ejecución; NotebookLM (Gemini Notebook) responde con grounding estricto sobre sus fuentes y genera Video Overview en Studio.',
+        ],
+      },
+    ],
     classificationMatrix: [
       {
         lbType: 'Gemini Enterprise',
@@ -5165,6 +5183,75 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         correctIndex: 0,
         explanation:
           'Deep Research redacta un plan; tras revisarlo o modificarlo se pulsa Start research, y se genera un informe con resumen en audio.',
+      },
+      {
+        id: 'gemini-app-q5',
+        question:
+          'Al conectar unidades compartidas de Google Drive a Gemini Enterprise, ¿qué ocurre con los archivos privados que un empleado no tiene compartidos?',
+        options: [
+          'Solo puede consultar los documentos a los que ya tenía acceso mediante las ACL de origen',
+          'Todos los archivos indexados pasan a ser legibles por cualquier usuario con la URL de la app',
+          'El equipo de TI debe reasignar manualmente los permisos de cada documento después de indexarlo',
+          'Google Drive desactiva sus permisos internos mientras dure la sincronización',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Gemini Enterprise respeta las listas de control de acceso (ACL) del sistema de origen y nunca amplía permisos.',
+        examTrapTip:
+          'El control de acceso se define al crear el data store y no puede activarse ni desactivarse después.',
+      },
+      {
+        id: 'gemini-app-q6',
+        question:
+          'Si un bucket de Cloud Storage recibe reportes semanales nuevos, ¿qué frecuencia de sincronización mantiene actualizada la aplicación?',
+        options: ['One time', 'Periodic', 'Manual sin conector', 'Blended search'],
+        correctIndex: 1,
+        explanation:
+          'Los datos que cambian cada semana requieren una sincronización periódica (Periodic); One time ingesta los archivos una sola vez.',
+      },
+      {
+        id: 'gemini-app-q7',
+        question:
+          'Si consultas en Gemini Notebook (NotebookLM) sobre un dato que no aparece en ninguna de las fuentes subidas al cuaderno, ¿cómo responde?',
+        options: [
+          'Busca automáticamente en todo tu Google Drive corporativo',
+          'Navega la web abierta para completar la información faltante',
+          'Responde únicamente con base en el contenido de los documentos cargados en ese cuaderno',
+          'Conecta automáticamente Google Calendar como nueva fuente',
+        ],
+        correctIndex: 2,
+        explanation:
+          'NotebookLM opera con grounding estricto sobre el conjunto cerrado de fuentes cargadas en el cuaderno y cita cada afirmación.',
+      },
+      {
+        id: 'gemini-app-q8',
+        question:
+          '¿Qué tipo de importación debes elegir si tienes descripciones de productos en PDF junto con metadatos estructurados (precio y stock) para filtrar búsquedas?',
+        options: [
+          'Documents',
+          'Documents with Metadata (RAG)',
+          'Tabular/E-commerce',
+          'Media/Catalog Assets',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Documents with Metadata (RAG) combina documentos no estructurados con metadatos estructurados por documento para habilitar filtros y facetas.',
+        examTrapTip:
+          'No confundas Tabular/E-commerce con archivos PDF acompañados de metadatos filtrables.',
+      },
+      {
+        id: 'gemini-app-q9',
+        question:
+          '¿Cómo puedes extraer rápidamente las conclusiones principales de un gráfico circular guardado como imagen PNG en Gemini Enterprise?',
+        options: [
+          'Pedir directamente al asistente de IA que resuma el gráfico circular',
+          'Transcribir manualmente los porcentajes a una hoja de cálculo y crear un data store',
+          'Ejecutar Deep Research sobre tendencias de diseño de gráficos',
+          'Buscar la reunión en el conector de Google Calendar',
+        ],
+        correctIndex: 0,
+        explanation:
+          'El asistente de Gemini Enterprise admite consultas multimodales sobre imágenes subidas directamente en la conversación.',
       },
     ],
     glossary: [
