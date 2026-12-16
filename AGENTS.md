@@ -121,3 +121,27 @@ La rama `main` está enlazada directamente con el despliegue automático de GitH
 3. Nunca escribas la misma respuesta como texto y luego la repitas en `task_complete`.
 4. Si el sistema pide terminar y la respuesta ya se entregó, cierra con una línea sin repetir contenido.
 5. Antes de cerrar, verifica que ninguna tabla, consulta o lista aparezca dos veces.
+
+## 6. ⚙️ Gestión Automática de Perfiles MCP (`mcp_profile.ps1`) — Solo Windows + Antigravity IDE
+
+> **Alcance:** Esta sección aplica **exclusivamente en Windows usando Antigravity IDE**. En otros sistemas operativos o IDEs el proceso de configuración MCP varía, por lo que debe omitirse este script.
+
+Para evitar que servidores MCP innecesarios inflen el *system prompt* o dupliquen procesos en memoria, el perfil de servidores MCP se gestiona mediante el script global `C:\Users\lenin\.gemini\config\mcp_profile.ps1`.
+
+| Perfil | Servidores MCP habilitados (`disabled: false`) | Uso recomendado |
+| :--- | :--- | :--- |
+| `core` / `python` | `codebase-memory`, `ai-router` | Trabajo diario en Python, CLI y código general |
+| `wordpress` | `codebase-memory`, `ai-router`, `wordpress`, `chrome-devtools` | Proyectos WordPress, temas, plugins y auditoría web |
+| `nextjs` | `codebase-memory`, `ai-router`, `chrome-devtools`, `cloudflare`, `cloudflare-docs` | Apps Next.js, Cloudflare Workers y verificación UI |
+| `media` | `codebase-memory`, `ai-router`, `ffmpeg-avtool`, `gemini-genmedia` | Procesamiento de audio/video e imagen |
+| `research` | `codebase-memory`, `ai-router`, `notebooklm-mcp` | Consultas e ingesta en NotebookLM |
+| `auto` | Detecta automáticamente según archivos del workspace | Arranque de sesión o cambio de proyecto |
+
+### Protocolo obligatorio:
+1. **Al iniciar sesión o cambiar de proyecto/stack:** ejecuta en PowerShell:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "C:\Users\lenin\.gemini\config\mcp_profile.ps1" -Profile auto -Workspace "<ruta_workspace>"
+   ```
+2. **Activación/desactivación puntual:** usa `-Add <nombre>` o `-Remove <nombre>`.
+3. **Regla de recarga:** si reporta `OK`, continúa sin recargar; si reporta `CHANGED`, indica en una línea los servidores activados/desactivados para ejecutar `Ctrl + Shift + P` → `Developer: Reload Window` en Antigravity IDE.
+4. **Retorno al perfil ligero:** al cerrar tareas de web, media o research, regresa al perfil `core` o `python`.
