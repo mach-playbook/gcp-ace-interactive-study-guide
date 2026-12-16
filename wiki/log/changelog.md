@@ -4,6 +4,12 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-16] - Plan ACE10: 7 cursos nuevos y verificación del 645
+
+* Curso 645 verificado vs producción (8 labs coinciden; Lab 8 renombrado al título oficial).
+* Creados 49, 178, 41, 2, 636, 625 y ruta 3546 con wiki; mapeo en `wiki/courses/ace10-getcert-plan-mapping.md`. Quizzes propios, sin claves oficiales.
+* `testTimeout` de vitest a 30 s por mayor volumen de cursos.
+
 ## [2026-12-16] - Challenge Lab 645: guía de preparación ampliada
 
 * Lab 8 reescrito con el manual real observado (sesión iniciada, 2026-11-09): 5 tareas, 8 pasos con comandos y marcadores para valores de sesión; BDD actualizado. Pruebas no ejecutadas (sin Node/npm).

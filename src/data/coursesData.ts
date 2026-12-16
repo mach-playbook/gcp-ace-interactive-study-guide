@@ -5211,7 +5211,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
       {
         id: 'cloudsec-lab-8-593323',
         labNumber: 8,
-        title: 'Challenge Lab: Implement Cloud Security Fundamentals (GSP342)',
+        title: 'Implement Cloud Security Fundamentals on Google Cloud: Challenge Lab (GSP342)',
         durationMinutes: 90,
         type: 'challenge',
         description:
@@ -6114,6 +6114,1963 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         definition:
           'Técnica que recupera fragmentos relevantes de las fuentes y los usa como contexto para generar la respuesta.',
       },
+    ],
+  },
+  {
+    id: 'gcp-course-49',
+    slug: 'essential-google-cloud-infrastructure-core-services',
+    templateId: '49',
+    title: 'Essential Google Cloud Infrastructure: Core Services',
+    shortDescription:
+      'Curso on-demand sobre IAM, Cloud Storage, bases de datos administradas (Cloud SQL, Spanner, AlloyDB, Firestore, Bigtable, Memorystore), administración de recursos y facturación, y observabilidad en Google Cloud.',
+    duration: '8 horas 15 minutos',
+    level: 'Intermedio',
+    category: 'Core Infrastructure',
+    badge: 'Google Cloud Course',
+    overview:
+      'Guía del curso 49 del plan ACE10-GETCERT (Semana 3). Google Skills lo lista con 5 laboratorio(s), 4 cuestionario(s) y 50 lección(es) en video; duración 8 horas 15 minutos. Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Exploring IAM',
+        layer: 'Lab 691090',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab you will rehearse several activities associated with Identity and Access Management.',
+        useCase: 'Práctica del curso Essential Google Cloud Infrastructure: Core Services',
+      },
+      {
+        lbType: 'Create and Manage Cloud Storage Buckets and Encryption',
+        layer: 'Lab 691100',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab you create and use Cloud Storage buckets and exercise many of the advanced features including restricting access with Access Lists, implementing ver',
+        useCase: 'Práctica del curso Essential Google Cloud Infrastructure: Core Services',
+      },
+      {
+        lbType: 'Configure Cloud SQL',
+        layer: 'Lab 691104',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab you create a Cloud SQL instance and a client VM instance. Then configure encrypted access using SSL certificates.',
+        useCase: 'Práctica del curso Essential Google Cloud Infrastructure: Core Services',
+      },
+      {
+        lbType: 'Examine Billing data with BigQuery',
+        layer: 'Lab 691120',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab you will create datasets and tables, import data from billing reports, and conduct a variety of queries on the data using BigQuery.',
+        useCase: 'Práctica del curso Essential Google Cloud Infrastructure: Core Services',
+      },
+      {
+        lbType: 'Monitor Resources with Google Cloud Observability',
+        layer: 'Lab 691128',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab you learn how to use Cloud Monitoring to gain insight into applications that run on Google Cloud Platform.',
+        useCase: 'Práctica del curso Essential Google Cloud Infrastructure: Core Services',
+      },
+    ],
+    labs: [
+      {
+        id: 'core-lab-1-691090',
+        labNumber: 1,
+        title: 'Exploring IAM',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691090: In this lab you will rehearse several activities associated with Identity and Access Management.',
+        keyConcepts: [
+          'In this lab you will rehearse several activities associated with Identity and Access Management.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'core-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/49/labs/691090 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'core-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab you will rehearse several activities associated with Identity and Access Management.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'core-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'core-lab-2-691100',
+        labNumber: 2,
+        title: 'Create and Manage Cloud Storage Buckets and Encryption',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691100: In this lab you create and use Cloud Storage buckets and exercise many of the advanced features including restricting access with Access Lists, implementing version control, loading and managing your own encryption keys, directory synch and more.',
+        keyConcepts: [
+          'In this lab you create and use Cloud Storage buckets and exercise many of the advanced features including restricting access with Access Lists, implementing version control, loading and managing your own encryption keys, directory synch and more.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'core-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/49/labs/691100 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'core-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab you create and use Cloud Storage buckets and exercise many of the advanced features including restricting access with Access Lists, implementing version control, loading and managing your own encryption keys, directory synch and more.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'core-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'core-lab-3-691104',
+        labNumber: 3,
+        title: 'Configure Cloud SQL',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691104: In this lab you create a Cloud SQL instance and a client VM instance. Then configure encrypted access using SSL certificates.',
+        keyConcepts: [
+          'In this lab you create a Cloud SQL instance and a client VM instance. Then configure encrypted access using SSL certificates.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'core-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/49/labs/691104 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'core-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab you create a Cloud SQL instance and a client VM instance. Then configure encrypted access using SSL certificates.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'core-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'core-lab-4-691120',
+        labNumber: 4,
+        title: 'Examine Billing data with BigQuery',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691120: In this lab you will create datasets and tables, import data from billing reports, and conduct a variety of queries on the data using BigQuery.',
+        keyConcepts: [
+          'In this lab you will create datasets and tables, import data from billing reports, and conduct a variety of queries on the data using BigQuery.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'core-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/49/labs/691120 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'core-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab you will create datasets and tables, import data from billing reports, and conduct a variety of queries on the data using BigQuery.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'core-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'core-lab-5-691128',
+        labNumber: 5,
+        title: 'Monitor Resources with Google Cloud Observability',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691128: In this lab you learn how to use Cloud Monitoring to gain insight into applications that run on Google Cloud Platform.',
+        keyConcepts: [
+          'In this lab you learn how to use Cloud Monitoring to gain insight into applications that run on Google Cloud Platform.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'core-l5-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/49/labs/691128 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'core-l5-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab you learn how to use Cloud Monitoring to gain insight into applications that run on Google Cloud Platform.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'core-l5-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Asignar roles básicos (Owner/Editor/Viewer) cuando basta un rol predefinido', solution: 'Aplica mínimo privilegio con roles predefinidos o personalizados y concédelos al nivel más bajo posible de la jerarquía.' },
+      { trap: 'Elegir una clase de almacenamiento solo por precio por GB', solution: 'Considera la frecuencia de acceso y las tarifas de recuperación: Standard, Nearline, Coldline y Archive.' },
+      { trap: 'Confundir cuotas con presupuestos', solution: 'Las cuotas limitan el uso de recursos; los presupuestos y alertas de facturación solo notifican el gasto.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q49-1',
+        question: 'Necesitas que un equipo lea objetos de un bucket sin poder modificarlos. ¿Qué aplicas?',
+        options: ['Roles/storage.objectViewer en el bucket', 'roles/owner en el proyecto', 'roles/editor en el proyecto', 'Una clave de cuenta de servicio compartida'],
+        correctIndex: 0,
+        explanation: 'El rol predefinido objectViewer concede lectura de objetos con mínimo privilegio y al nivel más bajo posible.',
+      },
+      {
+        id: 'q49-2',
+        question: '¿Qué clase de Cloud Storage conviene para datos que se acceden menos de una vez al año?',
+        options: ['Standard', 'Nearline', 'Coldline', 'Archive'],
+        correctIndex: 3,
+        explanation: 'Archive es la clase de menor costo de almacenamiento para acceso muy raro.',
+      },
+      {
+        id: 'q49-3',
+        question: '¿Qué herramienta notifica cuando el gasto supera un umbral?',
+        options: ['Cuotas', 'Presupuestos y alertas de facturación', 'Cloud Armor', 'Etiquetas'],
+        correctIndex: 1,
+        explanation: 'Los presupuestos envían alertas; las cuotas limitan el uso y no son una alerta de gasto.',
+      },
+      {
+        id: 'q49-4',
+        question: '¿Qué servicio muestra métricas y paneles de tus VMs?',
+        options: ['Cloud Monitoring', 'Cloud Build', 'Cloud DNS', 'Cloud NAT'],
+        correctIndex: 0,
+        explanation: 'Cloud Monitoring, parte de Google Cloud Observability, recopila métricas y crea alertas.',
+      },
+    ],
+    glossary: [
+      { term: 'IAM', definition: 'Sistema que define quién (principal) puede hacer qué (rol) sobre qué recurso.' },
+      { term: 'Cuenta de servicio', definition: 'Identidad no humana para que aplicaciones y VMs llamen a las APIs de Google Cloud.' },
+      { term: 'Cloud Monitoring', definition: 'Servicio de Google Cloud Observability que recopila métricas, paneles y alertas.' },
+    ],
+  },
+  {
+    id: 'gcp-course-178',
+    slug: 'elastic-google-cloud-infrastructure-scaling-and-automation',
+    templateId: '178',
+    title: 'Elastic Google Cloud Infrastructure: Scaling and Automation',
+    shortDescription:
+      'Curso on-demand sobre interconexión de redes (HA VPN), balanceo de carga y autoscaling, automatización con Terraform y servicios administrados.',
+    duration: '7 horas',
+    level: 'Intermedio',
+    category: 'Networking & Automation',
+    badge: 'Google Cloud Course',
+    overview:
+      'Guía del curso 178 del plan ACE10-GETCERT (Semana 4). Google Skills lo lista con 4 laboratorio(s), 4 cuestionario(s) y 39 lección(es) en video; duración 7 horas. Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Configure Google Cloud HA VPN',
+        layer: 'Lab 691298',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Set up two VPCs and add a cloud HA-VPN gateway in each, then run two tunnels from each VPN gateway to demonstrate the HA-VPN gateway configuration for 99.99% SL',
+        useCase: 'Práctica del curso Elastic Google Cloud Infrastructure: Scaling and Automation',
+      },
+      {
+        lbType: 'Configure an Application Load Balancer with Autoscaling',
+        layer: 'Lab 691313',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you configure an Application Load Balancer (HTTP). Then, you stress test the Load Balancer to demonstrate global load balancing and autoscaling.',
+        useCase: 'Práctica del curso Elastic Google Cloud Infrastructure: Scaling and Automation',
+      },
+      {
+        lbType: 'Configure an Internal Network Load Balancer',
+        layer: 'Lab 691318',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you create two managed instance groups in the same region. Then, you configure an Internal Network Load Balancer with the instances groups as the b',
+        useCase: 'Práctica del curso Elastic Google Cloud Infrastructure: Scaling and Automation',
+      },
+      {
+        lbType: 'Automating the Deployment of Infrastructure Using Terraform',
+        layer: 'Lab 691326',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you create a Terraform configuration with a module to automate the deployment of GCP infrastructure.',
+        useCase: 'Práctica del curso Elastic Google Cloud Infrastructure: Scaling and Automation',
+      },
+    ],
+    labs: [
+      {
+        id: 'elastic-lab-1-691298',
+        labNumber: 1,
+        title: 'Configure Google Cloud HA VPN',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691298: Set up two VPCs and add a cloud HA-VPN gateway in each, then run two tunnels from each VPN gateway to demonstrate the HA-VPN gateway configuration for 99.99% SLA.',
+        keyConcepts: [
+          'Set up two VPCs and add a cloud HA-VPN gateway in each, then run two tunnels from each VPN gateway to demonstrate the HA-VPN gateway configuration for 99.99% SLA.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'elastic-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/178/labs/691298 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'elastic-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Set up two VPCs and add a cloud HA-VPN gateway in each, then run two tunnels from each VPN gateway to demonstrate the HA-VPN gateway configuration for 99.99% SLA.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'elastic-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'elastic-lab-2-691313',
+        labNumber: 2,
+        title: 'Configure an Application Load Balancer with Autoscaling',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691313: In this lab, you configure an Application Load Balancer (HTTP). Then, you stress test the Load Balancer to demonstrate global load balancing and autoscaling.',
+        keyConcepts: [
+          'In this lab, you configure an Application Load Balancer (HTTP). Then, you stress test the Load Balancer to demonstrate global load balancing and autoscaling.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'elastic-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/178/labs/691313 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'elastic-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you configure an Application Load Balancer (HTTP). Then, you stress test the Load Balancer to demonstrate global load balancing and autoscaling.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'elastic-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'elastic-lab-3-691318',
+        labNumber: 3,
+        title: 'Configure an Internal Network Load Balancer',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691318: In this lab, you create two managed instance groups in the same region. Then, you configure an Internal Network Load Balancer with the instances groups as the backends.',
+        keyConcepts: [
+          'In this lab, you create two managed instance groups in the same region. Then, you configure an Internal Network Load Balancer with the instances groups as the backends.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'elastic-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/178/labs/691318 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'elastic-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you create two managed instance groups in the same region. Then, you configure an Internal Network Load Balancer with the instances groups as the backends.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'elastic-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'elastic-lab-4-691326',
+        labNumber: 4,
+        title: 'Automating the Deployment of Infrastructure Using Terraform',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 691326: In this lab, you create a Terraform configuration with a module to automate the deployment of GCP infrastructure.',
+        keyConcepts: [
+          'In this lab, you create a Terraform configuration with a module to automate the deployment of GCP infrastructure.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'elastic-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/178/labs/691326 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'elastic-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you create a Terraform configuration with a module to automate the deployment of GCP infrastructure.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'elastic-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Usar un solo túnel con Cloud VPN y esperar 99.99 % de SLA', solution: 'HA VPN exige dos túneles por gateway y la configuración redundante para alcanzar el 99.99 %.' },
+      { trap: 'Olvidar las reglas de firewall para los health checks', solution: 'Permite los rangos de verificación de estado de Google hacia los backends o el balanceador marcará todo como no saludable.' },
+      { trap: 'Escribir recursos a mano sin módulos ni estado', solution: 'Terraform usa módulos y estado para repetir despliegues de forma idempotente.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q178-1',
+        question: '¿Cuántos túneles necesita HA VPN para el SLA de 99.99 %?',
+        options: ['Uno por gateway', 'Dos por gateway con configuración redundante', 'Ninguno', 'Cuatro por proyecto'],
+        correctIndex: 1,
+        explanation: 'HA VPN requiere la configuración redundante con dos túneles por gateway.',
+      },
+      {
+        id: 'q178-2',
+        question: '¿Qué permite a un balanceador marcar backends como saludables?',
+        options: ['Health checks permitidos por firewall', 'Etiquetas de costo', 'Reglas de cuota', 'Cloud NAT'],
+        correctIndex: 0,
+        explanation: 'Los health checks deben poder llegar a los backends mediante reglas de firewall.',
+      },
+      {
+        id: 'q178-3',
+        question: '¿Qué recurso escala VMs automáticamente según la carga?',
+        options: ['Instancia única', 'Managed instance group con autoscaler', 'Disco persistente', 'Subred'],
+        correctIndex: 1,
+        explanation: 'El autoscaler de un MIG ajusta el número de VMs.',
+      },
+      {
+        id: 'q178-4',
+        question: '¿Qué herramienta describe infraestructura como código?',
+        options: ['Terraform', 'Cloud Shell', 'kubectl', 'bq'],
+        correctIndex: 0,
+        explanation: 'Terraform declara recursos y los aplica de forma repetible.',
+      },
+    ],
+    glossary: [
+      { term: 'HA VPN', definition: 'Gateway de VPN con dos interfaces que ofrece 99.99 % de SLA con configuración redundante.' },
+      { term: 'Managed instance group', definition: 'Grupo de VMs idénticas con autoscaling y autorreparación.' },
+      { term: 'Terraform', definition: 'Herramienta de infraestructura como código que declara y aplica recursos.' },
+    ],
+  },
+  {
+    id: 'gcp-course-41',
+    slug: 'reliable-google-cloud-infrastructure-design-and-process',
+    templateId: '41',
+    title: 'Google Cloud Architecture: Design Principles',
+    shortDescription:
+      'Curso sobre diseño de arquitecturas confiables: entrega continua con Cloud Deploy, cifrado con Cloud KMS, Application Load Balancer con Cloud Armor, optimización de costos en GKE y perfilado con Cloud Profiler.',
+    duration: '5 horas',
+    level: 'Intermedio',
+    category: 'Architecture & Reliability',
+    badge: 'Google Cloud Course',
+    overview:
+      'Guía del curso 41 del plan ACE10-GETCERT (Semana 5). Google Skills lo lista con 5 laboratorio(s), 7 cuestionario(s) y 0 lección(es) en video; duración 5 horas. El plan ACE10 lo llama «Reliable Google Cloud Infrastructure: Design and Process»; Google Skills lo muestra hoy como «Google Cloud Architecture: Design Principles» (plantilla 41). Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Continuous Delivery with Google Cloud Deploy',
+        layer: 'Lab 686564',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Create a delivery pipeline using Google Cloud Deploy, create a release for a basic application, and promote the application through a series of Google Kubernete',
+        useCase: 'Práctica del curso Google Cloud Architecture: Design Principles',
+      },
+      {
+        lbType: 'Getting Started with Cloud KMS',
+        layer: 'Lab 686575',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you work with advanced features of Google Cloud Security and Privacy APIs, including setting up a secure Cloud Storage bucket, managing keys and en',
+        useCase: 'Práctica del curso Google Cloud Architecture: Design Principles',
+      },
+      {
+        lbType: 'Configure an Application Load Balancer with Google Cloud Armor',
+        layer: 'Lab 686583',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Configure an Application Load Balancer with global backends, stress test the Load Balancer, and denylist the stress test IP with Google Cloud Armor.',
+        useCase: 'Práctica del curso Google Cloud Architecture: Design Principles',
+      },
+      {
+        lbType: 'Exploring Cost-optimization for GKE Virtual Machines',
+        layer: 'Lab 686594',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this hands-on lab, you\'ll learn how to determine and select the the most cost effective machine type for a GKE application. You will also explore the pros an',
+        useCase: 'Práctica del curso Google Cloud Architecture: Design Principles',
+      },
+      {
+        lbType: 'Optimizing Applications Using Cloud Profiler',
+        layer: 'Lab 686604',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you will learn how to use the Cloud Operations Tracing and Profiler tools to diagnose and correct application latencies.',
+        useCase: 'Práctica del curso Google Cloud Architecture: Design Principles',
+      },
+    ],
+    labs: [
+      {
+        id: 'reliable-lab-1-686564',
+        labNumber: 1,
+        title: 'Continuous Delivery with Google Cloud Deploy',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686564: Create a delivery pipeline using Google Cloud Deploy, create a release for a basic application, and promote the application through a series of Google Kubernetes Engine targets',
+        keyConcepts: [
+          'Create a delivery pipeline using Google Cloud Deploy, create a release for a basic application, and promote the application through a series of Google Kubernetes Engine targets',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'reliable-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/41/labs/686564 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'reliable-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Create a delivery pipeline using Google Cloud Deploy, create a release for a basic application, and promote the application through a series of Google Kubernetes Engine targets',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'reliable-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'reliable-lab-2-686575',
+        labNumber: 2,
+        title: 'Getting Started with Cloud KMS',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686575: In this lab, you work with advanced features of Google Cloud Security and Privacy APIs, including setting up a secure Cloud Storage bucket, managing keys and encrypted data using Key Management Storage, and viewing Cloud Storage audit logs.',
+        keyConcepts: [
+          'In this lab, you work with advanced features of Google Cloud Security and Privacy APIs, including setting up a secure Cloud Storage bucket, managing keys and encrypted data using Key Management Storage, and viewing Cloud Storage audit logs.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'reliable-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/41/labs/686575 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'reliable-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you work with advanced features of Google Cloud Security and Privacy APIs, including setting up a secure Cloud Storage bucket, managing keys and encrypted data using Key Management Storage, and viewing Cloud Storage audit logs.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'reliable-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'reliable-lab-3-686583',
+        labNumber: 3,
+        title: 'Configure an Application Load Balancer with Google Cloud Armor',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686583: Configure an Application Load Balancer with global backends, stress test the Load Balancer, and denylist the stress test IP with Google Cloud Armor.',
+        keyConcepts: [
+          'Configure an Application Load Balancer with global backends, stress test the Load Balancer, and denylist the stress test IP with Google Cloud Armor.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'reliable-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/41/labs/686583 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'reliable-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Configure an Application Load Balancer with global backends, stress test the Load Balancer, and denylist the stress test IP with Google Cloud Armor.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'reliable-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'reliable-lab-4-686594',
+        labNumber: 4,
+        title: 'Exploring Cost-optimization for GKE Virtual Machines',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686594: In this hands-on lab, you\'ll learn how to determine and select the the most cost effective machine type for a GKE application. You will also explore the pros and cons of a multi-zonal cluster.',
+        keyConcepts: [
+          'In this hands-on lab, you\'ll learn how to determine and select the the most cost effective machine type for a GKE application. You will also explore the pros and cons of a multi-zonal cluster.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'reliable-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/41/labs/686594 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'reliable-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this hands-on lab, you\'ll learn how to determine and select the the most cost effective machine type for a GKE application. You will also explore the pros and cons of a multi-zonal cluster.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'reliable-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'reliable-lab-5-686604',
+        labNumber: 5,
+        title: 'Optimizing Applications Using Cloud Profiler',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686604: In this lab, you will learn how to use the Cloud Operations Tracing and Profiler tools to diagnose and correct application latencies.',
+        keyConcepts: [
+          'In this lab, you will learn how to use the Cloud Operations Tracing and Profiler tools to diagnose and correct application latencies.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'reliable-l5-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/41/labs/686604 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'reliable-l5-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you will learn how to use the Cloud Operations Tracing and Profiler tools to diagnose and correct application latencies.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'reliable-l5-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Diseñar sin SLI/SLO medibles', solution: 'Define los requisitos como KPIs, SLIs y SLOs para decidir arquitectura y alertas.' },
+      { trap: 'Exponer el balanceador sin protección en el borde', solution: 'Combina el Application Load Balancer con Cloud Armor para allowlist/denylist y mitigación de ataques.' },
+      { trap: 'Elegir tipo de máquina por intuición', solution: 'Usa recomendaciones y pruebas de costo-rendimiento antes de fijar el tipo de VM en GKE.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q41-1',
+        question: '¿Qué define un SLO?',
+        options: ['Un contrato legal', 'Una meta medible de un SLI', 'Un tipo de VM', 'Una región'],
+        correctIndex: 1,
+        explanation: 'El SLO es la meta sobre un indicador de nivel de servicio.',
+      },
+      {
+        id: 'q41-2',
+        question: '¿Qué servicio protege un Application Load Balancer en el borde?',
+        options: ['Cloud Armor', 'Cloud Deploy', 'Cloud KMS', 'Cloud Profiler'],
+        correctIndex: 0,
+        explanation: 'Cloud Armor aplica políticas de seguridad y mitiga ataques en el borde.',
+      },
+      {
+        id: 'q41-3',
+        question: '¿Qué servicio promueve un release entre entornos con pipelines?',
+        options: ['Cloud Deploy', 'Cloud DNS', 'Filestore', 'Cloud NAT'],
+        correctIndex: 0,
+        explanation: 'Cloud Deploy automatiza la entrega continua.',
+      },
+      {
+        id: 'q41-4',
+        question: '¿Qué servicio gestiona claves de cifrado?',
+        options: ['Cloud KMS', 'Cloud Trace', 'Pub/Sub', 'Cloud Run'],
+        correctIndex: 0,
+        explanation: 'Cloud KMS crea y administra claves criptográficas.',
+      },
+    ],
+    glossary: [
+      { term: 'SLO', definition: 'Objetivo de nivel de servicio: meta medible de un SLI.' },
+      { term: 'Cloud Deploy', definition: 'Servicio de entrega continua con pipelines y promoción entre destinos.' },
+      { term: 'Cloud Armor', definition: 'Servicio de seguridad de borde (WAF y DDoS) para balanceadores.' },
+    ],
+  },
+  {
+    id: 'gcp-course-2',
+    slug: 'getting-started-with-google-kubernetes-engine',
+    templateId: '2',
+    title: 'Getting Started with Google Kubernetes Engine',
+    shortDescription:
+      'Curso introductorio de GKE: consola y Cloud Shell, Cloud Build, clústeres Autopilot, contenedores en GKE y operación con kubectl.',
+    duration: '5 horas 45 minutos',
+    level: 'Intermedio',
+    category: 'Containers & GKE',
+    badge: 'Google Cloud Course',
+    overview:
+      'Guía del curso 2 del plan ACE10-GETCERT (Semana 6). Google Skills lo lista con 5 laboratorio(s), 4 cuestionario(s) y 28 lección(es) en video; duración 5 horas 45 minutos. Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Accessing the Google Cloud Console and Cloud Shell',
+        layer: 'Lab 686852',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: '"Architecting with Google Kubernetes Engine: Introduction to Google Cloud"',
+        useCase: 'Práctica del curso Getting Started with Google Kubernetes Engine',
+      },
+      {
+        lbType: 'Working with Cloud Build',
+        layer: 'Lab 686858',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: '"Architecting with Google Kubernetes Engine: Working with Cloud Build"',
+        useCase: 'Práctica del curso Getting Started with Google Kubernetes Engine',
+      },
+      {
+        lbType: 'Deploying GKE Autopilot Clusters',
+        layer: 'Lab 686866',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: '"Getting Started with Google Kubernetes Engine: Creating a GKE Autopilot Cluster via Google Cloud Console"',
+        useCase: 'Práctica del curso Getting Started with Google Kubernetes Engine',
+      },
+      {
+        lbType: 'Running a Containerized App on Google Kubernetes Engine',
+        layer: 'Lab 686871',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Containers are becoming a popular way to run and scale applications across multiple cloud providers or on both cloud and on premise hardware. This lab provides ',
+        useCase: 'Práctica del curso Getting Started with Google Kubernetes Engine',
+      },
+      {
+        lbType: 'Deploying GKE Autopilot Clusters from Cloud Shell',
+        layer: 'Lab 686877',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you deploy a GKE Autopilot cluster using Cloud Shell, manage workloads with kubectl, and inspect and troubleshoot live Pods.',
+        useCase: 'Práctica del curso Getting Started with Google Kubernetes Engine',
+      },
+    ],
+    labs: [
+      {
+        id: 'gke-lab-1-686852',
+        labNumber: 1,
+        title: 'Accessing the Google Cloud Console and Cloud Shell',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686852: "Architecting with Google Kubernetes Engine: Introduction to Google Cloud"',
+        keyConcepts: [
+          '"Architecting with Google Kubernetes Engine: Introduction to Google Cloud"',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'gke-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/2/labs/686852 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'gke-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: "Architecting with Google Kubernetes Engine: Introduction to Google Cloud"',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'gke-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'gke-lab-2-686858',
+        labNumber: 2,
+        title: 'Working with Cloud Build',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686858: "Architecting with Google Kubernetes Engine: Working with Cloud Build"',
+        keyConcepts: [
+          '"Architecting with Google Kubernetes Engine: Working with Cloud Build"',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'gke-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/2/labs/686858 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'gke-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: "Architecting with Google Kubernetes Engine: Working with Cloud Build"',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'gke-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'gke-lab-3-686866',
+        labNumber: 3,
+        title: 'Deploying GKE Autopilot Clusters',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686866: "Getting Started with Google Kubernetes Engine: Creating a GKE Autopilot Cluster via Google Cloud Console"',
+        keyConcepts: [
+          '"Getting Started with Google Kubernetes Engine: Creating a GKE Autopilot Cluster via Google Cloud Console"',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'gke-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/2/labs/686866 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'gke-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: "Getting Started with Google Kubernetes Engine: Creating a GKE Autopilot Cluster via Google Cloud Console"',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'gke-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'gke-lab-4-686871',
+        labNumber: 4,
+        title: 'Running a Containerized App on Google Kubernetes Engine',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686871: Containers are becoming a popular way to run and scale applications across multiple cloud providers or on both cloud and on premise hardware. This lab provides a quick introduction to running a website on Google Container Engine using Docker.',
+        keyConcepts: [
+          'Containers are becoming a popular way to run and scale applications across multiple cloud providers or on both cloud and on premise hardware. This lab provides a quick introduction to running a website on Google Container Engine using Docker.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'gke-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/2/labs/686871 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'gke-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Containers are becoming a popular way to run and scale applications across multiple cloud providers or on both cloud and on premise hardware. This lab provides a quick introduction to running a website on Google Container Engine using Docker.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'gke-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'gke-lab-5-686877',
+        labNumber: 5,
+        title: 'Deploying GKE Autopilot Clusters from Cloud Shell',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 686877: In this lab, you deploy a GKE Autopilot cluster using Cloud Shell, manage workloads with kubectl, and inspect and troubleshoot live Pods.',
+        keyConcepts: [
+          'In this lab, you deploy a GKE Autopilot cluster using Cloud Shell, manage workloads with kubectl, and inspect and troubleshoot live Pods.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'gke-l5-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/2/labs/686877 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'gke-l5-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you deploy a GKE Autopilot cluster using Cloud Shell, manage workloads with kubectl, and inspect and troubleshoot live Pods.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'gke-l5-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Confundir Autopilot con Standard', solution: 'En Autopilot Google administra los nodos y cobras por recursos solicitados por los pods; en Standard administras los node pools.' },
+      { trap: 'Pensar que un pod es un contenedor único y permanente', solution: 'Un pod puede tener varios contenedores y es efímero; usa Deployments para mantener réplicas.' },
+      { trap: 'Ejecutar kubectl sin credenciales del clúster', solution: 'Primero ejecuta gcloud container clusters get-credentials.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q2-1',
+        question: '¿Qué modo de GKE administra los nodos por ti?',
+        options: ['Standard', 'Autopilot', 'Zonal', 'Privado'],
+        correctIndex: 1,
+        explanation: 'En Autopilot Google administra la infraestructura de nodos.',
+      },
+      {
+        id: 'q2-2',
+        question: '¿Qué comando obtiene credenciales para kubectl?',
+        options: ['gcloud container clusters get-credentials', 'kubectl login', 'gcloud compute ssh', 'docker pull'],
+        correctIndex: 0,
+        explanation: 'get-credentials configura kubeconfig para el clúster.',
+      },
+      {
+        id: 'q2-3',
+        question: '¿Qué objeto mantiene un número deseado de réplicas de pods?',
+        options: ['Deployment', 'Namespace', 'Secret', 'Node'],
+        correctIndex: 0,
+        explanation: 'Un Deployment gestiona réplicas y actualizaciones.',
+      },
+      {
+        id: 'q2-4',
+        question: '¿Qué servicio construye imágenes de contenedor en Google Cloud?',
+        options: ['Cloud Build', 'Cloud Storage', 'Cloud Scheduler', 'Cloud NAT'],
+        correctIndex: 0,
+        explanation: 'Cloud Build compila y publica imágenes.',
+      },
+    ],
+    glossary: [
+      { term: 'GKE', definition: 'Kubernetes administrado de Google Cloud.' },
+      { term: 'Autopilot', definition: 'Modo de GKE donde Google administra la infraestructura de nodos.' },
+      { term: 'Deployment', definition: 'Objeto de Kubernetes que mantiene un número deseado de réplicas de pods.' },
+    ],
+  },
+  {
+    id: 'gcp-course-636',
+    slug: 'build-infrastructure-with-terraform-on-google-cloud',
+    templateId: '636',
+    title: 'Build Infrastructure with Terraform on Google Cloud',
+    shortDescription:
+      'Skill badge de Terraform: fundamentos, infraestructura como código, módulos, manejo del estado (local y remoto) y un Challenge Lab.',
+    duration: '1 hora 45 minutos',
+    level: 'Intermedio / Skill Badge',
+    category: 'Infrastructure as Code',
+    badge: 'Google Cloud Skill Badge Course',
+    overview:
+      'Guía del curso 636 del plan ACE10-GETCERT (Semana 6). Google Skills lo lista con 5 laboratorio(s), 0 cuestionario(s) y 0 lección(es) en video; duración 1 hora 45 minutos. Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Terraform Fundamentals',
+        layer: 'Lab 592696',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this hands-on-lab you will create infrastructure, a virtual machine, using Terraform in the cloud environment.',
+        useCase: 'Práctica del curso Build Infrastructure with Terraform on Google Cloud',
+      },
+      {
+        lbType: 'Infrastructure as Code with Terraform',
+        layer: 'Lab 592697',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this hands-on lab you will build, change, provision, and destroy infrastructure using Terraform in the cloud environment.',
+        useCase: 'Práctica del curso Build Infrastructure with Terraform on Google Cloud',
+      },
+      {
+        lbType: 'Interact with Terraform Modules',
+        layer: 'Lab 592698',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this hands-on lab you will create and use Terraform modules to organize your cloud configuration.',
+        useCase: 'Práctica del curso Build Infrastructure with Terraform on Google Cloud',
+      },
+      {
+        lbType: 'Manage Terraform State',
+        layer: 'Lab 592699',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'This hands-on lab explores how to import existing infrastructure, write Terraform configuration that matches that infrastructure, and manipulate state storage w',
+        useCase: 'Práctica del curso Build Infrastructure with Terraform on Google Cloud',
+      },
+      {
+        lbType: 'Build Infrastructure with Terraform on Google Cloud: Challenge Lab',
+        layer: 'Lab 592700',
+        scope: 'Challenge',
+        trafficScheme: 'No aplica',
+        architecture: 'In this challenge lab, you will be tested on your knowledge to import, create, destroy, and update infrastructure using Terraform.',
+        useCase: 'Práctica del curso Build Infrastructure with Terraform on Google Cloud',
+      },
+    ],
+    labs: [
+      {
+        id: 'tf-lab-1-592696',
+        labNumber: 1,
+        title: 'Terraform Fundamentals',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592696: In this hands-on-lab you will create infrastructure, a virtual machine, using Terraform in the cloud environment.',
+        keyConcepts: [
+          'In this hands-on-lab you will create infrastructure, a virtual machine, using Terraform in the cloud environment.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'tf-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/636/labs/592696 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'tf-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this hands-on-lab you will create infrastructure, a virtual machine, using Terraform in the cloud environment.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'tf-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'tf-lab-2-592697',
+        labNumber: 2,
+        title: 'Infrastructure as Code with Terraform',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592697: In this hands-on lab you will build, change, provision, and destroy infrastructure using Terraform in the cloud environment.',
+        keyConcepts: [
+          'In this hands-on lab you will build, change, provision, and destroy infrastructure using Terraform in the cloud environment.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'tf-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/636/labs/592697 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'tf-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this hands-on lab you will build, change, provision, and destroy infrastructure using Terraform in the cloud environment.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'tf-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'tf-lab-3-592698',
+        labNumber: 3,
+        title: 'Interact with Terraform Modules',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592698: In this hands-on lab you will create and use Terraform modules to organize your cloud configuration.',
+        keyConcepts: [
+          'In this hands-on lab you will create and use Terraform modules to organize your cloud configuration.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'tf-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/636/labs/592698 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'tf-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this hands-on lab you will create and use Terraform modules to organize your cloud configuration.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'tf-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'tf-lab-4-592699',
+        labNumber: 4,
+        title: 'Manage Terraform State',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592699: This hands-on lab explores how to import existing infrastructure, write Terraform configuration that matches that infrastructure, and manipulate state storage with Terraform.',
+        keyConcepts: [
+          'This hands-on lab explores how to import existing infrastructure, write Terraform configuration that matches that infrastructure, and manipulate state storage with Terraform.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'tf-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/636/labs/592699 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'tf-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: This hands-on lab explores how to import existing infrastructure, write Terraform configuration that matches that infrastructure, and manipulate state storage with Terraform.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'tf-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'tf-lab-5-592700',
+        labNumber: 5,
+        title: 'Build Infrastructure with Terraform on Google Cloud: Challenge Lab',
+        durationMinutes: 60,
+        type: 'challenge',
+        description:
+          'Skills ID 592700: In this challenge lab, you will be tested on your knowledge to import, create, destroy, and update infrastructure using Terraform.',
+        keyConcepts: [
+          'In this challenge lab, you will be tested on your knowledge to import, create, destroy, and update infrastructure using Terraform.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'tf-l5-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/636/labs/592700 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'tf-l5-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this challenge lab, you will be tested on your knowledge to import, create, destroy, and update infrastructure using Terraform.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'tf-l5-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Editar recursos manualmente fuera de Terraform', solution: 'Provoca drift; importa el recurso o actualiza la configuración y aplica de nuevo.' },
+      { trap: 'Perder el archivo de estado local', solution: 'Usa un backend remoto como Cloud Storage para compartir y proteger el estado.' },
+      { trap: 'Omitir terraform plan', solution: 'Revisa el plan antes de apply para evitar destruir recursos por error.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q636-1',
+        question: '¿Qué comando muestra los cambios antes de aplicarlos?',
+        options: ['terraform plan', 'terraform init', 'terraform fmt', 'terraform login'],
+        correctIndex: 0,
+        explanation: 'plan calcula las diferencias sin aplicarlas.',
+      },
+      {
+        id: 'q636-2',
+        question: '¿Dónde conviene guardar el estado compartido?',
+        options: ['En un backend remoto como Cloud Storage', 'En un correo', 'En el escritorio', 'En un commit público'],
+        correctIndex: 0,
+        explanation: 'El backend remoto comparte y protege el estado.',
+      },
+      {
+        id: 'q636-3',
+        question: '¿Qué comando incorpora un recurso existente al estado?',
+        options: ['terraform import', 'terraform destroy', 'terraform validate', 'terraform output'],
+        correctIndex: 0,
+        explanation: 'import asocia un recurso real con la configuración.',
+      },
+      {
+        id: 'q636-4',
+        question: '¿Para qué sirven los módulos?',
+        options: ['Reutilizar y organizar configuración', 'Cobrar menos', 'Crear proyectos', 'Cifrar discos'],
+        correctIndex: 0,
+        explanation: 'Los módulos encapsulan configuración reutilizable.',
+      },
+    ],
+    glossary: [
+      { term: 'State', definition: 'Archivo que mapea la configuración con los recursos reales.' },
+      { term: 'Módulo', definition: 'Conjunto reutilizable de configuración de Terraform.' },
+      { term: 'terraform import', definition: 'Comando que incorpora al estado un recurso ya existente.' },
+    ],
+  },
+  {
+    id: 'gcp-course-625',
+    slug: 'develop-your-google-cloud-network',
+    templateId: '625',
+    title: 'Develop Your Google Cloud Network',
+    shortDescription:
+      'Skill badge que combina IAM, SQL con BigQuery y Cloud SQL, redes VPC, monitoreo de Compute Engine y despliegues en GKE, con un Challenge Lab.',
+    duration: '1 hora 15 minutos',
+    level: 'Intermedio / Skill Badge',
+    category: 'Networking & Operations',
+    badge: 'Google Cloud Skill Badge Course',
+    overview:
+      'Guía del curso 625 del plan ACE10-GETCERT (Semana 5). Google Skills lo lista con 6 laboratorio(s), 0 cuestionario(s) y 0 lección(es) en video; duración 1 hora 15 minutos. Esta guía mapea los laboratorios y sus objetivos; no incluye soluciones ni claves oficiales de los cuestionarios, que deben consultarse en la plataforma. La lista completa de lecciones está en la wiki.',
+    classificationMatrix: [
+      {
+        lbType: 'Manage Access Control with IAM',
+        layer: 'Lab 592701',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Google Cloud IAM unifies access control for Cloud Platform services into a single system to present a consistent set of operations. Watch the short video Manage',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+      {
+        lbType: 'Introduction to SQL for BigQuery and Cloud SQL',
+        layer: 'Lab 592702',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you learn fundamental SQL clauses and get hands-on practice running structured queries on BigQuery and Cloud SQL.',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+      {
+        lbType: 'Create and Configure Multiple VPC Networks',
+        layer: 'Lab 592703',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'In this lab, you create several VPC networks and VM instances, then test connectivity across networks.',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+      {
+        lbType: 'Monitor a Compute Engine Instance with Cloud Monitoring',
+        layer: 'Lab 592704',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'This lab shows you how to monitor a Compute Engine virtual machine (VM) instance with Cloud Monitoring.',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+      {
+        lbType: 'Managing Deployments Using Kubernetes Engine',
+        layer: 'Lab 592705',
+        scope: 'Guiado',
+        trafficScheme: 'No aplica',
+        architecture: 'Dev Ops best practices make use of multiple deployments to manage application deployment scenarios. This lab provides practice in scaling and managing container',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+      {
+        lbType: 'Develop your Google Cloud Network: Challenge Lab',
+        layer: 'Lab 592706',
+        scope: 'Challenge',
+        trafficScheme: 'No aplica',
+        architecture: 'This challenge lab tests your skills and knowledge from the labs in the Develop your Google Cloud Network skill badge. You should be familiar with the content o',
+        useCase: 'Práctica del curso Develop Your Google Cloud Network',
+      },
+    ],
+    labs: [
+      {
+        id: 'net-lab-1-592701',
+        labNumber: 1,
+        title: 'Manage Access Control with IAM',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592701: Google Cloud IAM unifies access control for Cloud Platform services into a single system to present a consistent set of operations. Watch the short video Manage Access Control with Google Cloud IAM.',
+        keyConcepts: [
+          'Google Cloud IAM unifies access control for Cloud Platform services into a single system to present a consistent set of operations. Watch the short video Manage Access Control with Google Cloud IAM.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l1-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592701 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l1-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Google Cloud IAM unifies access control for Cloud Platform services into a single system to present a consistent set of operations. Watch the short video Manage Access Control with Google Cloud IAM.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l1-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'net-lab-2-592702',
+        labNumber: 2,
+        title: 'Introduction to SQL for BigQuery and Cloud SQL',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592702: In this lab, you learn fundamental SQL clauses and get hands-on practice running structured queries on BigQuery and Cloud SQL.',
+        keyConcepts: [
+          'In this lab, you learn fundamental SQL clauses and get hands-on practice running structured queries on BigQuery and Cloud SQL.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l2-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592702 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l2-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you learn fundamental SQL clauses and get hands-on practice running structured queries on BigQuery and Cloud SQL.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l2-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'net-lab-3-592703',
+        labNumber: 3,
+        title: 'Create and Configure Multiple VPC Networks',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592703: In this lab, you create several VPC networks and VM instances, then test connectivity across networks.',
+        keyConcepts: [
+          'In this lab, you create several VPC networks and VM instances, then test connectivity across networks.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l3-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592703 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l3-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: In this lab, you create several VPC networks and VM instances, then test connectivity across networks.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l3-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'net-lab-4-592704',
+        labNumber: 4,
+        title: 'Monitor a Compute Engine Instance with Cloud Monitoring',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592704: This lab shows you how to monitor a Compute Engine virtual machine (VM) instance with Cloud Monitoring.',
+        keyConcepts: [
+          'This lab shows you how to monitor a Compute Engine virtual machine (VM) instance with Cloud Monitoring.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l4-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592704 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l4-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: This lab shows you how to monitor a Compute Engine virtual machine (VM) instance with Cloud Monitoring.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l4-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'net-lab-5-592705',
+        labNumber: 5,
+        title: 'Managing Deployments Using Kubernetes Engine',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Skills ID 592705: Dev Ops best practices make use of multiple deployments to manage application deployment scenarios. This lab provides practice in scaling and managing containers to accomplish common scenarios where multiple heterogeneous deployments are used.',
+        keyConcepts: [
+          'Dev Ops best practices make use of multiple deployments to manage application deployment scenarios. This lab provides practice in scaling and managing containers to accomplish common scenarios where multiple heterogeneous deployments are used.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l5-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592705 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l5-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: Dev Ops best practices make use of multiple deployments to manage application deployment scenarios. This lab provides practice in scaling and managing containers to accomplish common scenarios where multiple heterogeneous deployments are used.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l5-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+      {
+        id: 'net-lab-6-592706',
+        labNumber: 6,
+        title: 'Develop your Google Cloud Network: Challenge Lab',
+        durationMinutes: 60,
+        type: 'challenge',
+        description:
+          'Skills ID 592706: This challenge lab tests your skills and knowledge from the labs in the Develop your Google Cloud Network skill badge. You should be familiar with the content of the labs before attempting this lab.',
+        keyConcepts: [
+          'This challenge lab tests your skills and knowledge from the labs in the Develop your Google Cloud Network skill badge. You should be familiar with the content of the labs before attempting this lab.',
+          'Actividad calificada automáticamente con Check my progress.',
+        ],
+        steps: [
+          {
+            id: 'net-l6-s1',
+            stepNumber: 1,
+            title: 'Abrir el laboratorio oficial',
+            description:
+              'Abre https://www.skills.google/course_templates/625/labs/592706 con tu cuenta de Google Skills e inicia el laboratorio para recibir un proyecto temporal.',
+            tip: 'Los valores del proyecto, región y usuario cambian en cada sesión; cópialos del panel del laboratorio.',
+          },
+          {
+            id: 'net-l6-s2',
+            stepNumber: 2,
+            title: 'Seguir las instrucciones del laboratorio',
+            description:
+              'Completa las tareas indicadas: This challenge lab tests your skills and knowledge from the labs in the Develop your Google Cloud Network skill badge. You should be familiar with the content of the labs before attempting this lab.',
+            tip: 'Esta guía documenta el objetivo; los comandos exactos dependen de los valores de tu sesión y se toman del manual oficial.',
+          },
+          {
+            id: 'net-l6-s3',
+            stepNumber: 3,
+            title: 'Validar con Check my progress',
+            description:
+              'Pulsa Check my progress al terminar cada tarea y confirma que el laboratorio muestre la puntuación completa antes de finalizarlo.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Esperar conectividad automática entre VPC distintas', solution: 'Las VPC son aisladas: usa peering o VPN y reglas de firewall.' },
+      { trap: 'Dar roles básicos a quien solo necesita un servicio', solution: 'Usa roles predefinidos del servicio concreto.' },
+      { trap: 'Actualizar un Deployment sin estrategia de despliegue', solution: 'Usa rolling update, canary o blue-green según el riesgo.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q625-1',
+        question: '¿Cómo conectas dos VPC distintas de forma privada?',
+        options: ['VPC Network Peering', 'Un bucket', 'Cloud DNS', 'Una etiqueta'],
+        correctIndex: 0,
+        explanation: 'El peering permite conectividad privada entre VPC.',
+      },
+      {
+        id: 'q625-2',
+        question: '¿Qué rol básico debes evitar para dar acceso a un solo servicio?',
+        options: ['roles/owner', 'Un rol predefinido del servicio', 'Un rol personalizado', 'Ninguno'],
+        correctIndex: 0,
+        explanation: 'Los roles básicos son demasiado amplios; usa roles predefinidos.',
+      },
+      {
+        id: 'q625-3',
+        question: '¿Qué estrategia dirige una fracción pequeña del tráfico a la nueva versión?',
+        options: ['Canary', 'Recreate', 'Big bang', 'Snapshot'],
+        correctIndex: 0,
+        explanation: 'Un despliegue canary expone gradualmente la nueva versión.',
+      },
+      {
+        id: 'q625-4',
+        question: '¿Qué servicio ofrece SQL sobre un almacén analítico sin servidores?',
+        options: ['BigQuery', 'Memorystore', 'Filestore', 'Cloud NAT'],
+        correctIndex: 0,
+        explanation: 'BigQuery ejecuta consultas SQL analíticas.',
+      },
+    ],
+    glossary: [
+      { term: 'VPC', definition: 'Red virtual global y privada de Google Cloud con subredes regionales.' },
+      { term: 'Cloud Monitoring', definition: 'Métricas, paneles y alertas para VMs y servicios.' },
+      { term: 'Canary deployment', definition: 'Despliegue que dirige una fracción del tráfico a la nueva versión.' },
+    ],
+  },
+  {
+    id: 'gcp-path-3546',
+    slug: 'introduction-to-agents-and-googles-agent-ecosystem',
+    templateId: 'path-3546',
+    title: 'Introduction to Agents and Google’s Agent Ecosystem',
+    shortDescription:
+      'Learning path de Google Skills (programa GEAR) con 5 actividades: bienvenida, fundamentos de agentes, agentes empresariales y casos de uso, el skill badge Create Your First Gemini Application y cierre.',
+    duration: '3 horas 35 minutos',
+    level: 'Introductorio / Learning Path',
+    category: 'Gemini & AI Agents',
+    badge: 'Google Cloud Learning Path',
+    overview:
+      'Guía de la ruta 3546 del plan ACE10-GETCERT (Semana 5). Skills la muestra con 5 actividades (10 min, 1 h 30 min, 45 min, 1 h y 10 min). El skill badge de la ruta está cubierto en detalle por el curso 1586 de esta guía; las otras actividades se mapean aquí sin claves oficiales.',
+    classificationMatrix: [
+      {
+        lbType: 'Agent Fundamentals',
+        layer: 'Fundamentos',
+        scope: 'Curso',
+        trafficScheme: 'No aplica',
+        architecture: 'Agentes de IA autónomos y orientados a metas',
+        useCase: 'Entender dónde aportan valor los agentes',
+      },
+    ],
+    labs: [
+      {
+        id: 'agents-act-1',
+        labNumber: 1,
+        title: 'Course Welcome: Introduction to Agents and Google’s Agent Ecosystem',
+        durationMinutes: 10,
+        type: 'guided',
+        description:
+          'Introducción al programa GEAR: cómo pasar de prototipos a agentes de IA seguros y listos para producción en Google Cloud.',
+        keyConcepts: [
+          'Programa GEAR: prototipos a agentes de IA listos para producción.',
+        ],
+        steps: [
+          {
+            id: 'agents-a1-s1',
+            stepNumber: 1,
+            title: 'Abrir la actividad en Google Skills',
+            description:
+              'Abre la ruta https://www.skills.google/paths/3546 con tu cuenta de Google Skills y entra a esta actividad.',
+            tip: 'Duración publicada: 10 minutos.',
+          },
+          {
+            id: 'agents-a1-s2',
+            stepNumber: 2,
+            title: 'Completar la actividad',
+            description:
+              'Completa los contenidos y confirma que la actividad quede marcada como terminada en tu progreso.',
+          },
+        ],
+      },
+      {
+        id: 'agents-act-2',
+        labNumber: 2,
+        title: 'Agent Fundamentals',
+        durationMinutes: 90,
+        type: 'guided',
+        description:
+          'Fundamentos de los agentes de IA y dónde aportan valor en el mundo real, para desarrolladores, arquitectos y responsables técnicos.',
+        keyConcepts: [
+          'Concepto clave: Fundamentos de los agentes de IA y dónde aportan valor en el',
+        ],
+        steps: [
+          {
+            id: 'agents-a2-s1',
+            stepNumber: 1,
+            title: 'Abrir la actividad en Google Skills',
+            description:
+              'Abre la ruta https://www.skills.google/paths/3546 con tu cuenta de Google Skills y entra a esta actividad.',
+            tip: 'Duración publicada: 90 minutos.',
+          },
+          {
+            id: 'agents-a2-s2',
+            stepNumber: 2,
+            title: 'Completar la actividad',
+            description:
+              'Completa los contenidos y confirma que la actividad quede marcada como terminada en tu progreso.',
+          },
+        ],
+      },
+      {
+        id: 'agents-act-3',
+        labNumber: 3,
+        title: 'Enterprise Agents and Use Cases',
+        durationMinutes: 45,
+        type: 'guided',
+        description:
+          'Cómo los agentes generan impacto de negocio: tipos de agentes frente a KPIs, casos de uso y cómo Gemini Enterprise ayuda a construirlos y orquestarlos.',
+        keyConcepts: [
+          'Concepto clave: Cómo los agentes generan impacto de negocio: tipos de agente',
+        ],
+        steps: [
+          {
+            id: 'agents-a3-s1',
+            stepNumber: 1,
+            title: 'Abrir la actividad en Google Skills',
+            description:
+              'Abre la ruta https://www.skills.google/paths/3546 con tu cuenta de Google Skills y entra a esta actividad.',
+            tip: 'Duración publicada: 45 minutos.',
+          },
+          {
+            id: 'agents-a3-s2',
+            stepNumber: 2,
+            title: 'Completar la actividad',
+            description:
+              'Completa los contenidos y confirma que la actividad quede marcada como terminada en tu progreso.',
+          },
+        ],
+      },
+      {
+        id: 'agents-act-4',
+        labNumber: 4,
+        title: 'Create Your First Gemini Application',
+        durationMinutes: 60,
+        type: 'guided',
+        description:
+          'Skill badge: crea tu primera aplicación Gemini Enterprise, conecta fuentes de datos y explora capacidades avanzadas. Ver el curso 1586 de esta guía.',
+        keyConcepts: [
+          'Concepto clave: Skill badge: crea tu primera aplicación Gemini Enterprise, c',
+        ],
+        steps: [
+          {
+            id: 'agents-a4-s1',
+            stepNumber: 1,
+            title: 'Abrir la actividad en Google Skills',
+            description:
+              'Abre la ruta https://www.skills.google/paths/3546 con tu cuenta de Google Skills y entra a esta actividad.',
+            tip: 'Duración publicada: 60 minutos.',
+          },
+          {
+            id: 'agents-a4-s2',
+            stepNumber: 2,
+            title: 'Completar la actividad',
+            description:
+              'Completa los contenidos y confirma que la actividad quede marcada como terminada en tu progreso.',
+          },
+        ],
+      },
+      {
+        id: 'agents-act-5',
+        labNumber: 5,
+        title: 'Course Wrap Up: Introduction to Agents and Google’s Agent Ecosystem',
+        durationMinutes: 10,
+        type: 'guided',
+        description:
+          'Repaso de logros del primer learning path de GEAR y próximos pasos para desarrollar, desplegar y escalar agentes empresariales.',
+        keyConcepts: [
+          'Concepto clave: Repaso de logros del primer learning path de GEAR y próximos',
+        ],
+        steps: [
+          {
+            id: 'agents-a5-s1',
+            stepNumber: 1,
+            title: 'Abrir la actividad en Google Skills',
+            description:
+              'Abre la ruta https://www.skills.google/paths/3546 con tu cuenta de Google Skills y entra a esta actividad.',
+            tip: 'Duración publicada: 10 minutos.',
+          },
+          {
+            id: 'agents-a5-s2',
+            stepNumber: 2,
+            title: 'Completar la actividad',
+            description:
+              'Completa los contenidos y confirma que la actividad quede marcada como terminada en tu progreso.',
+          },
+        ],
+      },
+    ],
+    healthCheckRanges: [],
+    examTraps: [
+      { trap: 'Tratar la ruta como un laboratorio con proyecto real', solution: 'Son cursos y un skill badge sin claves ni comandos; el badge se explica en el curso 1586.' },
+    ],
+    quizDisclaimer:
+      'Estas preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
+    quiz: [
+      {
+        id: 'q3546-1',
+        question: '¿Qué es GEAR?',
+        options: ['Programa Gemini Enterprise Agent Ready', 'Un tipo de VM', 'Una región', 'Un rol IAM'],
+        correctIndex: 0,
+        explanation: 'GEAR es el programa de aprendizaje de agentes.',
+      },
+      {
+        id: 'q3546-2',
+        question: '¿Qué caracteriza a un agente de IA?',
+        options: ['Es autónomo y orientado a metas', 'Solo almacena datos', 'Solo enruta tráfico', 'No usa modelos'],
+        correctIndex: 0,
+        explanation: 'Un agente planea y actúa para lograr una meta.',
+      },
+      {
+        id: 'q3546-3',
+        question: '¿Qué skill badge incluye la ruta?',
+        options: ['Create Your First Gemini Application', 'Terraform', 'Cloud KMS', 'VPC Peering'],
+        correctIndex: 0,
+        explanation: 'La actividad 4 es ese skill badge.',
+      },
+      {
+        id: 'q3546-4',
+        question: '¿Dónde se mapean los casos de uso frente a KPIs?',
+        options: ['Enterprise Agents and Use Cases', 'Course Wrap Up', 'Billing', 'Cloud Shell'],
+        correctIndex: 0,
+        explanation: 'Esa actividad relaciona tipos de agentes con KPIs.',
+      },
+    ],
+    glossary: [
+      { term: 'GEAR', definition: 'Programa Gemini Enterprise Agent Ready de Google Skills.' },
+      { term: 'Agente de IA', definition: 'Sistema autónomo y orientado a metas que usa un modelo para planear y actuar.' },
     ],
   },
 ];

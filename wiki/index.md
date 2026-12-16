@@ -118,6 +118,14 @@ Esta wiki actúa como un cerebro externo modular, persistente e interconectado q
 * [Build a Secure Google Cloud Network (Course ID: 654)](file:////wsl$/Ubuntu-20.04/home/merolhack/fl/gcp-ace-interactive-study-guide/wiki/courses/build-a-secure-google-cloud-network.md): Skill Badge de seguridad en redes; catálogo validado con los Labs actuales `592551`–`592556`.
 * [Create Your First Gemini Application (Course ID: 1586)](./courses/create-your-first-gemini-application.md): Skill Badge GEAR de 1 hora (ruta 3546); lección = video + simulación de 56 pantallas (Gemini Enterprise, Drive/Calendar/Cloud Storage, Idea Generation, Deep Research, NotebookLM); evaluación `698179` pendiente.
 * [Validación del catálogo Google Skills (2026-12-03)](./courses/skills-google-catalog-validation-2026-12-03.md): Matriz de los cinco cursos del proyecto, metadatos y actividades contrastados con las páginas actuales de Skills.google; documenta IDs reemplazados y límites de la revisión.
+* [Mapeo plan ACE10-GETCERT](./courses/ace10-getcert-plan-mapping.md): Semana → curso → ID en la app para los 14 cursos del plan.
+* [Essential GCP Infrastructure: Core Services (49)](./courses/essential-google-cloud-infrastructure-core-services.md): 5 labs.
+* [Elastic GCP Infrastructure: Scaling and Automation (178)](./courses/elastic-google-cloud-infrastructure-scaling-and-automation.md): 4 labs.
+* [Reliable GCP Infrastructure: Design and Process (41)](./courses/reliable-google-cloud-infrastructure-design-and-process.md): 5 labs.
+* [Getting Started with GKE (2)](./courses/getting-started-with-google-kubernetes-engine.md): 5 labs.
+* [Build Infrastructure with Terraform (636)](./courses/build-infrastructure-with-terraform-on-google-cloud.md): 5 labs.
+* [Develop Your Google Cloud Network (625)](./courses/develop-your-google-cloud-network.md): 6 labs.
+* [Introduction to Agents and Google's Agent Ecosystem (ruta 3546)](./courses/introduction-to-agents-and-googles-agent-ecosystem.md): 5 actividades.
 
 ### 6. 🏗️ Arquitectura y Modelado de Datos (`wiki/architecture/`)
 * [Visión General del Sistema](file:////wsl$/Ubuntu-20.04/home/merolhack/fl/gcp-ace-interactive-study-guide/wiki/architecture/system-overview.md): Stack tecnológico, arquitectura de frontend, SSG Next.js 16, About page y Footer unificado.
