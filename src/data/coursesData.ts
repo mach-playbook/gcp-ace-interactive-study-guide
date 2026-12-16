@@ -4465,13 +4465,15 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
     templateId: '645',
     title: 'Implement Cloud Security Fundamentals on Google Cloud',
     shortDescription:
-      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y       Kubernetes privado. Esta guía incorpora los 6 laboratorios guiados y el resumen del Challenge Lab (que solo puedes aprobar tú).',
-          duration: '6 labs guiados + Challenge Lab',
+      'Curso intermedio de seguridad cloud sobre IAM, cuentas de servicio, conectividad privada, IAP, Cloud KMS y Kubernetes privado. Esta guía incorpora los siete laboratorios guiados y una guía de preparación para el Challenge Lab.',
+    duration: '7 labs guiados + Challenge Lab',
     level: 'Intermedio / Skill Badge',
     category: 'Security & IAM',
     badge: 'Google Cloud Skill Badge Course',
     overview:
       'Guía del curso 645: el primer laboratorio, Manage Access Control with IAM (GSP064, Skills ID 593316), practica roles básicos de proyecto y permisos específicos de Cloud Storage con dos identidades. El segundo, IAM Custom Roles (GSP190, Skills ID 593317), crea, actualiza, deshabilita, elimina y restaura roles personalizados con gcloud. El tercero, Service Accounts and Roles: Fundamentals (GSP199, Skills ID 593318), crea cuentas de servicio, les concede roles y las asocia a una VM para consultar BigQuery. El cuarto, VPC Network Peering (Skills ID 593319), conecta dos redes en proyectos distintos. El quinto, Authenticate Users with Identity-Aware Proxy (593320), protege una app de Cloud Run con IAP y verifica la identidad con JWT. El sexto, Getting Started with Cloud KMS (593321), cifra datos con claves KMS y revisa Cloud Audit Logs. El séptimo, Setting up a Private Kubernetes Cluster (593322), crea clústeres GKE privados. El Challenge Lab 593323 (GSP342) es la evaluación requerida para la insignia: esta guía solo documenta los temas evaluados y cómo prepararte, no su solución.',
+    quizDisclaimer:
+      'Estas 14 preguntas son una autoevaluación de práctica creada para esta guía; no son preguntas ni respuestas oficiales de Google Skills.',
     classificationMatrix: [
       {
         lbType: 'Cloud IAM',
@@ -4981,7 +4983,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             description:
               'Desactiva IAP en el servicio y refresca: la app ya no muestra datos. Desde Cloud Shell envía una cabecera falsa con curl y comprueba que la app la acepta ("Hello, totally fake email!").',
             command:
-              'curl -X GET YOUR_URL -H "X-Goog-Authenticated-User-Email: totally fake email"',
+              'curl --max-time 10 -X GET YOUR_URL -H "X-Goog-Authenticated-User-Email: totally fake email"',
             tip: 'La app no puede saber si IAP fue apagado o evitado; por eso existe la verificación criptográfica.',
           },
           {
@@ -5071,7 +5073,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             description:
               'Codifica el archivo en base64, llama a :encrypt, guarda el ciphertext en 1.encrypted, verifica con :decrypt y sube el archivo cifrado al bucket.',
             command:
-              'PLAINTEXT=$(cat 1.txt | base64 -w0)\ncurl -s "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:encrypt" \\\n  -d "{\\"plaintext\\":\\"$PLAINTEXT\\"}" \\\n  -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n  -H "Content-Type:application/json" | jq .ciphertext -r > 1.encrypted\ncurl -s "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:decrypt" \\\n  -d "{\\"ciphertext\\":\\"$(cat 1.encrypted)\\"}" \\\n  -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n  -H "Content-Type:application/json" | jq .plaintext -r | base64 -d\ngcloud storage cp 1.encrypted gs://${BUCKET_NAME}',
+              'set -o pipefail\nPLAINTEXT=$(cat 1.txt | base64 -w0)\ncurl --max-time 10 -fsS "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:encrypt" \\\n  -d "{\\"plaintext\\":\\"$PLAINTEXT\\"}" \\\n  -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n  -H "Content-Type:application/json" | jq .ciphertext -r > 1.encrypted\ncurl --max-time 10 -fsS "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:decrypt" \\\n  -d "{\\"ciphertext\\":\\"$(cat 1.encrypted)\\"}" \\\n  -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n  -H "Content-Type:application/json" | jq .plaintext -r | base64 -d\ngcloud storage cp 1.encrypted gs://${BUCKET_NAME}',
             tip: 'El manual usa curl -v; aquí se usa -s para silenciar el detalle. Encrypt devuelve un resultado distinto cada vez aunque el texto y la clave sean los mismos.',
           },
           {
@@ -5091,7 +5093,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             description:
               'Copia la carpeta finance-dept, cifra cada archivo con un bucle que llama a :encrypt y sube los .encrypted a gs://BUCKET/finance-dept/inbox.',
             command:
-              'gcloud storage cp -r gs://${GOOGLE_CLOUD_PROJECT}-kms-lab-data/finance-dept .\nMYDIR=finance-dept\nFILES=$(find $MYDIR -type f -not -name "*.encrypted")\nfor file in $FILES; do\n  PLAINTEXT=$(cat $file | base64 -w0)\n  curl -s "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:encrypt" \\\n    -d "{\\"plaintext\\":\\"$PLAINTEXT\\"}" \\\n    -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n    -H "Content-Type:application/json" | jq .ciphertext -r > $file.encrypted\ndone\ngcloud storage cp finance-dept/inbox/*.encrypted gs://${BUCKET_NAME}/finance-dept/inbox',
+              'set -o pipefail\ngcloud storage cp -r gs://${GOOGLE_CLOUD_PROJECT}-kms-lab-data/finance-dept .\nMYDIR=finance-dept\nFILES=$(find $MYDIR -type f -not -name "*.encrypted")\nfor file in $FILES; do\n  PLAINTEXT=$(cat $file | base64 -w0)\n  curl --max-time 10 -fsS "https://cloudkms.googleapis.com/v1/projects/$DEVSHELL_PROJECT_ID/locations/global/keyRings/$KEYRING_NAME/cryptoKeys/$CRYPTOKEY_NAME:encrypt" \\\n    -d "{\\"plaintext\\":\\"$PLAINTEXT\\"}" \\\n    -H "Authorization:Bearer $(gcloud auth application-default print-access-token)" \\\n    -H "Content-Type:application/json" | jq .ciphertext -r > $file.encrypted\ndone\ngcloud storage cp finance-dept/inbox/*.encrypted gs://${BUCKET_NAME}/finance-dept/inbox',
             tip: 'Cloud Storage ofrece cifrado con claves administradas por el cliente (CMEK) con rotación; este ejemplo es solo demostrativo.',
           },
           {

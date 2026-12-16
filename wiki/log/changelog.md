@@ -4,6 +4,16 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-16] - Completar cobertura del Course 645 y BDD
+
+### Acciones realizadas:
+* Corregido el conteo del catálogo de seis a siete laboratorios guiados más el Challenge Lab.
+* Ampliados los procedimientos de los Labs 4 a 7 en la guía sintetizada, con comandos, verificaciones y placeholders del entorno.
+* Añadida la clave de las 14 preguntas de práctica y aclarado que no son respuestas oficiales; el Challenge Lab y la pregunta de conocimiento KMS quedan identificados como pendientes de fuente autenticada.
+* Añadido `quizDisclaimer` visible en la autoevaluación y reemplazado el rótulo engañoso “Explicación Oficial” por “Explicación”.
+* Añadido BDD del Course 645 para el conteo de labs, el Challenge Lab sin soluciones y la revisión visual de respuestas correctas y explicaciones.
+* La ejecución de pruebas quedó bloqueada: el entorno no tiene `node`/`npm`, y el controlador de pruebas de VS Code no detectó estos archivos.
+
 ## [2026-12-15] - Course 645: Labs 4 a 7 y Challenge Lab (temas)
 
 ### Agente Responsable:

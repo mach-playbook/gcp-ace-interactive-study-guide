@@ -106,6 +106,7 @@ export interface CourseItem {
   category: string;
   badge: string;
   overview: string;
+  quizDisclaimer?: string;
   videos?: CourseLessonVideo[];
   classificationMatrix: {
     lbType: string;

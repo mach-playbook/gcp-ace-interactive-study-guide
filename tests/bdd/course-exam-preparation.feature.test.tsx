@@ -68,13 +68,13 @@ describe('Feature: Students assess and review ACE exam readiness', () => {
       expect(
         screen.getByText('Excelente preparación para el examen ACE.')
       ).toBeInTheDocument();
-      expect(screen.getAllByText(/Explicación Oficial:/i)).toHaveLength(
+      expect(screen.getAllByText(/Explicación:/i)).toHaveLength(
         course.quiz.length
       );
 
       fireEvent.click(screen.getByRole('button', { name: 'Reiniciar' }));
       expect(screen.queryByText(/Resultado:/i)).not.toBeInTheDocument();
-      expect(screen.queryAllByText(/Explicación Oficial:/i)).toHaveLength(0);
+      expect(screen.queryAllByText(/Explicación:/i)).toHaveLength(0);
       expect(
         screen.getByText(new RegExp(`0\\s*/\\s*${course.quiz.length}`))
       ).toBeInTheDocument();

@@ -144,10 +144,10 @@ describe('BDD Feature: Implementing Cloud Load Balancing Course Interaction', ()
       const gradeButton = screen.getByRole('button', { name: /Calificar Examen/i });
       fireEvent.click(gradeButton);
 
-      // Score banner and official explanations should now be visible
+      // Score banner and explanations should now be visible
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
       expect(screen.getByText(/Resultado:/i)).toBeInTheDocument();
-      expect(screen.getAllByText(/Explicación Oficial:/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Explicación:/i).length).toBeGreaterThan(0);
     });
   });
 

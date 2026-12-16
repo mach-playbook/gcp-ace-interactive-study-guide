@@ -3,7 +3,7 @@ title: Implement Cloud Security Fundamentals on Google Cloud (Course 645)
 type: course
 tags: [Google Cloud, IAM, Cloud Storage, custom-roles, ACE, course-645]
 created: 2026-12-03
-updated: 2026-12-15
+updated: 2026-12-16
 status: draft
 ---
 
@@ -11,8 +11,8 @@ status: draft
 
 - **Course ID:** `645`
 - **Nivel:** Intermedio / Skill Badge
-- **Estado de esta guía:** completa para los 6 laboratorios guiados; el Challenge Lab solo incluye temas evaluados y mapa de repaso, sin soluciones.
-- **Fuentes:** [Manage Access Control with IAM (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md) y [IAM Custom Roles (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md)
+- **Estado de cobertura:** procedimientos de los 7 laboratorios guiados, comandos y autoevaluación de práctica incluidos. El Challenge Lab tiene lista de tareas y preparación, no una solución exacta.
+- **Fuentes:** [Lab 1 (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md), [Lab 2 (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md), [Lab 3 (GSP199 / 593318)](../raw/skills-course-645-lab3-service-accounts-and-roles.md) y [resumen de fuentes de Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md).
 - **URL oficial:** https://www.skills.google/course_templates/645
 - **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
 - **URL del Lab 2:** https://www.skills.google/course_templates/645/labs/593317
@@ -125,28 +125,225 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 ## Lab 4: VPC Network Peering
 
 - **Skills ID:** `593319` | **Fuente:** [Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md)
-- **Secuencia:** `network-a` y `network-b` (rangos 10.0.0.0/16 y 10.8.0.0/16) con VM y firewall tcp:22/icmp; peering `peer-ab` y `peer-ba`; ping a la IP interna.
-- **Claves:** hay que configurar ambos lados (INACTIVE hasta entonces); rangos sin solapamiento; rutas de peering implícitas; menor latencia y ahorro de salida frente a IP externas o VPN.
+- **Objetivo:** conectar dos VPC en proyectos separados por IP interna. Sustituye `PROJECT_ID_A`, `PROJECT_ID_B`, `REGION_A`, `REGION_B` y `ZONE_A`/`ZONE_B` por los valores del panel del laboratorio.
+
+1. Abre Cloud Shell para cada proyecto y fija el proyecto activo:
+   ```bash
+   gcloud config set project PROJECT_ID_A
+   gcloud config set project PROJECT_ID_B
+   ```
+2. En la primera sesión crea `network-a`, su subred, VM y regla de firewall:
+   ```bash
+   gcloud compute networks create network-a --subnet-mode custom
+   gcloud compute networks subnets create network-a-subnet \
+     --network network-a --range 10.0.0.0/16 --region REGION_A
+   gcloud compute instances create vm-a --zone ZONE_A --network network-a \
+     --subnet network-a-subnet --machine-type e2-small
+   gcloud compute firewall-rules create network-a-fw --network network-a \
+     --allow tcp:22,icmp
+   ```
+3. En la segunda sesión crea los recursos equivalentes para `network-b`, usando el rango no solapado `10.8.0.0/16`:
+   ```bash
+   gcloud compute networks create network-b --subnet-mode custom
+   gcloud compute networks subnets create network-b-subnet \
+     --network network-b --range 10.8.0.0/16 --region REGION_B
+   gcloud compute instances create vm-b --zone ZONE_B --network network-b \
+     --subnet network-b-subnet --machine-type e2-small
+   gcloud compute firewall-rules create network-b-fw --network network-b \
+     --allow tcp:22,icmp
+   ```
+4. Crea el peering en ambos proyectos. Si solo se crea el primero, su estado queda `INACTIVE`:
+   ```bash
+   gcloud compute networks peerings create peer-ab --network network-a \
+     --peer-project PROJECT_ID_B --peer-network network-b --project PROJECT_ID_A
+   gcloud compute networks peerings create peer-ba --network network-b \
+     --peer-project PROJECT_ID_A --peer-network network-a --project PROJECT_ID_B
+   ```
+5. Confirma que las dos conexiones están `ACTIVE`, revisa la ruta intercambiada y prueba desde `vm-b` hacia la IP interna de `vm-a`:
+   ```bash
+   gcloud compute routes list --project PROJECT_ID_A
+   ping -c 3 INTERNAL_IP_OF_VM_A
+   ```
+- **Claves:** los CIDR no se pueden solapar; cada administrador configura su lado; las rutas son implícitas. El tráfico por IP interna no requiere exponer las VM a Internet.
 
 ## Lab 5: Authenticate Users with Identity-Aware Proxy
 
 - **Skills ID:** `593320`
-- **Secuencia:** Cloud Run `user-auth-lab` en tres versiones: HelloWorld, HelloUser (cabeceras `X-Goog-Authenticated-User-*`) y HelloVerifiedUser (`X-Goog-IAP-JWT-Assertion`, `IAP_AUDIENCE`); IAP con el rol de usuario de app web; `roles/run.invoker` para el agente de servicio de IAP.
-- **Claves:** las cabeceras sin verificar se falsifican con curl si IAP se apaga; la aserción JWT firmada (ES256) lo evita.
+- **Objetivo:** desplegar tres versiones de `user-auth-lab`, protegerla con IAP y comprobar por qué la identidad debe validarse criptográficamente.
+
+1. Descarga y descomprime el material del laboratorio:
+   ```bash
+   gcloud storage cp gs://PROJECT_ID-bucket/user-authentication-with-iap.zip .
+   unzip user-authentication-with-iap.zip
+   cd user-authentication-with-iap
+   ```
+2. Despliega `1-HelloWorld` en Cloud Run y guarda la URL que devuelve `describe`:
+   ```bash
+   cd 1-HelloWorld
+   gcloud run deploy user-auth-lab --source . --allow-unauthenticated --region=REGION
+   gcloud run services describe user-auth-lab --region=REGION --format='value(status.url)'
+   ```
+3. En la consola activa IAP para el servicio y concede a tu usuario el rol **IAP-secured Web App User**. Verifica que un usuario no autorizado recibe acceso denegado.
+4. Despliega `2-HelloUser`; comprueba que la app lee `X-Goog-Authenticated-User-Email` y `X-Goog-Authenticated-User-ID`:
+   ```bash
+   cd ~/user-authentication-with-iap/2-HelloUser
+   gcloud run deploy user-auth-lab --source . --region=REGION
+   ```
+5. Desactiva IAP temporalmente y demuestra que una cabecera sin verificar se puede falsificar:
+   ```bash
+   curl --max-time 10 -X GET YOUR_URL \
+     -H "X-Goog-Authenticated-User-Email: totally fake email"
+   ```
+6. En IAP copia el Client ID OAuth y despliega `3-HelloVerifiedUser`, asignándolo a `IAP_AUDIENCE`:
+   ```bash
+   cd ~/user-authentication-with-iap/3-HelloVerifiedUser
+   gcloud run deploy user-auth-lab --source . \
+     --set-env-vars IAP_AUDIENCE="YOUR_CLIENT_ID" --region=REGION
+   ```
+7. Reactiva IAP y permite que su agente de servicio invoque Cloud Run:
+   ```bash
+   gcloud run services add-iam-policy-binding user-auth-lab \
+     --member="serviceAccount:service-$(gcloud projects describe PROJECT_ID --format='value(projectNumber)')@gcp-sa-iap.iam.gserviceaccount.com" \
+     --role="roles/run.invoker" --region=REGION
+   ```
+   La respuesta validada debe mostrar la identidad. El código debe verificar firma ES256 y audiencia de `X-Goog-IAP-JWT-Assertion`; no debe confiar solo en las cabeceras de usuario.
 
 ## Lab 6: Getting Started with Cloud KMS
 
 - **Skills ID:** `593321`
-- **Secuencia:** bucket, KeyRing `labkey`, clave `qwiklab`, encrypt/decrypt por REST con base64, roles IAM, cifrado por lotes y Cloud Audit Logs.
-- **Claves:** `cloudkms.admin` administra y `cloudkms.cryptoKeyEncrypterDecrypter` usa la clave; permisos heredados hacia abajo en la jerarquía; para producción se recomienda CMEK en Cloud Storage.
+- **Objetivo:** crear y usar una clave simétrica, cifrar archivos y revisar registros de auditoría. Los comandos REST tienen un timeout de 10 segundos.
+
+1. Crea un bucket y descarga el archivo de ejemplo:
+   ```bash
+   BUCKET_NAME="${GOOGLE_CLOUD_PROJECT}-kms_lab"
+   gcloud storage buckets create "gs://${BUCKET_NAME}"
+   gcloud storage cp "gs://${GOOGLE_CLOUD_PROJECT}-kms-lab-data/finance-dept/inbox/1.txt" .
+   ```
+2. Habilita la API y crea el KeyRing y CryptoKey:
+   ```bash
+   gcloud services enable cloudkms.googleapis.com
+   KEYRING_NAME=labkey
+   CRYPTOKEY_NAME=qwiklab
+   gcloud kms keyrings create "$KEYRING_NAME" --location global
+   gcloud kms keys create "$CRYPTOKEY_NAME" --location global \
+     --keyring "$KEYRING_NAME" --purpose encryption
+   ```
+3. Codifica el texto en Base64, cifra y descifra por REST. Guarda el ciphertext y comprueba que el resultado decodificado coincide con `1.txt`:
+   ```bash
+   set -o pipefail
+   PROJECT_ID="$DEVSHELL_PROJECT_ID"
+   TOKEN="$(gcloud auth application-default print-access-token)"
+   KEY_URL="https://cloudkms.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/keyRings/${KEYRING_NAME}/cryptoKeys/${CRYPTOKEY_NAME}"
+   PLAINTEXT="$(base64 < 1.txt | tr -d '\n')"
+   curl --max-time 10 -fsS "${KEY_URL}:encrypt" \
+     -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+     -d "{\"plaintext\":\"${PLAINTEXT}\"}" | jq -er .ciphertext > 1.encrypted
+   CIPHERTEXT="$(cat 1.encrypted)"
+   curl --max-time 10 -fsS "${KEY_URL}:decrypt" \
+     -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+     -d "{\"ciphertext\":\"${CIPHERTEXT}\"}" | jq -er .plaintext | base64 -d
+   gcloud storage cp 1.encrypted "gs://${BUCKET_NAME}"
+   ```
+4. Concede al usuario los permisos de administración y de uso de la clave por separado:
+   ```bash
+   USER_EMAIL="$(gcloud auth list --limit=1 2>/dev/null | grep '@' | awk '{print $2}')"
+   gcloud kms keyrings add-iam-policy-binding "$KEYRING_NAME" \
+     --location global --member "user:${USER_EMAIL}" --role roles/cloudkms.admin
+   gcloud kms keyrings add-iam-policy-binding "$KEYRING_NAME" \
+     --location global --member "user:${USER_EMAIL}" \
+     --role roles/cloudkms.cryptoKeyEncrypterDecrypter
+   ```
+5. Para cifrar por lotes, descarga el directorio, procesa cada archivo y sube los ciphertexts:
+   ```bash
+   gcloud storage cp -r "gs://${GOOGLE_CLOUD_PROJECT}-kms-lab-data/finance-dept" .
+   find finance-dept -type f ! -name '*.encrypted' -print0 |
+     while IFS= read -r -d '' file; do
+       PLAINTEXT="$(base64 < "$file" | tr -d '\n')"
+       curl --max-time 10 -fsS "${KEY_URL}:encrypt" \
+         -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+         -d "$(jq -n --arg plaintext "$PLAINTEXT" '{plaintext:$plaintext}')" |
+         jq -er .ciphertext > "${file}.encrypted"
+     done
+   gcloud storage cp finance-dept/inbox/*.encrypted \
+     "gs://${BUCKET_NAME}/finance-dept/inbox"
+   ```
+   En la consola abre Logs Explorer para consultar las operaciones de creación y uso de claves.
+- **Claves:** `cloudkms.admin` administra recursos; `cloudkms.cryptoKeyEncrypterDecrypter` cifra y descifra. La API requiere Base64. La guía consultada confirma una pregunta de conocimiento en el laboratorio, pero no registra su texto ni respuesta; no se inventa una respuesta oficial.
 
 ## Lab 7: Setting up a Private Kubernetes Cluster
 
 - **Skills ID:** `593322`
-- **Secuencia:** `private-cluster` (`--enable-private-nodes`, maestro 172.16.0.16/28, alias de IP, subred automática); redes autorizadas con `source-instance`; verificación sin IP externas; limpieza; `my-subnet` con rangos secundarios y `private-cluster2`.
-- **Claves:** Private Google Access, CIDR /28 del maestro, `--master-authorized-networks` (un /32 autoriza una IP).
+- **Objetivo:** crear un clúster privado primero con subred automática y después con subred y rangos secundarios explícitos. Usa los valores de región/zona indicados en el panel.
+
+1. Define la zona y región, y crea `private-cluster` con nodos privados y CIDR /28 para el plano de control:
+   ```bash
+   export REGION=REGION
+   export ZONE=ZONE
+   gcloud config set compute/zone "$ZONE"
+   gcloud beta container clusters create private-cluster \
+     --enable-private-nodes --master-ipv4-cidr 172.16.0.16/28 \
+     --enable-ip-alias --create-subnetwork "" --machine-type e2-medium
+   ```
+2. Lista la subred creada automáticamente y verifica que Private Google Access está habilitado:
+   ```bash
+   gcloud compute networks subnets list --network default
+   gcloud compute networks subnets describe SUBNET_NAME --region="$REGION"
+   ```
+3. Crea `source-instance`, autoriza su IP pública /32 al plano de control y comprueba que los nodos no tienen IP externa:
+   ```bash
+   gcloud compute instances create source-instance --zone="$ZONE" \
+     --machine-type=e2-medium --scopes=https://www.googleapis.com/auth/cloud-platform
+   gcloud compute instances describe source-instance --zone="$ZONE" | grep natIP
+   gcloud container clusters update private-cluster \
+     --enable-master-authorized-networks --master-authorized-networks MY_EXTERNAL_IP/32
+   ```
+   Desde la VM instala `kubectl` y el plugin GKE, ejecuta `get-credentials` y usa `kubectl get nodes --output wide`; `EXTERNAL-IP` debe estar vacío.
+4. Elimina el primer clúster y crea la subred con rangos secundarios para servicios y Pods:
+   ```bash
+   gcloud container clusters delete private-cluster --zone="$ZONE"
+   gcloud compute networks subnets create my-subnet --network default \
+     --range 10.0.4.0/22 --enable-private-ip-google-access --region="$REGION" \
+     --secondary-range my-svc-range=10.0.32.0/20,my-pod-range=10.4.0.0/14
+   ```
+5. Crea el segundo clúster sobre la subred personalizada, autoriza la IP de administración y verifica sus nodos:
+   ```bash
+   gcloud beta container clusters create private-cluster2 \
+     --enable-private-nodes --enable-ip-alias \
+     --master-ipv4-cidr 172.16.0.32/28 --subnetwork my-subnet \
+     --services-secondary-range-name my-svc-range \
+     --cluster-secondary-range-name my-pod-range \
+     --zone="$ZONE" --machine-type e2-medium
+   gcloud container clusters update private-cluster2 \
+     --enable-master-authorized-networks --zone="$ZONE" \
+     --master-authorized-networks MY_EXTERNAL_IP/32
+   ```
+- **Claves:** el maestro usa un bloque /28 sin solapamiento; los rangos secundarios son para servicios y Pods; autoriza solo el origen administrativo requerido. Private Google Access permite que nodos sin IP pública alcancen las API de Google.
 
 ## Challenge Lab (593323 / GSP342)
 
-- Evaluación requerida para la insignia. Solo se documentan los temas: revisar un rol personalizado, verificar una cuenta de servicio dedicada, vincular roles IAM, crear un clúster privado en subred personalizada y desplegar una app en él.
-- Mapa de repaso: Lab 2 (roles personalizados), Lab 3 (cuentas de servicio) y Lab 7 (clúster privado). La guía no incluye soluciones; debes resolverlo tú.
+- **Es obligatorio para la insignia y se califica automáticamente.** El curso exige revisar un rol personalizado, verificar una cuenta de servicio dedicada, vincular roles IAM a esa identidad, crear un clúster GKE privado en subred personalizada y desplegar una aplicación en él.
+- **Preparación:** practica el ciclo de vida de roles en Lab 2, la identidad y permisos mínimos en Lab 3, y la subred/rangos/clúster privado en Lab 7. Antes de iniciar el temporizador, identifica en el panel los nombres de recursos, permisos, rangos CIDR, región/zona e imagen de la aplicación que el reto solicite. Valida cada objetivo con **Check my progress**.
+- **Límite de esta guía:** el manual del reto requiere iniciar sesión y los valores son propios de la sesión. No se guardan ni se adivinan respuestas, nombres o comandos exactos del reto; completa sus instrucciones activas en Google Skills.
+
+## Autoevaluación de práctica y respuestas
+
+Estas son respuestas del quiz didáctico de esta guía, **no una clave oficial de Google Skills**. La aplicación muestra las explicaciones al calificarlo.
+
+| Pregunta | Respuesta correcta |
+| :--- | :--- |
+| 1 | `resourcemanager.projects.setIamPolicy` |
+| 2 | `roles/storage.objectViewer` |
+| 3 | Esperar la propagación IAM y volver a verificar |
+| 4 | Browser explora la jerarquía; Viewer también permite leer recursos |
+| 5 | `gcloud iam roles create editor --project $DEVSHELL_PROJECT_ID --file role-definition.yaml` |
+| 6 | El etag detecta cambios desde la lectura y evita sobrescrituras concurrentes |
+| 7 | `gcloud iam roles update ROLE --stage DISABLED` |
+| 8 | Asociar a la VM una cuenta de servicio con BigQuery Data Viewer y BigQuery User |
+| 9 | Conceder a la persona el rol requerido sobre la cuenta de servicio como recurso |
+| 10 | `INACTIVE` hasta que el otro proyecto configure su lado del peering |
+| 11 | Verificar firma y audiencia de `X-Goog-IAP-JWT-Assertion` |
+| 12 | `roles/cloudkms.cryptoKeyEncrypterDecrypter` |
+| 13 | `--enable-private-nodes`, CIDR de maestro `/28` y `--enable-ip-alias` |
+| 14 | Autorizar la IP de la VM de administración en `--master-authorized-networks` |
+
+No se ha capturado una clave oficial de una evaluación separada. El catálogo del curso presenta los siete laboratorios guiados y el Challenge Lab; las preguntas de práctica anteriores son material propio. La guía consultada confirma una pregunta de conocimiento en el laboratorio de KMS, pero su texto y respuesta no están registrados.

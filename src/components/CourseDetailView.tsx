@@ -637,6 +637,11 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({ course }) =>
                   <p className="mt-1 text-xs text-slate-400">
                     Evalúa tus conocimientos antes de presentar el examen Associate Cloud Engineer.
                   </p>
+                  {course.quizDisclaimer && (
+                    <p className="mt-2 text-xs text-amber-300">
+                      {course.quizDisclaimer}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -769,7 +774,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({ course }) =>
                     {showQuizResults && (
                       <div className="mt-3 pl-9 space-y-2">
                         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs text-slate-300">
-                          <span className="font-bold text-emerald-400">Explicación Oficial: </span>
+                          <span className="font-bold text-emerald-400">Explicación: </span>
                           {q.explanation}
                         </div>
                         {q.examTrapTip && (

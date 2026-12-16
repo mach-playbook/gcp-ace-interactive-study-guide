@@ -137,7 +137,7 @@ describe('BDD Feature: Google Cloud Fundamentals Core Infrastructure Course Inte
 
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
       expect(screen.getByText(/Resultado:/i)).toBeInTheDocument();
-      expect(screen.getAllByText(/Explicación Oficial:/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Explicación:/i).length).toBeGreaterThan(0);
     });
   });
 
