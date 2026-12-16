@@ -27,8 +27,14 @@ describe('Feature: Course 645 coverage is clear and practice answers are reviewa
     expect(
       screen.getByRole('heading', { level: 3, name: challenge.title })
     ).toBeInTheDocument();
-    expect(container.textContent).toContain('no incluye soluciones');
-    expect(screen.queryAllByRole('button', { name: 'Copiar' })).toHaveLength(0);
+    expect(challenge.steps).toHaveLength(8);
+    expect(container.textContent).toContain('orca-jumphost');
+    expect(container.textContent).toContain('--condition=None');
+    expect(container.textContent).toContain('--enable-private-endpoint');
+    expect(container.textContent).toContain('--internal-ip');
+    expect(container.textContent).toContain('hello-server');
+    expect(container.textContent).toContain('cambian en cada sesión');
+    expect(screen.getAllByRole('button', { name: 'Copiar' }).length).toBeGreaterThanOrEqual(6);
   });
 
   it('Given the student opens the Course 645 quiz, When they grade all practice answers, Then provenance, answers and explanations are visible', () => {

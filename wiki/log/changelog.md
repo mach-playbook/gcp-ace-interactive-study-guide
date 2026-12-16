@@ -4,6 +4,10 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-16] - Challenge Lab 645: guía de preparación ampliada
+
+* Lab 8 reescrito con el manual real observado (sesión iniciada, 2026-11-09): 5 tareas, 8 pasos con comandos y marcadores para valores de sesión; BDD actualizado. Pruebas no ejecutadas (sin Node/npm).
+
 ## [2026-12-16] - Completar cobertura del Course 645 y BDD
 
 ### Acciones realizadas:

@@ -11,7 +11,7 @@ status: draft
 
 - **Course ID:** `645`
 - **Nivel:** Intermedio / Skill Badge
-- **Estado de cobertura:** procedimientos de los 7 laboratorios guiados, comandos y autoevaluación de práctica incluidos. El Challenge Lab tiene lista de tareas y preparación, no una solución exacta.
+- **Estado de cobertura:** procedimientos de los 7 laboratorios guiados, comandos y autoevaluación de práctica incluidos. El Challenge Lab incluye las cinco tareas con comandos y marcadores.
 - **Fuentes:** [Lab 1 (GSP064 / 593316)](../raw/skills-course-645-lab1-manage-access-control-iam.md), [Lab 2 (GSP190 / 593317)](../raw/skills-course-645-lab2-iam-custom-roles.md), [Lab 3 (GSP199 / 593318)](../raw/skills-course-645-lab3-service-accounts-and-roles.md) y [resumen de fuentes de Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md).
 - **URL oficial:** https://www.skills.google/course_templates/645
 - **URL del Lab 1:** https://www.skills.google/course_templates/645/labs/593316
@@ -321,9 +321,42 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 
 ## Challenge Lab (593323 / GSP342)
 
-- **Es obligatorio para la insignia y se califica automáticamente.** El curso exige revisar un rol personalizado, verificar una cuenta de servicio dedicada, vincular roles IAM a esa identidad, crear un clúster GKE privado en subred personalizada y desplegar una aplicación en él.
-- **Preparación:** practica el ciclo de vida de roles en Lab 2, la identidad y permisos mínimos en Lab 3, y la subred/rangos/clúster privado en Lab 7. Antes de iniciar el temporizador, identifica en el panel los nombres de recursos, permisos, rangos CIDR, región/zona e imagen de la aplicación que el reto solicite. Valida cada objetivo con **Check my progress**.
-- **Límite de esta guía:** el manual del reto requiere iniciar sesión y los valores son propios de la sesión. No se guardan ni se adivinan respuestas, nombres o comandos exactos del reto; completa sus instrucciones activas en Google Skills.
+Fuente: manual observado con sesión iniciada (actualizado el 9 de noviembre de 2026). Escenario: equipo Orca de Jooli Inc. debe desplegar un clúster GKE privado con cuenta de servicio de mínimo privilegio y validarlo desde `orca-jumphost`. Calificación automática; hay que completar las cinco tareas dentro del tiempo. Todos los objetos nuevos llevan prefijo `orca-`. Proyecto, región, zona, rol, cuenta y nombre del clúster cambian en cada sesión (aquí en mayúsculas).
+
+| Tarea | Qué hacer | Detalle clave |
+| :--- | :--- | :--- |
+| 1 | Revisar el rol personalizado precreado | No ejecutes `gcloud iam roles create`; confirma `storage.buckets.get`, `storage.objects.get/list/update/create` y anota `projects/PROJECT_ID/roles/ROL` |
+| 2 | Verificar la cuenta de servicio | Precreada; no ejecutes `gcloud iam service-accounts create` |
+| 3 | Vincular roles | `roles/monitoring.viewer`, `roles/monitoring.metricWriter`, `roles/logging.logWriter` y el rol personalizado con ruta completa; `--condition=None` |
+| 4 | Crear el clúster | GKE Standard zonal, 1 nodo, `pd-standard` 50 GB, `orca-build-vpc`/`orca-build-subnet`, nodos y endpoint privados, alias IP, redes autorizadas con la IP interna de la jumphost `/32`, maestro `/28` |
+| 5 | Desplegar la app | Desde `orca-jumphost`: plugin de autenticación, `get-credentials --internal-ip`, `hello-server` |
+
+```bash
+gcloud iam roles describe CUSTOM_SECURITY_ROLE --project=PROJECT_ID
+gcloud iam service-accounts list
+for ROLE in roles/monitoring.viewer roles/monitoring.metricWriter roles/logging.logWriter projects/PROJECT_ID/roles/CUSTOM_SECURITY_ROLE; do
+  gcloud projects add-iam-policy-binding PROJECT_ID \
+    --member="serviceAccount:SERVICE_ACCOUNT@PROJECT_ID.iam.gserviceaccount.com" \
+    --role="$ROLE" --condition=None
+done
+gcloud compute instances describe orca-jumphost --zone=ZONE --format="get(networkInterfaces[0].networkIP)"
+gcloud container clusters create CLUSTER_NAME --zone=ZONE \
+  --num-nodes=1 --disk-type=pd-standard --disk-size=50 \
+  --network=orca-build-vpc --subnetwork=orca-build-subnet \
+  --service-account=SERVICE_ACCOUNT@PROJECT_ID.iam.gserviceaccount.com \
+  --enable-master-authorized-networks --master-authorized-networks=JUMPHOST_INTERNAL_IP/32 \
+  --enable-ip-alias --enable-private-nodes --enable-private-endpoint \
+  --master-ipv4-cidr=172.16.0.0/28
+# En orca-jumphost (gcloud compute ssh orca-jumphost --zone=ZONE):
+sudo apt-get update && sudo apt-get install -y kubectl google-cloud-cli-gke-gcloud-auth-plugin
+echo "export USE_GKE_GCLOUD_AUTH_PLUGIN=True" >> ~/.bashrc && source ~/.bashrc
+gcloud container clusters get-credentials CLUSTER_NAME --internal-ip --project=PROJECT_ID --zone ZONE
+kubectl create deployment hello-server --image=gcr.io/google-samples/hello-app:1.0
+kubectl get pods
+```
+
+- **Errores frecuentes:** `roles/ROL` para el rol personalizado (da `INVALID_ARGUMENT`); omitir `--condition=None`; crear clúster Autopilot, regional o de 3 nodos (cuota); olvidar `--internal-ip`; ejecutar `gcloud auth login` dentro de la jumphost.
+- **Nota:** el nombre exacto del clúster y los demás valores están en el panel del laboratorio; los comandos son plantillas derivadas del enunciado, no una captura de tu sesión.
 
 ## Autoevaluación de práctica y respuestas
 

@@ -149,7 +149,7 @@ describe('Unit Tests: Courses Data Integrity', () => {
         ].forEach((fragment) => expect(commands).toContain(fragment));
       });
 
-      it('should include Labs 4 to 7 and the Challenge Lab without solutions', () => {
+      it('should include Labs 4 to 7 and the Challenge Lab with real task templates', () => {
         const [, , , lab4, lab5, lab6, lab7, challenge] = course645?.labs ?? [];
         const commandsOf = (lab?: { steps: { command?: string }[] }) =>
           lab?.steps.map((step) => step.command ?? '').join('\n');
@@ -164,7 +164,8 @@ describe('Unit Tests: Courses Data Integrity', () => {
         expect(commandsOf(lab7)).toContain('--master-ipv4-cidr 172.16.0.16/28');
         expect(challenge?.id).toBe('cloudsec-lab-8-593323');
         expect(challenge?.type).toBe('challenge');
-        expect(commandsOf(challenge)?.trim()).toBe('');
+        expect(commandsOf(challenge)).toContain('--enable-private-endpoint');
+        expect(commandsOf(challenge)).toContain('hello-server');
       });
     });
   });
