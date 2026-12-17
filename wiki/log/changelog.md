@@ -4,6 +4,10 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-17] - Preguntas modelo oficiales ACE
+
+* Extraídas las 20 preguntas del formulario oficial y añadido análisis con respuestas razonadas (el formulario no trae clave).
+
 ## [2026-12-17] - Guía de examen ACE vigente
 
 * Ingestada la guía oficial (5 secciones) en `wiki/raw/` y mapeada a los cursos del plan ACE10 con huecos. Preguntas modelo oficiales: requieren sesión de Google, no obtenidas.
