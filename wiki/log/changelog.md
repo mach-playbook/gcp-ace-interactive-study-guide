@@ -4,6 +4,11 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-17] - Labs reales de Terraform (636) y Develop your Network (625)
+
+* 11 labs reescritos con las tareas, comandos y archivos observados en Skills (sesión iniciada). Challenge Labs 592700 y 592706 con objetivos por tarea; sin soluciones oficiales.
+* Pendiente: cursos 49, 178, 41, 2 y ruta 3546; guía de examen oficial.
+
 ## [2026-12-16] - Plan ACE10: 7 cursos nuevos y verificación del 645
 
 * Curso 645 verificado vs producción (8 labs coinciden; Lab 8 renombrado al título oficial).

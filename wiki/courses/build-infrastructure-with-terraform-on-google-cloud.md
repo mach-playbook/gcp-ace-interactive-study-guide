@@ -29,3 +29,7 @@ Skill badge de Terraform: fundamentos, infraestructura como código, módulos, m
 ## Límite
 
 No hay claves oficiales ni soluciones de los labs; solo la estructura observada. Consulta la plataforma para los comandos de tu sesión.
+
+## Actualización 2026-12-17: pasos reales
+
+Los 5/6 labs de Terraform (636) se releyeron con sesión de Skills iniciada. La app ahora incluye las tareas y los comandos/archivos de cada lab (texto original en inglés, valores de sesión como `<PROYECTO>`). Los Challenge Labs solo describen los objetivos, como en el manual oficial; no hay soluciones oficiales.
