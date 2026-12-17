@@ -4,6 +4,10 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-17] - Guía de examen ACE vigente
+
+* Ingestada la guía oficial (5 secciones) en `wiki/raw/` y mapeada a los cursos del plan ACE10 con huecos. Preguntas modelo oficiales: requieren sesión de Google, no obtenidas.
+
 ## [2026-12-17] - Labs reales de cursos 49, 178, 41 y 2
 
 * 19 labs reescritos con tareas y comandos observados en Skills. La ruta 3546 sigue como guía de catálogo (videos y simulación).

@@ -119,6 +119,8 @@ Esta wiki actúa como un cerebro externo modular, persistente e interconectado q
 * [Create Your First Gemini Application (Course ID: 1586)](./courses/create-your-first-gemini-application.md): Skill Badge GEAR de 1 hora (ruta 3546); lección = video + simulación de 56 pantallas (Gemini Enterprise, Drive/Calendar/Cloud Storage, Idea Generation, Deep Research, NotebookLM); evaluación `698179` pendiente.
 * [Validación del catálogo Google Skills (2026-12-03)](./courses/skills-google-catalog-validation-2026-12-03.md): Matriz de los cinco cursos del proyecto, metadatos y actividades contrastados con las páginas actuales de Skills.google; documenta IDs reemplazados y límites de la revisión.
 * [Mapeo plan ACE10-GETCERT](./courses/ace10-getcert-plan-mapping.md): Semana → curso → ID en la app para los 14 cursos del plan.
+* [Cobertura de la guía de examen ACE por curso](./domains/ace-exam-guide-course-coverage.md): 5 secciones vigentes → cursos del plan, con huecos (AlloyDB, Eventarc, Shared VPC, Helm...).
+* [Guía oficial ACE (raw, 2026-12-17)](./raw/ace-exam-guide-current-2026-12-17.md): secciones, pesos y subtemas.
 * [Essential GCP Infrastructure: Core Services (49)](./courses/essential-google-cloud-infrastructure-core-services.md): 5 labs.
 * [Elastic GCP Infrastructure: Scaling and Automation (178)](./courses/elastic-google-cloud-infrastructure-scaling-and-automation.md): 4 labs.
 * [Reliable GCP Infrastructure: Design and Process (41)](./courses/reliable-google-cloud-infrastructure-design-and-process.md): 5 labs.
