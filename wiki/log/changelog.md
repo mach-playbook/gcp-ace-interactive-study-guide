@@ -4,6 +4,10 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-17] - Labs reales de cursos 49, 178, 41 y 2
+
+* 19 labs reescritos con tareas y comandos observados en Skills. La ruta 3546 sigue como guía de catálogo (videos y simulación).
+
 ## [2026-12-17] - Labs reales de Terraform (636) y Develop your Network (625)
 
 * 11 labs reescritos con las tareas, comandos y archivos observados en Skills (sesión iniciada). Challenge Labs 592700 y 592706 con objetivos por tarea; sin soluciones oficiales.

@@ -38,3 +38,7 @@ Curso sobre diseño de arquitecturas confiables: entrega continua con Cloud Depl
 ## Límite
 
 No hay claves oficiales ni soluciones de los labs; solo la estructura observada. Consulta la plataforma para los comandos de tu sesión.
+
+## Actualización 2026-12-17: pasos reales
+
+Los labs de Reliable (41) se releyeron con sesión de Skills iniciada; la app incluye tareas, comandos y archivos (texto en inglés, valores de sesión como `<PROYECTO>`). Sin soluciones oficiales para los Challenge Labs.
