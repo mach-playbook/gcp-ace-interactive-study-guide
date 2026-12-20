@@ -4,6 +4,16 @@ Registro cronológico de evoluciones, ingestas de contenido y mantenimiento estr
 
 ---
 
+## [2026-12-20] - Revisión del Lab 4 VPC Network Peering
+
+* Contrastado GSP193 con el manual en Skills: metadatos, cuatro comprobaciones, ping y advertencia sobre la IP de ejemplo. Los comandos fijan el proyecto explícitamente para evitar cambios de configuración compartidos entre pestañas.
+* Añadido diagnóstico de las redes por proyecto y enlace directo a VPC Network Peering para cuando la opción no aparece en el menú.
+* Ampliado el diagnóstico para subredes, VM y firewalls; se incluye cómo obtener la IP interna y crear solo los recursos ausentes.
+
+## [2026-12-20] - Corrección del paso de identidad en Lab 3 del curso 645
+
+* Se aclaró la sustitución obligatoria de `YOUR_SERVICE_ACCOUNT` en la VM y se agregó la comprobación que identifica el HTTP 404 observado.
+
 ## [2026-12-17] - Preguntas modelo oficiales ACE
 
 * Extraídas las 20 preguntas del formulario oficial y añadido análisis con respuestas razonadas (el formulario no trae clave).

@@ -156,7 +156,7 @@ describe('Feature: Students learn from course labs and exam references', () => {
       throw new Error('Course 645 is missing from the course catalog');
     }
 
-    render(<CourseDetailView course={course} />);
+    const { container } = render(<CourseDetailView course={course} />);
     fireEvent.click(screen.getByRole('button', { name: /Lab 3: Guiado/i }));
 
     expect(
@@ -170,6 +170,10 @@ describe('Feature: Students learn from course labs and exam references', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/roles\/storage\.admin/).length).toBeGreaterThan(0);
     expect(screen.getByText('python3 query.py')).toBeInTheDocument();
+    expect(container.textContent).toContain(
+      's/YOUR_SERVICE_ACCOUNT/bigquery-qwiklab@$(gcloud config get-value project).iam.gserviceaccount.com/g'
+    );
+    expect(screen.getByText(/No omitas el segundo sed/)).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(5);
   });
 });

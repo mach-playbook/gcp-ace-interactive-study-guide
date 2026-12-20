@@ -4826,10 +4826,10 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             stepNumber: 6,
             title: 'Crear query.py con la cuenta de servicio',
             description:
-              'Crea query.py con credenciales de compute_engine.Credentials (service_account_email de bigquery-qwiklab) y una consulta sobre publicdata.samples.natality que agrupa por año los nacimientos posteriores a 2000. Sustituye YOUR_SERVICE_ACCOUNT y el ID de proyecto antes de ejecutar.',
+              'Crea query.py con credenciales de compute_engine.Credentials (service_account_email de bigquery-qwiklab) y una consulta sobre publicdata.samples.natality que agrupa por año los nacimientos posteriores a 2000. En la terminal SSH de la VM, sustituye el ID del proyecto y YOUR_SERVICE_ACCOUNT con los dos comandos sed incluidos y revisa con cat query.py que aparezca bigquery-qwiklab@PROJECT_ID.iam.gserviceaccount.com y que no quede ningún marcador.',
             command:
               'cat > query.py <<\'EOF\'\nfrom google.auth import compute_engine\nfrom google.cloud import bigquery\n\ncredentials = compute_engine.Credentials(\n    service_account_email=\'YOUR_SERVICE_ACCOUNT\')\n\nquery = \'\'\'\nSELECT year, COUNT(1) as num_babies\nFROM publicdata.samples.natality\nWHERE year > 2000\nGROUP BY year\n\'\'\'\n\nclient = bigquery.Client(\n    project=\'Your Project ID\',\n    credentials=credentials)\nprint(client.query(query).to_dataframe())\nEOF\nsed -i -e "s/Your Project ID/$(gcloud config get-value project)/g" query.py\nsed -i -e "s/YOUR_SERVICE_ACCOUNT/bigquery-qwiklab@$(gcloud config get-value project).iam.gserviceaccount.com/g" query.py\ncat query.py',
-            tip: 'El manual genera el archivo con echo y sed; este bloque es equivalente. Verifica con cat que el correo de la cuenta y el proyecto quedaron correctos.',
+            tip: 'No omitas el segundo sed. Si python3 query.py devuelve un 404 consultando metadata.google.internal/.../YOUR_SERVICE_ACCOUNT, el marcador no fue sustituido. El ID fijo del ejemplo puede coincidir con el proyecto de la sesión; gcloud config get-value project muestra el valor activo.',
           },
           {
             id: 'cloudsec-l3-s7',
@@ -4848,7 +4848,7 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
         id: 'cloudsec-lab-4-593319',
         labNumber: 4,
         title: 'VPC Network Peering',
-        durationMinutes: 45,
+        durationMinutes: 15,
         type: 'guided',
         description:
           'Skills ID 593319: crea una red personalizada con subred, VM y firewall en cada uno de los dos proyectos del laboratorio, configura el peering en ambos lados (peer-ab y peer-ba) y prueba la conectividad con ping a la IP interna.',
@@ -4864,21 +4864,21 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
           {
             id: 'cloudsec-l4-s1',
             stepNumber: 1,
-            title: 'Fijar el proyecto en cada pestaña de Cloud Shell',
+            title: 'Identificar los dos proyectos del laboratorio',
             description:
-              'Abre dos pestañas de Cloud Shell. En la primera establece el proyecto 1 y en la segunda el proyecto 2, con los IDs del panel del laboratorio.',
+              'El manual usa dos pestañas de Cloud Shell y los IDs de los dos proyectos del panel. Como las pestañas pueden compartir la configuración activa de gcloud, sustituye PROJECT_ID_1 y PROJECT_ID_2 en cada comando y conserva --project explícito.',
             command:
-              'gcloud config set project PROJECT_ID_1   # pestaña 1\ngcloud config set project PROJECT_ID_2   # pestaña 2',
-            tip: 'Si te equivocas de pestaña, los recursos se crean en el proyecto equivocado y el peering no cuadra.',
+              'gcloud projects describe PROJECT_ID_1 --format="value(projectId)"\ngcloud projects describe PROJECT_ID_2 --format="value(projectId)"',
+            tip: 'Verifica que los IDs corresponden a project-A y project-B antes de crear recursos. REGION_1, REGION_2, ZONE_1 y ZONE_2 provienen del panel del laboratorio.',
           },
           {
             id: 'cloudsec-l4-s2',
             stepNumber: 2,
             title: 'Crear red, subred, VM y firewall en el proyecto A',
             description:
-              'En la pestaña 1 crea network-a (modo custom), la subred network-a-subnet 10.0.0.0/16, la VM vm-a (e2-small) y la regla network-a-fw que permite tcp:22 e icmp.',
+              'En la pestaña 1 crea network-a (modo custom), la subred network-a-subnet 10.0.0.0/16, la VM vm-a (e2-small) y la regla network-a-fw que permite tcp:22 e icmp. Si ya creaste alguno de los recursos, ejecuta solo los comandos de los que falten.',
             command:
-              'gcloud compute networks create network-a --subnet-mode custom\ngcloud compute networks subnets create network-a-subnet --network network-a \\\n  --range 10.0.0.0/16 --region REGION_1\ngcloud compute instances create vm-a --zone ZONE_1 --network network-a \\\n  --subnet network-a-subnet --machine-type e2-small\ngcloud compute firewall-rules create network-a-fw --network network-a --allow tcp:22,icmp',
+              'gcloud compute networks create network-a --subnet-mode custom --project PROJECT_ID_1\ngcloud compute networks subnets create network-a-subnet --network network-a \\\n  --range 10.0.0.0/16 --region REGION_1 --project PROJECT_ID_1\ngcloud compute instances create vm-a --zone ZONE_1 --network network-a \\\n  --subnet network-a-subnet --machine-type e2-small --project PROJECT_ID_1\ngcloud compute firewall-rules create network-a-fw --network network-a --allow tcp:22,icmp --project PROJECT_ID_1',
             tip: 'Pulsa "Check my progress" para validar el objetivo de la red del proyecto A.',
           },
           {
@@ -4886,38 +4886,56 @@ gcloud projects remove-iam-policy-binding $GOOGLE_CLOUD_PROJECT \\
             stepNumber: 3,
             title: 'Crear red, subred, VM y firewall en el proyecto B',
             description:
-              'En la pestaña 2 repite el patrón con network-b, la subred network-b-subnet 10.8.0.0/16, la VM vm-b y la regla network-b-fw.',
+              'En la pestaña 2 repite el patrón con network-b, la subred network-b-subnet 10.8.0.0/16, la VM vm-b y la regla network-b-fw. Si ya creaste alguno de los recursos, ejecuta solo los comandos de los que falten.',
             command:
-              'gcloud compute networks create network-b --subnet-mode custom\ngcloud compute networks subnets create network-b-subnet --network network-b \\\n  --range 10.8.0.0/16 --region REGION_2\ngcloud compute instances create vm-b --zone ZONE_2 --network network-b \\\n  --subnet network-b-subnet --machine-type e2-small\ngcloud compute firewall-rules create network-b-fw --network network-b --allow tcp:22,icmp',
-            tip: 'Los rangos no deben solaparse: 10.0.0.0/16 frente a 10.8.0.0/16.',
+              'gcloud compute networks create network-b --subnet-mode custom --project PROJECT_ID_2\ngcloud compute networks subnets create network-b-subnet --network network-b \\\n  --range 10.8.0.0/16 --region REGION_2 --project PROJECT_ID_2\ngcloud compute instances create vm-b --zone ZONE_2 --network network-b \\\n  --subnet network-b-subnet --machine-type e2-small --project PROJECT_ID_2\ngcloud compute firewall-rules create network-b-fw --network network-b --allow tcp:22,icmp --project PROJECT_ID_2',
+            tip: 'Los rangos no deben solaparse: 10.0.0.0/16 frente a 10.8.0.0/16. Pulsa "Check my progress" para la red del proyecto B.',
+          },
+          {
+            id: 'cloudsec-l4-diagnose-networks',
+            stepNumber: 4,
+            title: 'Diagnosticar los recursos en sus proyectos',
+            description:
+              'Si Check my progress no encuentra una red o falta una VM, comprueba redes, subredes, VM y firewalls en sus proyectos. Sustituye los IDs, regiones y zonas por los del panel del laboratorio.',
+            command:
+              'gcloud compute networks describe network-a --project PROJECT_ID_1\ngcloud compute networks subnets describe network-a-subnet --region REGION_1 --project PROJECT_ID_1\ngcloud compute instances describe vm-a --zone ZONE_1 --project PROJECT_ID_1\ngcloud compute firewall-rules describe network-a-fw --project PROJECT_ID_1\ngcloud compute networks describe network-b --project PROJECT_ID_2\ngcloud compute networks subnets describe network-b-subnet --region REGION_2 --project PROJECT_ID_2\ngcloud compute instances describe vm-b --zone ZONE_2 --project PROJECT_ID_2\ngcloud compute firewall-rules describe network-b-fw --project PROJECT_ID_2',
+            tip: 'autoCreateSubnetworks: false confirma el modo custom. Comprueba los rangos, las redes de las subredes y VM, y que los firewalls permitan tcp:22 e icmp. Crea solo los recursos ausentes usando los comandos anteriores; un recurso en otro proyecto no cuenta.',
           },
           {
             id: 'cloudsec-l4-s4',
-            stepNumber: 4,
+            stepNumber: 5,
             title: 'Configurar el peering desde network-a',
             description:
-              'En la consola, con el proyecto 1 seleccionado, abre Red de VPC > Intercambio de tráfico entre redes de VPC > Crear conexión. Nombre peer-ab, red network-a, y en "Peered VPC network" elige En otro proyecto con el ID del proyecto 2 y la red network-b. El estado queda INACTIVE.',
-            tip: 'Mientras el otro lado no exista verás "Waiting for the connection to be created by network-b".',
+              'En la consola, con el proyecto 1 seleccionado, abre https://console.cloud.google.com/networking/vpc-connectivity/peering y pulsa Create connection. Nombre peer-ab, red network-a, y en "Peered VPC network" elige En otro proyecto con el ID del proyecto 2 y la red network-b. El estado queda INACTIVE.',
+            tip: 'Mientras el otro lado no exista verás "Waiting for the connection to be created by network-b". Pulsa "Check my progress" para peer network-a with network-b.',
           },
           {
             id: 'cloudsec-l4-s5',
-            stepNumber: 5,
+            stepNumber: 6,
             title: 'Configurar el peering desde network-b y revisar rutas',
             description:
               'Con el proyecto 2 seleccionado crea peer-ba apuntando a network-a en el proyecto 1. Ambos pasan a ACTIVE. En Cloud Shell del proyecto 1 lista las rutas y busca la de 10.8.0.0/16 con next hop peer-ab.',
             command: 'gcloud compute routes list --project PROJECT_ID_1',
-            tip: 'Las rutas de peering son implícitas y no tienen recurso de ruta propio.',
+            tip: 'Las rutas de peering son implícitas y no tienen recurso de ruta propio. Pulsa "Check my progress" para peer network-b with network-a.',
+          },
+          {
+            id: 'cloudsec-l4-get-vm-ip',
+            stepNumber: 7,
+            title: 'Obtener la IP interna de vm-a',
+            description:
+              'En Cloud Shell obtiene la IP interna de vm-a en el proyecto 1 y anótala para la prueba.',
+            command: 'gcloud compute instances describe vm-a --zone ZONE_1 --project PROJECT_ID_1 --format=\'value(networkInterfaces[0].networkIP)\'',
           },
           {
             id: 'cloudsec-l4-s6',
-            stepNumber: 6,
+            stepNumber: 8,
             title: 'Probar la conectividad entre vm-b y vm-a',
             description:
-              'En el proyecto 1 copia la IP interna de vm-a. En el proyecto 2 abre SSH en vm-b y ejecuta ping contra esa IP; debe responder.',
-            command: 'ping -c 3 INTERNAL_IP_OF_VM_A',
+              'En el proyecto 2 abre SSH en vm-b y ejecuta ping contra la IP interna de vm-a; debe responder.',
+            command: 'ping -c 5 INTERNAL_IP_OF_VM_A',
             validationRule:
               'El ping desde vm-b a la IP interna de vm-a recibe respuesta.',
-            tip: 'Si no responde, confirma que ambos peerings están ACTIVE y que network-a-fw permite icmp.',
+            tip: 'Usa la IP real de vm-a en 10.0.0.0/16, no la IP 10.8.0.2 de la salida de ejemplo del manual. Si no responde, confirma ambos peerings ACTIVE y que network-a-fw permite icmp.',
           },
         ],
       },

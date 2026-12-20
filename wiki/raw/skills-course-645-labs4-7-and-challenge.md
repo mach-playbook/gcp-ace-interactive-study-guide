@@ -47,3 +47,10 @@ Se leyeron los manuales en las páginas oficiales sin iniciar los laboratorios (
 ## Challenge Lab (593323)
 
 Solo se registran los temas evaluados publicados por el propio laboratorio: revisar un rol de seguridad personalizado, verificar una cuenta de servicio dedicada, vincular roles IAM a esa cuenta, crear un clúster privado de GKE en una subred personalizada y desplegar una aplicación en él. No se documentan soluciones ni valores del reto.
+
+## Observación adicional: VPC Network Peering (2026-12-20)
+
+- El manual abierto identifica el laboratorio como GSP193, intermedio, 5 créditos y 15 minutos; el tiempo restante de una sesión iniciada es independiente de esa duración indicada.
+- Hay cuatro comprobaciones: las dos redes y los dos lados del peering. El manual pide `ping -c 5` desde `vm-b` a la IP interna de `vm-a`.
+- La salida de ejemplo del manual muestra una IP `10.8.0.2`, inconsistente con la subred `10.0.0.0/16` de `vm-a`; debe usarse la IP interna real mostrada en la consola.
+- El manual cambia el proyecto activo en dos pestañas de Cloud Shell. Como pueden compartir configuración, la guía del proyecto especifica el proyecto con `--project` en cada comando para evitar operar sobre el proyecto equivocado.

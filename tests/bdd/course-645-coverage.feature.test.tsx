@@ -7,6 +7,51 @@ import { coursesData } from '@/data/coursesData';
 const course645 = coursesData.find((course) => course.templateId === '645');
 
 describe('Feature: Course 645 coverage is clear and practice answers are reviewable', () => {
+  it('Given the student opens VPC peering, Then both projects are explicit and the connectivity test uses vm-a', () => {
+    if (!course645) throw new Error('Course 645 is missing from the course catalog');
+
+    const { container } = render(<CourseDetailView course={course645} />);
+    fireEvent.click(screen.getByRole('button', { name: /Lab 4: Guiado/i }));
+
+    const lab = course645.labs.find((item) => item.id === 'cloudsec-lab-4-593319');
+    if (!lab) throw new Error('Course 645 VPC peering lab is missing');
+    expect(lab.durationMinutes).toBe(15);
+    for (const [stepId, project] of [
+      ['cloudsec-l4-s2', 'PROJECT_ID_1'],
+      ['cloudsec-l4-s3', 'PROJECT_ID_2'],
+    ]) {
+      const step = lab.steps.find((item) => item.id === stepId);
+      if (!step?.command) throw new Error(`Missing commands for ${stepId}`);
+      const commands = step.command.replace(/\\\n/g, ' ').split('\n');
+      expect(commands).toHaveLength(4);
+      commands.forEach((command) => expect(command).toContain(`--project ${project}`));
+    }
+    expect(container.textContent).toContain('ping -c 5 INTERNAL_IP_OF_VM_A');
+    expect(container.textContent).toContain('no la IP 10.8.0.2');
+    expect(container.textContent).toContain('peer network-a with network-b');
+    expect(container.textContent).toContain('peer network-b with network-a');
+    expect(container.textContent).toContain(
+      'gcloud compute networks describe network-a --project PROJECT_ID_1'
+    );
+    expect(container.textContent).toContain(
+      'gcloud compute networks describe network-b --project PROJECT_ID_2'
+    );
+    expect(container.textContent).toContain(
+      'gcloud compute networks subnets describe network-a-subnet --region REGION_1 --project PROJECT_ID_1'
+    );
+    expect(container.textContent).toContain(
+      'gcloud compute firewall-rules describe network-a-fw --project PROJECT_ID_1'
+    );
+    expect(container.textContent).toContain(
+      "gcloud compute instances describe vm-a --zone ZONE_1 --project PROJECT_ID_1 --format='value(networkInterfaces[0].networkIP)'"
+    );
+    expect(container.textContent).toContain('Crea solo los recursos ausentes');
+    expect(container.textContent).toContain('autoCreateSubnetworks: false');
+    expect(container.textContent).toContain(
+      'https://console.cloud.google.com/networking/vpc-connectivity/peering'
+    );
+  });
+
   it('Given the official course structure, When the student opens the labs, Then seven guided labs and one challenge are identified', () => {
     if (!course645) throw new Error('Course 645 is missing from the course catalog');
 

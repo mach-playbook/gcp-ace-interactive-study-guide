@@ -110,8 +110,14 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 3. Consola: crear `bigquery-qwiklab` con los roles BigQuery Data Viewer y BigQuery User.
 4. Crear la VM `bigquery-instance` (E2, e2-medium, Debian) y elegir `bigquery-qwiklab` en Seguridad.
 5. SSH a la VM, instalar Python, un entorno virtual y `google-cloud-bigquery`, `pyarrow`, `pandas`, `db-dtypes`.
-6. Crear `query.py` con `compute_engine.Credentials` y una consulta sobre `publicdata.samples.natality` agrupada por año.
-7. Ejecutar `python3 query.py`: devuelve ocho filas con `year` y `num_babies`.
+6. Crear `query.py` con `compute_engine.Credentials` y una consulta sobre `publicdata.samples.natality` agrupada por año. En la terminal SSH de la VM, comprueba el proyecto activo, sustituye la cuenta de servicio y revisa el resultado:
+   ```bash
+   gcloud config get-value project
+   sed -i -e "s/YOUR_SERVICE_ACCOUNT/bigquery-qwiklab@$(gcloud config get-value project).iam.gserviceaccount.com/g" query.py
+   cat query.py
+   ```
+   La salida debe mostrar el correo de la cuenta `bigquery-qwiklab@PROJECT_ID.iam.gserviceaccount.com` y el proyecto activo; no debe quedar `YOUR_SERVICE_ACCOUNT`. Si el proyecto en `query.py` es distinto, corrígelo con el ID del panel del laboratorio.
+7. Ejecutar `python3 query.py`: devuelve ocho filas con `year` y `num_babies`. Si aparece un error 404 desde `metadata.google.internal/.../YOUR_SERVICE_ACCOUNT`, faltó ejecutar la segunda sustitución en la VM. El ID de proyecto de ejemplo podría coincidir con el proyecto actual; confirma el valor con `gcloud config get-value project`.
 
 ### Claves para el examen ACE
 
@@ -124,46 +130,71 @@ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" \
 
 ## Lab 4: VPC Network Peering
 
-- **Skills ID:** `593319` | **Fuente:** [Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md)
+- **Identificador:** `GSP193`, Skills ID `593319` | **Duración indicada:** 15 minutos | **Créditos:** 5 | **Nivel:** intermedio | **Fuente:** [Labs 4 a 7 y Challenge](../raw/skills-course-645-labs4-7-and-challenge.md)
 - **Objetivo:** conectar dos VPC en proyectos separados por IP interna. Sustituye `PROJECT_ID_A`, `PROJECT_ID_B`, `REGION_A`, `REGION_B` y `ZONE_A`/`ZONE_B` por los valores del panel del laboratorio.
 
-1. Abre Cloud Shell para cada proyecto y fija el proyecto activo:
+1. Identifica los dos proyectos del panel. El manual usa dos pestañas de Cloud Shell; pueden compartir la configuración activa de `gcloud`, por lo que estos comandos añaden `--project` explícito a cada operación:
    ```bash
-   gcloud config set project PROJECT_ID_A
-   gcloud config set project PROJECT_ID_B
+   gcloud projects describe PROJECT_ID_A --format="value(projectId)"
+   gcloud projects describe PROJECT_ID_B --format="value(projectId)"
    ```
-2. En la primera sesión crea `network-a`, su subred, VM y regla de firewall:
+2. Crea `network-a`, su subred, VM y regla de firewall en el proyecto A:
    ```bash
-   gcloud compute networks create network-a --subnet-mode custom
+   gcloud compute networks create network-a --subnet-mode custom --project PROJECT_ID_A
    gcloud compute networks subnets create network-a-subnet \
-     --network network-a --range 10.0.0.0/16 --region REGION_A
+     --network network-a --range 10.0.0.0/16 --region REGION_A --project PROJECT_ID_A
    gcloud compute instances create vm-a --zone ZONE_A --network network-a \
-     --subnet network-a-subnet --machine-type e2-small
+     --subnet network-a-subnet --machine-type e2-small --project PROJECT_ID_A
    gcloud compute firewall-rules create network-a-fw --network network-a \
-     --allow tcp:22,icmp
+     --allow tcp:22,icmp --project PROJECT_ID_A
    ```
-3. En la segunda sesión crea los recursos equivalentes para `network-b`, usando el rango no solapado `10.8.0.0/16`:
+   Pulsa **Check my progress** para la red del proyecto A.
+3. Crea los recursos equivalentes en el proyecto B para `network-b`, usando el rango no solapado `10.8.0.0/16`:
    ```bash
-   gcloud compute networks create network-b --subnet-mode custom
+   gcloud compute networks create network-b --subnet-mode custom --project PROJECT_ID_B
    gcloud compute networks subnets create network-b-subnet \
-     --network network-b --range 10.8.0.0/16 --region REGION_B
+     --network network-b --range 10.8.0.0/16 --region REGION_B --project PROJECT_ID_B
    gcloud compute instances create vm-b --zone ZONE_B --network network-b \
-     --subnet network-b-subnet --machine-type e2-small
+     --subnet network-b-subnet --machine-type e2-small --project PROJECT_ID_B
    gcloud compute firewall-rules create network-b-fw --network network-b \
-     --allow tcp:22,icmp
+     --allow tcp:22,icmp --project PROJECT_ID_B
    ```
-4. Crea el peering en ambos proyectos. Si solo se crea el primero, su estado queda `INACTIVE`:
+   Pulsa **Check my progress** para la red del proyecto B.
+   Si el evaluador no encuentra una red o falta una VM, verifica los recursos en cada proyecto:
+   ```bash
+   gcloud compute networks describe network-a --project PROJECT_ID_A
+   gcloud compute networks subnets describe network-a-subnet --region REGION_A --project PROJECT_ID_A
+   gcloud compute instances describe vm-a --zone ZONE_A --project PROJECT_ID_A
+   gcloud compute firewall-rules describe network-a-fw --project PROJECT_ID_A
+   gcloud compute networks describe network-b --project PROJECT_ID_B
+   gcloud compute networks subnets describe network-b-subnet --region REGION_B --project PROJECT_ID_B
+   gcloud compute instances describe vm-b --zone ZONE_B --project PROJECT_ID_B
+   gcloud compute firewall-rules describe network-b-fw --project PROJECT_ID_B
+   ```
+   `autoCreateSubnetworks: false` indica una red custom. Comprueba los rangos, la red de cada subred y VM, y que las reglas permitan TCP 22 e ICMP. Si falta algún recurso, ejecuta solo su comando de creación de los pasos 2 y 3; un recurso con el mismo nombre en otro proyecto no cuenta.
+4. Crea el peering en ambos proyectos. El manual usa la consola; los siguientes comandos son una alternativa. Si solo se crea el primero, su estado queda `INACTIVE`:
+   Si no aparece la opción del menú, abre directamente [VPC Network Peering](https://console.cloud.google.com/networking/vpc-connectivity/peering), selecciona el proyecto A y pulsa **Create connection**. Para el segundo lado cambia al proyecto B.
    ```bash
    gcloud compute networks peerings create peer-ab --network network-a \
      --peer-project PROJECT_ID_B --peer-network network-b --project PROJECT_ID_A
    gcloud compute networks peerings create peer-ba --network network-b \
      --peer-project PROJECT_ID_A --peer-network network-a --project PROJECT_ID_B
    ```
-5. Confirma que las dos conexiones están `ACTIVE`, revisa la ruta intercambiada y prueba desde `vm-b` hacia la IP interna de `vm-a`:
+   Usa **Check my progress** para cada lado del peering.
+5. Confirma que las dos conexiones están `ACTIVE` y revisa la ruta intercambiada en Cloud Shell:
    ```bash
    gcloud compute routes list --project PROJECT_ID_A
-   ping -c 3 INTERNAL_IP_OF_VM_A
    ```
+   Obtén la IP interna de `vm-a` en Cloud Shell:
+   ```bash
+   gcloud compute instances describe vm-a --zone ZONE_A --project PROJECT_ID_A \
+     --format='value(networkInterfaces[0].networkIP)'
+   ```
+   Abre SSH en `vm-b` y ejecuta:
+   ```bash
+   ping -c 5 INTERNAL_IP_OF_VM_A
+   ```
+- El ejemplo de salida del manual muestra `10.8.0.2`, aunque pide hacer ping a `vm-a`, cuya subred es `10.0.0.0/16`. Usa la IP interna real de `vm-a`, no la dirección del ejemplo.
 - **Claves:** los CIDR no se pueden solapar; cada administrador configura su lado; las rutas son implícitas. El tráfico por IP interna no requiere exponer las VM a Internet.
 
 ## Lab 5: Authenticate Users with Identity-Aware Proxy
